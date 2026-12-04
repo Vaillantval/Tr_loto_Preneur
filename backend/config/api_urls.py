@@ -2,6 +2,8 @@
 
 from django.urls import include, path
 
+from apps.impact.api.views import ImpactView, SponsorListView
+
 urlpatterns = [
     path("", include("apps.core.api.urls")),
     path("", include("apps.accounts.api.urls")),
@@ -9,4 +11,7 @@ urlpatterns = [
     path("", include("apps.wallet.api.urls")),
     path("", include("apps.payments.api.urls")),
     path("", include("apps.draws.api.urls")),
+    path("", include("apps.fund.api.urls")),
+    path("impact/", ImpactView.as_view(), name="api-impact"),
+    path("sponsors/", SponsorListView.as_view(), name="api-sponsors"),
 ]

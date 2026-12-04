@@ -111,3 +111,146 @@ def reverse_allocation(allocation: SaleAllocation) -> SaleAllocation:
     allocation.reversal_entry = entry
     allocation.save(update_fields=["reversal_entry"])
     return allocation
+
+
+# --- Minimum mensuel garanti du Fonds -------------------------------------------------------
+
+
+def month_bounds(month):
+    """(début, fin) du mois, en heure de Port-au-Prince."""
+    from datetime import datetime
+
+    from django.utils import timezone
+
+    tz = timezone.get_current_timezone()
+    start = timezone.make_aware(datetime(month.year, month.month, 1), tz)
+    end_year, end_month = (
+        (month.year + 1, 1) if month.month == 12 else (month.year, month.month + 1)
+    )
+    return start, timezone.make_aware(datetime(end_year, end_month, 1), tz)
+
+
+def received_in_month(account, month) -> Decimal:
+    """Entrées du mois dans un sous-compte du Fonds (ventes nettes des annulations, gains
+    expirés, restes d'arrondi, abondements, contributions)."""
+    from django.db.models import Sum
+
+    from apps.wallet.models import LedgerLine
+
+    start, end = month_bounds(month)
+    lines = LedgerLine.objects.filter(
+        account=account, entry__created_at__gte=start, entry__created_at__lt=end
+    )
+    inflow = lines.aggregate(s=Sum("credit"))["s"] or Decimal("0")
+    reversals = lines.filter(entry__kind=LedgerEntry.Kind.ALLOCATION).aggregate(s=Sum("debit"))[
+        "s"
+    ] or Decimal("0")
+    return inflow - reversals
+
+
+def propose_topups(month) -> list:
+    """Crée les propositions d'abondement des départements sous le minimum (idempotent)."""
+    from apps.core.models import Department, PlatformSettings
+
+    from .models import FundTopUp
+
+    month = month.replace(day=1)
+    minimum = PlatformSettings.load().fund_monthly_minimum
+    created = []
+    for department in Department.objects.filter(is_active=True):
+        received = received_in_month(fund_account(department.code), month)
+        shortfall = (minimum - received).quantize(CENT)
+        if shortfall <= 0 or FundTopUp.objects.filter(department=department, month=month).exists():
+            continue
+        created.append(
+            FundTopUp.objects.create(
+                department=department,
+                month=month,
+                minimum=minimum,
+                received=received,
+                amount=shortfall,
+            )
+        )
+    return created
+
+
+def request_topup(topup, user, *, source, sponsor=None, reason=""):
+    from django.utils.translation import gettext_lazy as _
+
+    from apps.audit.approvals import request_approval
+    from apps.core.exceptions import BusinessError
+
+    from .models import FundTopUp
+
+    if topup.status != FundTopUp.Status.PROPOSED:
+        raise BusinessError("topup_not_proposed", _("Cet abondement a déjà été traité."))
+    if source not in FundTopUp.Source.values or (
+        source == FundTopUp.Source.SPONSOR and sponsor is None
+    ):
+        raise BusinessError("invalid_source", _("Indiquez la source de l'abondement."))
+    approval = request_approval(
+        "fund.topup",
+        topup,
+        requested_by=user,
+        reason=reason or str(_("Minimum mensuel garanti du Fonds")),
+        payload={"source": source, "sponsor": sponsor.pk if sponsor else None},
+    )
+    topup.status = FundTopUp.Status.PENDING
+    topup.source = source
+    topup.sponsor = sponsor
+    topup.approval = approval
+    topup.save(update_fields=["status", "source", "sponsor", "approval"])
+    return approval
+
+
+def waive_topup(topup, user, reason: str):
+    """Écarte un abondement proposé (ex. Fonds déjà suffisant) ; motif journalisé."""
+    from django.utils.translation import gettext_lazy as _
+
+    from apps.audit.services import record
+    from apps.core.exceptions import BusinessError
+
+    from .models import FundTopUp
+
+    if topup.status != FundTopUp.Status.PROPOSED:
+        raise BusinessError("topup_not_proposed", _("Cet abondement a déjà été traité."))
+    if not reason.strip():
+        raise BusinessError("reason_required", _("Un motif est obligatoire."))
+    topup.status = FundTopUp.Status.WAIVED
+    topup.save(update_fields=["status"])
+    record("fund.topup_waived", obj=topup, actor=user, reason=reason)
+    return topup
+
+
+def _register_topup_handler():
+    from apps.audit.approvals import register
+
+    from .models import FundTopUp
+
+    def _on_reject(approval, topup):
+        FundTopUp.objects.filter(pk=topup.pk, status=FundTopUp.Status.PENDING).update(
+            status=FundTopUp.Status.PROPOSED
+        )
+
+    @register("fund.topup", on_reject=_on_reject)
+    def _execute(approval, topup):
+        topup = FundTopUp.objects.select_for_update().get(pk=topup.pk)
+        debit = (
+            LedgerAccount.OPERATOR_CONTRIBUTIONS
+            if topup.source == FundTopUp.Source.OPERATOR
+            else LedgerAccount.BANK
+        )
+        topup.entry = post_entry(
+            LedgerEntry.Kind.FUND_TOPUP,
+            f"TOPUP-{topup.department.code}-{topup.month:%Y%m}",
+            [
+                Line(system_account(debit), debit=topup.amount),
+                Line(fund_account(topup.department.code), credit=topup.amount),
+            ],
+            description=f"Abondement du Fonds {topup.department} {topup.month:%m/%Y}",
+        )
+        topup.status = FundTopUp.Status.EXECUTED
+        topup.save(update_fields=["entry", "status"])
+
+
+_register_topup_handler()

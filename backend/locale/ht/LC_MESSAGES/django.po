@@ -31,7 +31,7 @@ msgstr "Nimewo telefòn ayisyen an pa bon (fòma 509XXXXXXXX)."
 
 #: apps/kyc/admin.py
 msgid "%(n)s demande(s) traitée(s)."
-msgstr ""
+msgstr "%(n)s demann trete."
 
 #: apps/wallet/models.py
 msgid "Abondement du Fonds"
@@ -39,7 +39,7 @@ msgstr "Ranfòsman Fon an"
 
 #: apps/accounts/admin.py
 msgid "Accès et rôles"
-msgstr ""
+msgstr "Aksè ak wòl"
 
 #: apps/wallet/models.py
 msgid "Achat de billets"
@@ -55,7 +55,7 @@ msgstr "Ajisteman"
 
 #: apps/core/admin.py
 msgid "Application mobile"
-msgstr ""
+msgstr "Aplikasyon mobil"
 
 #: apps/kyc/models.py
 msgid "Aucune demande"
@@ -63,7 +63,7 @@ msgstr "Pa gen demann"
 
 #: apps/kyc/services.py
 msgid "Aucune demande en attente."
-msgstr ""
+msgstr "Pa gen demann k ap tann."
 
 #: apps/core/models.py
 msgid "Autre"
@@ -75,15 +75,15 @@ msgstr "Kont sa a dezaktive."
 
 #: apps/core/models.py
 msgid "Cet objet de configuration ne peut pas être supprimé."
-msgstr ""
+msgstr "Ou pa ka efase objè konfigirasyon sa a."
 
 #: apps/wallet/models.py
 msgid "Charge"
-msgstr ""
+msgstr "Chaj"
 
 #: apps/core/models.py
 msgid "Choisissez une page ou saisissez une URL."
-msgstr ""
+msgstr "Chwazi yon paj oswa tape yon URL."
 
 #: apps/accounts/services.py
 msgid "Code expiré. Demandez un nouveau code."
@@ -95,7 +95,7 @@ msgstr "Kòd la pa bon."
 
 #: apps/core/models.py
 msgid "Codes parmi ht, fr, en. Vide = toutes."
-msgstr ""
+msgstr "Kòd pami ht, fr, en. Vid = tout."
 
 #: apps/accounts/services.py
 msgid "Compte verrouillé temporairement. Réessayez plus tard."
@@ -103,7 +103,7 @@ msgstr "Kont lan bloke pou kounye a. Eseye ankò pita."
 
 #: apps/accounts/admin.py
 msgid "Comptes déverrouillés."
-msgstr ""
+msgstr "Kont yo debloke."
 
 #: apps/core/models.py
 msgid "Conditions générales"
@@ -115,15 +115,15 @@ msgstr "Kontak"
 
 #: apps/core/models.py
 msgid "Couleur au format #RRGGBB."
-msgstr ""
+msgstr "Koulè nan fòma #RRGGBB."
 
 #: apps/accounts/admin.py
 msgid "Dates"
-msgstr ""
+msgstr "Dat"
 
 #: apps/core/models.py
 msgid "Doit être inférieur au maximum."
-msgstr ""
+msgstr "Dwe pi piti pase maksimòm lan."
 
 #: apps/accounts/services.py
 msgid "Durée d'auto-exclusion invalide."
@@ -139,7 +139,7 @@ msgstr "Depo"
 
 #: apps/accounts/admin.py
 msgid "Déverrouiller les comptes sélectionnés"
-msgstr ""
+msgstr "Debloke kont ou chwazi yo"
 
 #: apps/accounts/models.py
 msgid "En attente"
@@ -159,7 +159,7 @@ msgstr "Kesyon yo poze souvan"
 
 #: apps/core/models.py
 msgid "Facebook"
-msgstr ""
+msgstr "Facebook"
 
 #: apps/kyc/api/views.py
 msgid "Fichier trop volumineux (8 Mo max)."
@@ -167,7 +167,7 @@ msgstr "Fichye a twò gwo (8 Mo maksimòm)."
 
 #: apps/core/models.py
 msgid "Footer"
-msgstr ""
+msgstr "Pye paj"
 
 #: apps/wallet/models.py
 msgid "Gain"
@@ -179,27 +179,27 @@ msgstr "Genyen ki ekspire"
 
 #: apps/core/admin.py
 msgid "Gains et Fonds"
-msgstr ""
+msgstr "Genyen ak Fon"
 
 #: apps/core/models.py
 msgid "Header"
-msgstr ""
+msgstr "Tèt paj"
 
 #: apps/core/admin.py
 msgid "Header et footer"
-msgstr ""
+msgstr "Tèt ak pye paj"
 
 #: apps/audit/models.py
 msgid "IP"
-msgstr ""
+msgstr "IP"
 
 #: apps/accounts/admin.py apps/core/admin.py
 msgid "Identité"
-msgstr ""
+msgstr "Idantite"
 
 #: apps/kyc/services.py
 msgid "Impossible d'examiner sa propre demande."
-msgstr ""
+msgstr "Ou pa ka egzamine pwòp demann pa w."
 
 #: apps/accounts/models.py
 msgid "Inscription"
@@ -207,11 +207,11 @@ msgstr "Enskripsyon"
 
 #: apps/core/admin.py
 msgid "Inscription et KYC"
-msgstr ""
+msgstr "Enskripsyon ak KYC"
 
 #: apps/core/models.py
 msgid "Instagram"
-msgstr ""
+msgstr "Instagram"
 
 #: apps/accounts/api/views.py
 msgid "Jeton invalide."
@@ -227,7 +227,7 @@ msgstr "Lang sa a pa rekonèt."
 
 #: apps/core/admin.py
 msgid "Langues et paiements"
-msgstr ""
+msgstr "Lang ak peman"
 
 #: apps/accounts/services.py
 msgid "Le service SMS est momentanément indisponible."
@@ -239,7 +239,7 @@ msgstr "LotoPreneur"
 
 #: apps/core/admin.py
 msgid "LotoPreneur — Gestion"
-msgstr ""
+msgstr "LotoPreneur — Jesyon"
 
 #: apps/wallet/models.py
 msgid "LotoWallet"
@@ -247,11 +247,11 @@ msgstr "LotoWallet"
 
 #: apps/wallet/models.py
 msgid "LotoWallets"
-msgstr ""
+msgstr "LotoWallet"
 
 #: apps/core/admin.py
 msgid "Mentions légales"
-msgstr ""
+msgstr "Mansyon legal"
 
 #: apps/accounts/models.py
 msgid "Mot de passe oublié"
@@ -259,19 +259,19 @@ msgstr "Modpas bliye"
 
 #: apps/core/models.py
 msgid "Méthode inconnue."
-msgstr ""
+msgstr "Metòd la pa konnen."
 
 #: apps/core/models.py
 msgid "Niveau 0 — téléphone"
-msgstr ""
+msgstr "Nivo 0 — telefòn"
 
 #: apps/core/models.py
 msgid "Niveau 1 — pièce d'identité"
-msgstr ""
+msgstr "Nivo 1 — pyès idantite"
 
 #: apps/core/models.py
 msgid "Niveau 2 — selfie + validation"
-msgstr ""
+msgstr "Nivo 2 — selfi + validasyon"
 
 #: apps/kyc/services.py
 msgid "Niveau KYC invalide."
@@ -279,7 +279,7 @@ msgstr "Nivo KYC a pa bon."
 
 #: apps/core/admin.py
 msgid "Nouvelle version publiée."
-msgstr ""
+msgstr "Nouvo vèsyon an pibliye."
 
 #: apps/accounts/services.py
 msgid "Numéro ou mot de passe incorrect."
@@ -287,19 +287,19 @@ msgstr "Nimewo oswa modpas la pa bon."
 
 #: apps/core/models.py
 msgid "OTP exigé à l'inscription"
-msgstr ""
+msgstr "OTP obligatwa pou enskripsyon"
 
 #: apps/kyc/admin.py
 msgid "Ouvrir"
-msgstr ""
+msgstr "Louvri"
 
 #: apps/core/models.py
 msgid "Paramètres de la plateforme"
-msgstr ""
+msgstr "Paramèt platfòm lan"
 
 #: apps/core/models.py
 msgid "Parmi moncash, natcash, kashpaw, carte. Vide = toutes."
-msgstr ""
+msgstr "Pami moncash, natcash, kashpaw, carte. Vid = tout."
 
 #: apps/kyc/models.py
 msgid "Passeport"
@@ -307,7 +307,7 @@ msgstr "Paspò"
 
 #: apps/wallet/models.py
 msgid "Passif"
-msgstr ""
+msgstr "Pasif"
 
 #: apps/kyc/models.py
 msgid "Pièce d'identité (recto)"
@@ -331,15 +331,15 @@ msgstr "Politik konfidansyalite"
 
 #: apps/wallet/models.py
 msgid "Produit"
-msgstr ""
+msgstr "Pwodui"
 
 #: apps/core/admin.py
 msgid "Publier une nouvelle version (CGU, Règlement, Confidentialité)"
-msgstr ""
+msgstr "Pibliye yon nouvo vèsyon (Kondisyon, Règleman, Konfidansyalite)"
 
 #: apps/kyc/admin.py
 msgid "Refuser (pièces illisibles ou non conformes)"
-msgstr ""
+msgstr "Refize (dokiman pa li byen oswa pa konfòm)"
 
 #: apps/kyc/models.py
 msgid "Refusé"
@@ -367,7 +367,7 @@ msgstr "Retrè — peye"
 
 #: apps/core/admin.py
 msgid "Retraits"
-msgstr ""
+msgstr "Retrè"
 
 #: apps/core/models.py
 msgid "Règlement du jeu"
@@ -375,7 +375,7 @@ msgstr "Règleman jwèt la"
 
 #: apps/core/admin.py
 msgid "Réseaux sociaux"
-msgstr ""
+msgstr "Rezo sosyal"
 
 #: apps/kyc/models.py
 msgid "Selfie avec la pièce"
@@ -387,15 +387,15 @@ msgstr "Kòb ou pa ase."
 
 #: apps/accounts/admin.py
 msgid "Sécurité et jeu responsable"
-msgstr ""
+msgstr "Sekirite ak jwe responsab"
 
 #: apps/core/models.py
 msgid "TikTok"
-msgstr ""
+msgstr "TikTok"
 
 #: apps/core/models.py
 msgid "URL"
-msgstr ""
+msgstr "URL"
 
 #: apps/accounts/services.py
 msgid "Un compte existe déjà avec ce numéro."
@@ -403,7 +403,7 @@ msgstr "Gen yon kont ki deja egziste ak nimewo sa a."
 
 #: apps/kyc/services.py
 msgid "Un motif est obligatoire en cas de refus."
-msgstr ""
+msgstr "Fòk ou bay yon rezon si w refize."
 
 #: apps/accounts/services.py
 msgid "Une auto-exclusion en cours ne peut pas être raccourcie."
@@ -415,11 +415,11 @@ msgstr "Gen yon demann k ap egzamine deja."
 
 #: apps/core/models.py
 msgid "Utilisée si aucune page n'est choisie."
-msgstr ""
+msgstr "Yo itilize l si pa gen paj ki chwazi."
 
 #: apps/kyc/admin.py
 msgid "Valider les demandes sélectionnées"
-msgstr ""
+msgstr "Valide demann ou chwazi yo"
 
 #: apps/kyc/models.py
 msgid "Validé"
@@ -447,507 +447,507 @@ msgstr "Verifye"
 
 #: apps/core/models.py
 msgid "WhatsApp"
-msgstr ""
+msgstr "WhatsApp"
 
 #: apps/core/models.py
 msgid "X / Twitter"
-msgstr ""
+msgstr "X / Twitter"
 
 #: apps/core/models.py
 msgid "YouTube"
-msgstr ""
+msgstr "YouTube"
 
 #: apps/accounts/models.py
 msgid "acceptation des conditions"
-msgstr ""
+msgstr "akseptasyon kondisyon"
 
 #: apps/accounts/models.py
 msgid "acceptations des conditions"
-msgstr ""
+msgstr "akseptasyon kondisyon"
 
 #: apps/accounts/models.py
 msgid "accès back-office"
-msgstr ""
+msgstr "aksè back-office"
 
 #: apps/audit/models.py
 msgid "acteur"
-msgstr ""
+msgstr "aktè"
 
 #: apps/audit/models.py
 msgid "acteur (texte)"
-msgstr ""
+msgstr "aktè (tèks)"
 
 #: apps/accounts/models.py apps/core/models.py
 msgid "actif"
-msgstr ""
+msgstr "aktif"
 
 #: apps/audit/models.py
 msgid "action"
-msgstr ""
+msgstr "aksyon"
 
 #: apps/core/models.py
 msgid "adresse"
-msgstr ""
+msgstr "adrès"
 
 #: apps/accounts/models.py
 msgid "appareil"
-msgstr ""
+msgstr "aparèy"
 
 #: apps/accounts/models.py
 msgid "appareils"
-msgstr ""
+msgstr "aparèy"
 
 #: apps/audit/models.py
 msgid "après"
-msgstr ""
+msgstr "apre"
 
 #: apps/accounts/models.py
 msgid "auto-exclu jusqu'au"
-msgstr ""
+msgstr "oto-eskli jiska"
 
 #: apps/audit/models.py
 msgid "avant"
-msgstr ""
+msgstr "anvan"
 
 #: apps/wallet/admin.py
 msgid "bloqué"
-msgstr ""
+msgstr "bloke"
 
 #: apps/core/models.py apps/wallet/models.py
 msgid "code"
-msgstr ""
+msgstr "kòd"
 
 #: apps/accounts/models.py
 msgid "code OTP"
-msgstr ""
+msgstr "kòd OTP"
 
 #: apps/accounts/models.py
 msgid "codes OTP"
-msgstr ""
+msgstr "kòd OTP"
 
 #: apps/wallet/models.py
 msgid "compte"
-msgstr ""
+msgstr "kont"
 
 #: apps/wallet/models.py
 msgid "comptes"
-msgstr ""
+msgstr "kont"
 
 #: apps/core/models.py
 msgid "contenu (Markdown)"
-msgstr ""
+msgstr "kontni (Markdown)"
 
 #: apps/core/models.py
 msgid "contenu par langue"
-msgstr ""
+msgstr "kontni pa lang"
 
 #: apps/core/models.py
 msgid "couleur primaire"
-msgstr ""
+msgstr "koulè prensipal"
 
 #: apps/core/models.py
 msgid "couleur secondaire"
-msgstr ""
+msgstr "koulè segondè"
 
 #: apps/audit/models.py
 msgid "date"
-msgstr ""
+msgstr "dat"
 
 #: apps/accounts/models.py
 msgid "date de naissance"
-msgstr ""
+msgstr "dat nesans"
 
 #: apps/core/models.py
 msgid "dernière version de l'app"
-msgstr ""
+msgstr "dènye vèsyon aplikasyon an"
 
 #: apps/kyc/models.py
 msgid "document KYC"
-msgstr ""
+msgstr "dokiman KYC"
 
 #: apps/kyc/models.py
 msgid "documents KYC"
-msgstr ""
+msgstr "dokiman KYC"
 
 #: apps/kyc/models.py
 msgid "décision"
-msgstr ""
+msgstr "desizyon"
 
 #: apps/core/models.py
 msgid "délai de réclamation des gains (jours)"
-msgstr ""
+msgstr "delè pou reklame genyen (jou)"
 
 #: apps/core/models.py
 msgid "département"
-msgstr ""
+msgstr "depatman"
 
 #: apps/accounts/models.py
 msgid "département de résidence"
-msgstr ""
+msgstr "depatman kote l abite"
 
 #: apps/core/models.py
 msgid "départements"
-msgstr ""
+msgstr "depatman"
 
 #: apps/wallet/admin.py
 msgid "dépôts"
-msgstr ""
+msgstr "depo"
 
 #: apps/wallet/models.py
 msgid "dépôts disponibles"
-msgstr ""
+msgstr "depo disponib"
 
 #: apps/accounts/models.py apps/core/models.py
 msgid "email"
-msgstr ""
+msgstr "imèl"
 
 #: apps/core/models.py
 msgid "emplacement"
-msgstr ""
+msgstr "kote"
 
 #: apps/core/models.py
 msgid "entité juridique"
-msgstr ""
+msgstr "antite legal"
 
 #: apps/audit/models.py
 msgid "entrée d'audit"
-msgstr ""
+msgstr "antre odit"
 
 #: apps/accounts/models.py
 msgid "expire le"
-msgstr ""
+msgstr "ekspire le"
 
 #: apps/core/models.py
 msgid "favicon"
-msgstr ""
+msgstr "favicon"
 
 #: apps/kyc/admin.py apps/kyc/models.py
 msgid "fichier"
-msgstr ""
+msgstr "fichye"
 
 #: apps/accounts/models.py
 msgid "finalité"
-msgstr ""
+msgstr "objektif"
 
 #: apps/accounts/models.py
 msgid "fournisseur"
-msgstr ""
+msgstr "founisè"
 
 #: apps/wallet/admin.py
 msgid "gains"
-msgstr ""
+msgstr "genyen"
 
 #: apps/wallet/models.py
 msgid "gains disponibles"
-msgstr ""
+msgstr "genyen disponib"
 
 #: apps/core/models.py
 msgid "icône de l'app"
-msgstr ""
+msgstr "ikòn aplikasyon an"
 
 #: apps/audit/models.py
 msgid "identifiant"
-msgstr ""
+msgstr "idantifyan"
 
 #: apps/accounts/models.py
 msgid "identifiant appareil"
-msgstr ""
+msgstr "idantifyan aparèy"
 
 #: apps/core/models.py
 msgid "identité du site"
-msgstr ""
+msgstr "idantite sit la"
 
 #: apps/accounts/models.py
 msgid "inscrit le"
-msgstr ""
+msgstr "enskri le"
 
 #: apps/audit/models.py
 msgid "journal d'audit"
-msgstr ""
+msgstr "jounal odit"
 
 #: apps/accounts/models.py
 msgid "langue"
-msgstr ""
+msgstr "lang"
 
 #: apps/core/models.py
 msgid "langues actives"
-msgstr ""
+msgstr "lang aktif"
 
 #: apps/core/models.py apps/wallet/models.py
 msgid "libellé"
-msgstr ""
+msgstr "etikèt"
 
 #: apps/core/models.py
 msgid "lien dans le footer"
-msgstr ""
+msgstr "lyen nan pye paj la"
 
 #: apps/core/models.py
 msgid "lien de menu"
-msgstr ""
+msgstr "lyen meni"
 
 #: apps/core/models.py
 msgid "lien de téléchargement de l'APK"
-msgstr ""
+msgstr "lyen pou telechaje APK la"
 
 #: apps/core/models.py
 msgid "liens de menu"
-msgstr ""
+msgstr "lyen meni"
 
 #: apps/wallet/models.py
 msgid "ligne d'écriture"
-msgstr ""
+msgstr "liy ekriti"
 
 #: apps/wallet/models.py
 msgid "lignes d'écriture"
-msgstr ""
+msgstr "liy ekriti"
 
 #: apps/core/models.py
 msgid "logo"
-msgstr ""
+msgstr "logo"
 
 #: apps/core/models.py
 msgid "logo (fond sombre)"
-msgstr ""
+msgstr "logo (fon nwa)"
 
 #: apps/core/models.py
 msgid "minimum mensuel garanti du Fonds par département (HTG)"
-msgstr ""
+msgstr "minimòm garanti chak mwa pou Fon an pa depatman (HTG)"
 
 #: apps/wallet/models.py
 msgid "montants bloqués"
-msgstr ""
+msgstr "montan bloke"
 
 #: apps/audit/models.py apps/kyc/models.py
 msgid "motif"
-msgstr ""
+msgstr "rezon"
 
 #: apps/wallet/models.py
 msgid "métadonnées"
-msgstr ""
+msgstr "metadone"
 
 #: apps/core/models.py
 msgid "méthodes de paiement actives"
-msgstr ""
+msgstr "metòd peman aktif"
 
 #: apps/wallet/models.py
 msgid "nature"
-msgstr ""
+msgstr "nati"
 
 #: apps/audit/models.py
 msgid "navigateur"
-msgstr ""
+msgstr "navigatè"
 
 #: apps/core/models.py
 msgid "niveau KYC exigé pour retirer"
-msgstr ""
+msgstr "nivo KYC obligatwa pou retire"
 
 #: apps/kyc/models.py
 msgid "niveau demandé"
-msgstr ""
+msgstr "nivo mande"
 
 #: apps/kyc/models.py
 msgid "niveau examiné"
-msgstr ""
+msgstr "nivo egzamine"
 
 #: apps/kyc/models.py
 msgid "niveau validé"
-msgstr ""
+msgstr "nivo valide"
 
 #: apps/accounts/models.py apps/core/models.py apps/wallet/models.py
 msgid "nom"
-msgstr ""
+msgstr "non"
 
 #: apps/core/models.py
 msgid "nom commercial"
-msgstr ""
+msgstr "non komèsyal"
 
 #: apps/kyc/models.py
 msgid "numéro (4 derniers caractères)"
-msgstr ""
+msgstr "nimewo (4 dènye karaktè)"
 
 #: apps/core/models.py
 msgid "numéro de licence"
-msgstr ""
+msgstr "nimewo lisans"
 
 #: apps/audit/models.py
 msgid "objet"
-msgstr ""
+msgstr "objè"
 
 #: apps/core/models.py
 msgid "ordre"
-msgstr ""
+msgstr "lòd"
 
 #: apps/core/models.py
 msgid "page"
-msgstr ""
+msgstr "paj"
 
 #: apps/core/models.py
 msgid "pages"
-msgstr ""
+msgstr "paj"
 
 #: apps/core/models.py
 msgid "paramètres de la plateforme"
-msgstr ""
+msgstr "paramèt platfòm lan"
 
 #: apps/accounts/models.py
 msgid "plateforme"
-msgstr ""
+msgstr "platfòm"
 
 #: apps/kyc/models.py
 msgid "profil KYC"
-msgstr ""
+msgstr "pwofil KYC"
 
 #: apps/kyc/models.py
 msgid "profils KYC"
-msgstr ""
+msgstr "pwofil KYC"
 
 #: apps/accounts/models.py
 msgid "prénom"
-msgstr ""
+msgstr "prenon"
 
 #: apps/core/models.py
 msgid "publiée"
-msgstr ""
+msgstr "pibliye"
 
 #: apps/core/models.py
 msgid "publiée le"
-msgstr ""
+msgstr "pibliye le"
 
 #: apps/core/models.py
 msgid "retrait maximum (HTG)"
-msgstr ""
+msgstr "retrè maksimòm (HTG)"
 
 #: apps/core/models.py
 msgid "retrait minimum (HTG)"
-msgstr ""
+msgstr "retrè minimòm (HTG)"
 
 #: apps/core/models.py
 msgid "retraits max par jour (HTG)"
-msgstr ""
+msgstr "retrè maksimòm pa jou (HTG)"
 
 #: apps/kyc/models.py
 msgid "revue KYC"
-msgstr ""
+msgstr "revizyon KYC"
 
 #: apps/kyc/models.py
 msgid "revues KYC"
-msgstr ""
+msgstr "revizyon KYC"
 
 #: apps/wallet/models.py
 msgid "référence"
-msgstr ""
+msgstr "referans"
 
 #: apps/accounts/models.py
 msgid "référence fournisseur"
-msgstr ""
+msgstr "referans founisè"
 
 #: apps/core/models.py
 msgid "slogan"
-msgstr ""
+msgstr "eslogan"
 
 #: apps/wallet/admin.py
 msgid "solde (HTG)"
-msgstr ""
+msgstr "balans (HTG)"
 
 #: apps/core/models.py
 msgid "solde déposé retirable"
-msgstr ""
+msgstr "balans depo ki ka retire"
 
 #: apps/wallet/models.py
 msgid "solde négatif autorisé"
-msgstr ""
+msgstr "balans negatif otorize"
 
 #: apps/kyc/models.py
 msgid "soumis le"
-msgstr ""
+msgstr "soumèt le"
 
 #: apps/accounts/models.py apps/kyc/models.py
 msgid "statut"
-msgstr ""
+msgstr "estati"
 
 #: apps/accounts/models.py
 msgid "tentatives"
-msgstr ""
+msgstr "tantativ"
 
 #: apps/core/models.py
 msgid "texte du footer"
-msgstr ""
+msgstr "tèks pye paj la"
 
 #: apps/core/models.py
 msgid "texte du header"
-msgstr ""
+msgstr "tèks tèt paj la"
 
 #: apps/core/models.py
 msgid "titre"
-msgstr ""
+msgstr "tit"
 
 #: apps/wallet/models.py
 msgid "titulaire"
-msgstr ""
+msgstr "titilè"
 
 #: apps/core/models.py apps/kyc/models.py apps/wallet/models.py
 msgid "type"
-msgstr ""
+msgstr "kalite"
 
 #: apps/audit/models.py
 msgid "type d'objet"
-msgstr ""
+msgstr "kalite objè"
 
 #: apps/kyc/models.py
 msgid "type de pièce"
-msgstr ""
+msgstr "kalite pyès"
 
 #: apps/accounts/models.py apps/core/models.py
 msgid "téléphone"
-msgstr ""
+msgstr "telefòn"
 
 #: apps/accounts/models.py
 msgid "téléphone vérifié le"
-msgstr ""
+msgstr "telefòn verifye le"
 
 #: apps/audit/models.py
 msgid "tête de chaîne d'audit"
-msgstr ""
+msgstr "tèt chèn odit la"
 
 #: apps/accounts/models.py
 msgid "utilisateur"
-msgstr ""
+msgstr "itilizatè"
 
 #: apps/accounts/models.py
 msgid "utilisateurs"
-msgstr ""
+msgstr "itilizatè"
 
 #: apps/accounts/models.py
 msgid "verrouillé jusqu'au"
-msgstr ""
+msgstr "bloke jiska"
 
 #: apps/core/models.py
 msgid "version"
-msgstr ""
+msgstr "vèsyon"
 
 #: apps/accounts/models.py
 msgid "version de l'app"
-msgstr ""
+msgstr "vèsyon aplikasyon an"
 
 #: apps/core/models.py
 msgid "version de page"
-msgstr ""
+msgstr "vèsyon paj"
 
 #: apps/core/models.py
 msgid "version en vigueur"
-msgstr ""
+msgstr "vèsyon an vigè"
 
 #: apps/core/models.py
 msgid "version minimale de l'app"
-msgstr ""
+msgstr "vèsyon minimòm aplikasyon an"
 
 #: apps/core/models.py
 msgid "versions de pages"
-msgstr ""
+msgstr "vèsyon paj"
 
 #: apps/accounts/models.py
 msgid "vérifié le"
-msgstr ""
+msgstr "verifye le"
 
 #: apps/core/models.py
 msgid "À propos"
@@ -959,27 +959,27 @@ msgstr "Echwe"
 
 #: apps/accounts/models.py
 msgid "échecs de connexion"
-msgstr ""
+msgstr "echèk koneksyon"
 
 #: apps/wallet/models.py
 msgid "écriture"
-msgstr ""
+msgstr "ekriti"
 
 #: apps/wallet/models.py
 msgid "écritures"
-msgstr ""
+msgstr "ekriti"
 
 #: apps/payments/admin.py
 msgid "%(n)s dépôt(s) confirmé(s)."
-msgstr ""
+msgstr "%(n)s depo konfime."
 
 #: templates/payments/demo_checkout.html
 msgid "Annuler"
-msgstr ""
+msgstr "Anile"
 
 #: apps/payments/admin.py
 msgid "Annuler (retraits en file uniquement, fonds débloqués)"
-msgstr ""
+msgstr "Anile (sèlman retrè ki nan file, lajan an debloke)"
 
 #: apps/payments/models.py
 msgid "Annulé"
@@ -987,7 +987,7 @@ msgstr "Anile"
 
 #: apps/payments/admin.py
 msgid "Annulé par l'administration."
-msgstr ""
+msgstr "Administrasyon an anile l."
 
 #: apps/payments/models.py
 msgid "Anomalie (à vérifier)"
@@ -1002,6 +1002,8 @@ msgid ""
 "Aucun argent réel n'est débité. Cette page remplace la page PlopPlop en "
 "démo."
 msgstr ""
+"Pa gen okenn lajan reyèl ki retire. Paj sa a ranplase paj PlopPlop la an mòd"
+" demo."
 
 #: templates/payments/return.html
 msgid "Aucun montant n'a été ajouté à votre LotoWallet."
@@ -1040,7 +1042,7 @@ msgstr "Kreye"
 
 #: apps/core/admin.py
 msgid "Dépôts et retraits"
-msgstr ""
+msgstr "Depo ak retrè"
 
 #: apps/payments/models.py
 msgid "En attente de paiement"
@@ -1064,11 +1066,11 @@ msgstr "Voye, ap tann konfimasyon"
 
 #: apps/payments/models.py
 msgid "Erreur de traitement"
-msgstr ""
+msgstr "Erè nan tretman an"
 
 #: apps/payments/models.py
 msgid "Ignoré"
-msgstr ""
+msgstr "Inyore"
 
 #: apps/payments/services.py
 msgid "Le montant doit être compris entre %(min)s et %(max)s HTG."
@@ -1108,11 +1110,11 @@ msgstr "Peman an pa pase"
 
 #: templates/payments/demo_checkout.html
 msgid "Paiement simulé"
-msgstr ""
+msgstr "Peman simile"
 
 #: templates/payments/demo_checkout.html
 msgid "Paiement simulé (démo)"
-msgstr ""
+msgstr "Peman simile (demo)"
 
 #: apps/payments/services.py
 msgid "Plafond de retrait journalier atteint."
@@ -1120,7 +1122,7 @@ msgstr "Ou rive nan limit retrè pou jodi a."
 
 #: apps/payments/models.py
 msgid "Rejeté (signature invalide)"
-msgstr ""
+msgstr "Rejte (siyati pa valab)"
 
 #: apps/core/api/idempotency.py
 msgid "Requête déjà en cours de traitement."
@@ -1128,11 +1130,11 @@ msgstr "Demann lan deja ap trete."
 
 #: apps/payments/admin.py
 msgid "Retraits marqués échoués."
-msgstr ""
+msgstr "Retrè yo make echwe."
 
 #: apps/payments/models.py
 msgid "Reçu"
-msgstr ""
+msgstr "Resevwa"
 
 #: templates/payments/return.html
 msgid "Référence"
@@ -1148,15 +1150,15 @@ msgstr "Se sèlman yon retrè k ap tann ki ka anile."
 
 #: templates/payments/demo_checkout.html
 msgid "Simuler le paiement"
-msgstr ""
+msgstr "Simile peman an"
 
 #: apps/payments/models.py
 msgid "Traité"
-msgstr ""
+msgstr "Trete"
 
 #: apps/payments/models.py
 msgid "URL de paiement"
-msgstr ""
+msgstr "URL peman"
 
 #: apps/payments/services.py
 msgid "Une vérification d'identité est nécessaire pour retirer."
@@ -1168,163 +1170,163 @@ msgstr "Kont ou an oto-eksklizyon."
 
 #: apps/payments/admin.py
 msgid "Vérification effectuée."
-msgstr ""
+msgstr "Verifikasyon an fèt."
 
 #: apps/payments/admin.py
 msgid "Vérifier l'issue auprès de PlopPlop"
-msgstr ""
+msgstr "Verifye rezilta a kay PlopPlop"
 
 #: apps/payments/admin.py
 msgid "Vérifier maintenant auprès de PlopPlop"
-msgstr ""
+msgstr "Verifye kounye a kay PlopPlop"
 
 #: apps/core/models.py
 msgid "clé d'idempotence"
-msgstr ""
+msgstr "kle idanpotans"
 
 #: apps/core/models.py
 msgid "clés d'idempotence"
-msgstr ""
+msgstr "kle idanpotans"
 
 #: apps/payments/models.py
 msgid "code d'erreur"
-msgstr ""
+msgstr "kòd erè"
 
 #: apps/payments/models.py
 msgid "confirmé le"
-msgstr ""
+msgstr "konfime le"
 
 #: apps/payments/models.py
 msgid "corps brut"
-msgstr ""
+msgstr "kò brit"
 
 #: apps/payments/models.py
 msgid "dernière vérification"
-msgstr ""
+msgstr "dènye verifikasyon"
 
 #: apps/payments/models.py
 msgid "destinataire"
-msgstr ""
+msgstr "destinatè"
 
 #: apps/payments/models.py
 msgid "dépôt"
-msgstr ""
+msgstr "depo"
 
 #: apps/core/models.py
 msgid "dépôt maximum (HTG)"
-msgstr ""
+msgstr "depo maksimòm (HTG)"
 
 #: apps/core/models.py
 msgid "dépôt minimum (HTG)"
-msgstr ""
+msgstr "depo minimòm (HTG)"
 
 #: apps/payments/models.py
 msgid "erreur"
-msgstr ""
+msgstr "erè"
 
 #: apps/payments/models.py
 msgid "frais estimés"
-msgstr ""
+msgstr "frè estime"
 
 #: apps/payments/models.py
 msgid "frais fixes (HTG)"
-msgstr ""
+msgstr "frè fiks (HTG)"
 
 #: apps/payments/models.py
 msgid "frais minimum (HTG)"
-msgstr ""
+msgstr "frè minimòm (HTG)"
 
 #: apps/payments/models.py
 msgid "frais réels"
-msgstr ""
+msgstr "frè reyèl"
 
 #: apps/payments/models.py
 msgid "message"
-msgstr ""
+msgstr "mesaj"
 
 #: apps/payments/models.py
 msgid "montant (HTG)"
-msgstr ""
+msgstr "montan (HTG)"
 
 #: apps/payments/models.py
 msgid "montant envoyé (HTG)"
-msgstr ""
+msgstr "montan voye (HTG)"
 
 #: apps/payments/models.py
 msgid "méthode"
-msgstr ""
+msgstr "metòd"
 
 #: apps/payments/models.py
 msgid "player = retrait joueur ; fund = décaissement Fonds"
-msgstr ""
+msgstr "player = retrè jwè ; fund = vèsman Fon"
 
 #: apps/payments/models.py
 msgid "prestataire"
-msgstr ""
+msgstr "prestatè"
 
 #: apps/payments/models.py
 msgid "retrait"
-msgstr ""
+msgstr "retrè"
 
 #: apps/payments/models.py
 msgid "retraits"
-msgstr ""
+msgstr "retrè"
 
 #: apps/payments/models.py
 msgid "règle de frais de retrait"
-msgstr ""
+msgstr "règ frè retrè"
 
 #: apps/payments/models.py
 msgid "règles de frais de retrait"
-msgstr ""
+msgstr "règ frè retrè"
 
 #: apps/payments/models.py
 msgid "référence MonCash/NatCash"
-msgstr ""
+msgstr "referans MonCash/NatCash"
 
 #: apps/payments/models.py
 msgid "résultat"
-msgstr ""
+msgstr "rezilta"
 
 #: apps/payments/models.py
 msgid "signature"
-msgstr ""
+msgstr "siyati"
 
 #: apps/payments/models.py
 msgid "signature valide"
-msgstr ""
+msgstr "siyati valab"
 
 #: apps/payments/models.py
 msgid "taux (%)"
-msgstr ""
+msgstr "to (%)"
 
 #: apps/payments/models.py
 msgid "tentative de retrait"
-msgstr ""
+msgstr "tantativ retrè"
 
 #: apps/payments/models.py
 msgid "tentatives de retrait"
-msgstr ""
+msgstr "tantativ retrè"
 
 #: apps/payments/models.py
 msgid "transaction prestataire"
-msgstr ""
+msgstr "tranzaksyon prestatè"
 
 #: apps/payments/models.py
 msgid "webhook reçu"
-msgstr ""
+msgstr "webhook resevwa"
 
 #: apps/payments/models.py
 msgid "webhooks reçus"
-msgstr ""
+msgstr "webhook resevwa"
 
 #: apps/payments/admin.py
 msgid "Échec confirmé par l'administration."
-msgstr ""
+msgstr "Administrasyon an konfime echèk la."
 
 #: apps/payments/models.py
 msgid "événement"
-msgstr ""
+msgstr "evènman"
 
 #: templates/payments/return.html
 msgid "%(amount)s HTG ont été ajoutés à votre LotoWallet."
@@ -1340,7 +1342,7 @@ msgstr "Aksepte dènye vèsyon kondisyon yo ak règleman an."
 
 #: apps/audit/approvals.py
 msgid "Action réservée aux administrateurs."
-msgstr ""
+msgstr "Aksyon sa a rezève pou administratè yo."
 
 #: apps/draws/models.py
 msgid "Annuler et rembourser"
@@ -1348,15 +1350,15 @@ msgstr "Anile epi ranbouse"
 
 #: apps/draws/admin.py
 msgid "Appliquer les décisions de seuil (colonne « décision »)"
-msgstr ""
+msgstr "Aplike desizyon sèy yo (kolòn « desizyon »)"
 
 #: apps/audit/admin.py
 msgid "Approuver (vous devez être un autre administrateur)"
-msgstr ""
+msgstr "Apwouve (se yon lòt administratè ki dwe fè l)"
 
 #: apps/audit/models.py
 msgid "Approuvée et exécutée"
-msgstr ""
+msgstr "Apwouve epi egzekite"
 
 #: apps/draws/models.py
 msgid "Au choix du joueur"
@@ -1372,15 +1374,15 @@ msgstr "Pa gen tiraj pwograme pou kounye a."
 
 #: apps/draws/services.py
 msgid "Aucun tirage suivant ouvert pour reporter les billets."
-msgstr ""
+msgstr "Pa gen tiraj ki louvri apre sa pou transfere tikè yo."
 
 #: apps/draws/services.py
 msgid "Aucune décision n'est attendue."
-msgstr ""
+msgstr "Pa gen okenn desizyon k ap tann."
 
 #: apps/accounting/models.py
 msgid "Aucune règle de répartition des recettes en vigueur."
-msgstr ""
+msgstr "Pa gen règ repatisyon resèt ki an vigè."
 
 #: templates/draws/detail.html templates/draws/list.html
 msgid "Billet"
@@ -1388,11 +1390,11 @@ msgstr "Tikè"
 
 #: apps/draws/admin.py
 msgid "Billets"
-msgstr ""
+msgstr "Tikè"
 
 #: apps/draws/admin.py
 msgid "Billets et gains"
-msgstr ""
+msgstr "Tikè ak genyen"
 
 #: apps/draws/models.py
 msgid "Brouillon"
@@ -1400,11 +1402,11 @@ msgstr "Bouyon"
 
 #: apps/draws/admin.py
 msgid "Calendrier"
-msgstr ""
+msgstr "Kalandriye"
 
 #: apps/draws/admin.py
 msgid "Calendrier (heure de Port-au-Prince)"
-msgstr ""
+msgstr "Kalandriye (lè Pòtoprens)"
 
 #: apps/draws/services.py
 msgid "Ce département ne participe pas à ce tirage."
@@ -1412,15 +1414,15 @@ msgstr "Depatman sa a pa nan tiraj sa a."
 
 #: apps/draws/services.py
 msgid "Ce tirage ne peut pas être tiré maintenant."
-msgstr ""
+msgstr "Tiraj sa a pa ka fèt kounye a."
 
 #: apps/draws/services.py
 msgid "Ce tirage ne peut plus être annulé."
-msgstr ""
+msgstr "Tiraj sa a pa ka anile ankò."
 
 #: apps/audit/approvals.py
 msgid "Cette demande a déjà été traitée."
-msgstr ""
+msgstr "Demann sa a te deja trete."
 
 #: apps/draws/services.py
 msgid "Choisissez un département."
@@ -1440,7 +1442,7 @@ msgstr "Lavant fèmen"
 
 #: apps/draws/models.py
 msgid "Configuration figée : %(fields)s ne peut plus être modifié."
-msgstr ""
+msgstr "Konfigirasyon fiks : ou pa ka chanje %(fields)s ankò."
 
 #: apps/prizes/models.py
 msgid "Crédité au LotoWallet"
@@ -1452,11 +1454,11 @@ msgstr "Emisyon an dirèk"
 
 #: apps/draws/models.py
 msgid "Dimanche"
-msgstr ""
+msgstr "Dimanch"
 
 #: apps/draws/services.py
 msgid "Décision invalide."
-msgstr ""
+msgstr "Desizyon an pa valab."
 
 #: apps/draws/models.py
 msgid "Décision requise (seuil)"
@@ -1480,7 +1482,7 @@ msgstr "Anprent règ yo"
 
 #: apps/audit/models.py
 msgid "En attente de validation"
-msgstr ""
+msgstr "Ap tann validasyon"
 
 #: apps/draws/models.py
 msgid "En ligne, automatique et vérifiable"
@@ -1496,7 +1498,7 @@ msgstr "Ekspire (ale nan Fon an)"
 
 #: apps/accounting/models.py
 msgid "Fonds LotoPreneur (%)"
-msgstr ""
+msgstr "Fon LotoPreneur (%)"
 
 #: apps/draws/models.py
 msgid "Gagnant"
@@ -1508,15 +1510,15 @@ msgstr "Moun ki genyen"
 
 #: apps/draws/models.py
 msgid "Indiquez le lieu du tirage physique."
-msgstr ""
+msgstr "Endike kote tiraj fizik la ap fèt."
 
 #: apps/draws/models.py
 msgid "Indiquez le montant du gain fixe."
-msgstr ""
+msgstr "Endike montan genyen fiks la."
 
 #: apps/draws/models.py
 msgid "Indiquez le pourcentage des ventes."
-msgstr ""
+msgstr "Endike pousantaj sou lavant yo."
 
 #: apps/draws/services.py
 msgid "Indiquez votre département de résidence dans votre profil."
@@ -1524,19 +1526,19 @@ msgstr "Mete depatman kote w rete nan pwofil ou."
 
 #: apps/draws/models.py
 msgid "Jeudi"
-msgstr ""
+msgstr "Jedi"
 
 #: apps/audit/approvals.py
 msgid "La validation doit être faite par un autre administrateur."
-msgstr ""
+msgstr "Se yon lòt administratè ki dwe valide."
 
 #: apps/draws/models.py
 msgid "Le regroupement national n'a de sens qu'en mode départemental."
-msgstr ""
+msgstr "Regwoupman nasyonal la gen sans sèlman nan mòd depatmantal."
 
 #: apps/draws/services.py
 msgid "Le tirage n'est pas programmé."
-msgstr ""
+msgstr "Tiraj la pa pwograme."
 
 #: apps/draws/api/views.py
 msgid "Les résultats ne sont pas encore publiés."
@@ -1548,7 +1550,7 @@ msgstr "Lavant pou tiraj sa a fèmen."
 
 #: apps/draws/services.py
 msgid "Les ventes ne sont pas ouvertes."
-msgstr ""
+msgstr "Lavant yo pa louvri."
 
 #: templates/draws/detail.html
 msgid "Lieu"
@@ -1560,7 +1562,7 @@ msgstr "Ou rive nan limit %(max)s tikè pou chak jwè."
 
 #: apps/draws/models.py
 msgid "Lundi"
-msgstr ""
+msgstr "Lendi"
 
 #: apps/draws/models.py
 msgid "Maintenir le tirage"
@@ -1568,23 +1570,23 @@ msgstr "Kenbe tiraj la"
 
 #: apps/draws/models.py
 msgid "Mardi"
-msgstr ""
+msgstr "Madi"
 
 #: apps/payments/admin.py
 msgid "Marquer échoué après vérification chez PlopPlop (fonds débloqués)"
-msgstr ""
+msgstr "Make l echwe apre verifikasyon kay PlopPlop (lajan an debloke)"
 
 #: apps/draws/models.py
 msgid "Mercredi"
-msgstr ""
+msgstr "Mèkredi"
 
 #: apps/draws/admin.py
 msgid "Mode"
-msgstr ""
+msgstr "Mòd"
 
 #: apps/draws/services.py
 msgid "Mode d'annulation invalide."
-msgstr ""
+msgstr "Mòd anilasyon an pa valab."
 
 #: apps/draws/models.py
 msgid "Montant fixe"
@@ -1592,7 +1594,7 @@ msgstr "Montan fiks"
 
 #: apps/draws/admin.py
 msgid "Motif"
-msgstr ""
+msgstr "Rezon"
 
 #: apps/draws/models.py
 msgid "National (lieu du joueur ignoré)"
@@ -1604,7 +1606,7 @@ msgstr "Pa genyen"
 
 #: apps/draws/models.py
 msgid "Ordre attendu : ouverture < clôture ≤ tirage."
-msgstr ""
+msgstr "Lòd ki atann : ouvèti < fèmti ≤ tiraj."
 
 #: templates/draws/detail.html
 msgid "Ouverture des ventes"
@@ -1612,11 +1614,11 @@ msgstr "Lavant louvri"
 
 #: apps/draws/admin.py
 msgid "Ouvrir les ventes maintenant"
-msgstr ""
+msgstr "Louvri lavant yo kounye a"
 
 #: apps/draws/models.py
 msgid "Par département en mode départemental, total en mode national."
-msgstr ""
+msgstr "Pa depatman nan mòd depatmantal, total nan mòd nasyonal."
 
 #: apps/draws/models.py
 msgid "Payée"
@@ -1644,7 +1646,7 @@ msgstr "Pwochen tiraj yo"
 
 #: apps/draws/admin.py
 msgid "Programmer (brouillon → programmé)"
-msgstr ""
+msgstr "Pwograme (bouyon → pwograme)"
 
 #: apps/draws/models.py
 msgid "Programmé"
@@ -1664,19 +1666,19 @@ msgstr "Mete ansanm"
 
 #: apps/audit/admin.py
 msgid "Rejeter"
-msgstr ""
+msgstr "Rejte"
 
 #: apps/audit/admin.py
 msgid "Rejeté depuis l'admin."
-msgstr ""
+msgstr "Rejte nan admin lan."
 
 #: apps/audit/models.py
 msgid "Rejetée"
-msgstr ""
+msgstr "Rejte"
 
 #: apps/draws/models.py
 msgid "Remboursement au LotoWallet"
-msgstr ""
+msgstr "Ranbousman nan LotoWallet"
 
 #: apps/draws/models.py
 msgid "Remboursé"
@@ -1688,7 +1690,7 @@ msgstr "Ranbouse"
 
 #: apps/draws/models.py
 msgid "Report au tirage suivant"
-msgstr ""
+msgstr "Transfere nan tiraj apre a"
 
 #: apps/draws/models.py
 msgid "Reporter les billets au tirage suivant"
@@ -1716,15 +1718,15 @@ msgstr "Rezilta yo pibliye"
 
 #: apps/draws/models.py
 msgid "Samedi"
-msgstr ""
+msgstr "Samdi"
 
 #: apps/draws/admin.py
 msgid "Seuil minimum"
-msgstr ""
+msgstr "Sèy minimòm"
 
 #: apps/draws/services.py
 msgid "Seul un brouillon peut être programmé."
-msgstr ""
+msgstr "Se sèlman yon bouyon ki ka pwograme."
 
 #: apps/draws/models.py
 msgid "Sous le seuil"
@@ -1744,7 +1746,7 @@ msgstr "Tiraj la ap fèt"
 
 #: apps/draws/admin.py
 msgid "Tirage physique"
-msgstr ""
+msgstr "Tiraj fizik"
 
 #: templates/draws/list.html
 msgid "Tirages"
@@ -1764,11 +1766,11 @@ msgstr "Transparans"
 
 #: apps/audit/approvals.py
 msgid "Un motif est obligatoire."
-msgstr ""
+msgstr "Fòk ou bay yon rezon."
 
 #: apps/audit/approvals.py
 msgid "Une demande identique attend déjà une validation."
-msgstr ""
+msgstr "Gen yon menm demann k ap tann validasyon deja."
 
 #: apps/draws/models.py
 msgid "Valide"
@@ -1776,7 +1778,7 @@ msgstr "Valab"
 
 #: apps/draws/models.py
 msgid "Vendredi"
-msgstr ""
+msgstr "Vandredi"
 
 #: apps/draws/models.py
 msgid "Ventes clôturées"
@@ -1792,171 +1794,171 @@ msgstr "Verifye tiraj la poukont ou ak prèv ki pibliye a"
 
 #: apps/draws/models.py
 msgid "action par défaut si seuil non atteint"
-msgstr ""
+msgstr "aksyon pa defo si sèy la pa rive"
 
 #: apps/draws/models.py
 msgid "annulation de tirage"
-msgstr ""
+msgstr "anilasyon tiraj"
 
 #: apps/draws/models.py
 msgid "annulations de tirage"
-msgstr ""
+msgstr "anilasyon tiraj"
 
 #: apps/accounting/admin.py
 msgid "annulée"
-msgstr ""
+msgstr "anile"
 
 #: apps/draws/models.py
 msgid "billet"
-msgstr ""
+msgstr "tikè"
 
 #: apps/draws/models.py
 msgid "billets"
-msgstr ""
+msgstr "tikè"
 
 #: apps/draws/models.py
 msgid "billets max par joueur"
-msgstr ""
+msgstr "kantite tikè maksimòm pou chak jwè"
 
 #: apps/draws/models.py
 msgid "choix du département"
-msgstr ""
+msgstr "chwa depatman"
 
 #: apps/draws/models.py
 msgid "clé"
-msgstr ""
+msgstr "kle"
 
 #: apps/draws/models.py
 msgid "clôture des ventes"
-msgstr ""
+msgstr "fèmti lavant"
 
 #: apps/draws/models.py
 msgid "clôture des ventes (minutes avant le tirage)"
-msgstr ""
+msgstr "fèmti lavant (minit anvan tiraj la)"
 
 #: apps/draws/models.py
 msgid "commande de billets"
-msgstr ""
+msgstr "kòmand tikè"
 
 #: apps/payments/models.py
 msgid "commande liée"
-msgstr ""
+msgstr "kòmand ki lye"
 
 #: apps/draws/models.py
 msgid "commandes de billets"
-msgstr ""
+msgstr "kòmand tikè"
 
 #: apps/draws/models.py
 msgid "configuration figée"
-msgstr ""
+msgstr "konfigirasyon fiks"
 
 #: apps/draws/models.py
 msgid "date et heure du tirage"
-msgstr ""
+msgstr "dat ak lè tiraj la"
 
 #: apps/prizes/models.py
 msgid "date limite de réclamation"
-msgstr ""
+msgstr "dènye dat pou reklame"
 
 #: apps/draws/admin.py
 msgid "demande d'annulation envoyée pour validation"
-msgstr ""
+msgstr "demann anilasyon voye pou validasyon"
 
 #: apps/audit/models.py
 msgid "demandé par"
-msgstr ""
+msgstr "mande pa"
 
 #: apps/audit/models.py
 msgid "décidé par"
-msgstr ""
+msgstr "deside pa"
 
 #: apps/draws/models.py
 msgid "décision (seuil)"
-msgstr ""
+msgstr "desizyon (sèy)"
 
 #: apps/draws/admin.py
 msgid "décisions appliquées"
-msgstr ""
+msgstr "desizyon aplike"
 
 #: apps/accounting/models.py
 msgid "détail"
-msgstr ""
+msgstr "detay"
 
 #: apps/draws/models.py
 msgid "empreinte SHA-256"
-msgstr ""
+msgstr "anprent SHA-256"
 
 #: apps/draws/models.py
 msgid "empreinte combinée des listes"
-msgstr ""
+msgstr "anprent konbine lis yo"
 
 #: apps/draws/models.py
 msgid "empreinte de la configuration"
-msgstr ""
+msgstr "anprent konfigirasyon an"
 
 #: apps/accounting/models.py
 msgid "en vigueur à partir du"
-msgstr ""
+msgstr "an vigè apati"
 
 #: apps/draws/models.py
 msgid "engagement SHA-256(S)"
-msgstr ""
+msgstr "angajman SHA-256(S)"
 
 #: apps/accounting/models.py
 msgid "exploitation (%)"
-msgstr ""
+msgstr "operasyon (%)"
 
 #: apps/prizes/models.py
 msgid "gain"
-msgstr ""
+msgstr "genyen"
 
 #: apps/draws/models.py
 msgid "gain en % des ventes du pool"
-msgstr ""
+msgstr "genyen an % sou lavant pool la"
 
 #: apps/draws/models.py
 msgid "gain fixe"
-msgstr ""
+msgstr "genyen fiks"
 
 #: apps/draws/models.py
 msgid "gain fixe par pool (HTG)"
-msgstr ""
+msgstr "genyen fiks pa pool (HTG)"
 
 #: apps/draws/models.py
 msgid "graine finale"
-msgstr ""
+msgstr "grenn final"
 
 #: apps/draws/models.py
 msgid "graine secrète S"
-msgstr ""
+msgstr "grenn sekrè S"
 
 #: apps/draws/models.py
 msgid "heure du tirage (Port-au-Prince)"
-msgstr ""
+msgstr "lè tiraj la (Pòtoprens)"
 
 #: apps/draws/models.py
 msgid "huissier ou témoins"
-msgstr ""
+msgstr "wisye oswa temwen"
 
 #: apps/draws/models.py
 msgid "jour du tirage"
-msgstr ""
+msgstr "jou tiraj la"
 
 #: apps/draws/models.py
 msgid "lien de diffusion"
-msgstr ""
+msgstr "lyen difizyon"
 
 #: apps/draws/models.py
 msgid "lieu (tirage physique)"
-msgstr ""
+msgstr "kote (tiraj fizik)"
 
 #: apps/draws/models.py
 msgid "liste PDF"
-msgstr ""
+msgstr "lis PDF"
 
 #: apps/draws/models.py
 msgid "liste canonique (CSV)"
-msgstr ""
+msgstr "lis kanonik (CSV)"
 
 #: apps/draws/models.py templates/draws/detail.html
 msgid "liste figée"
@@ -1964,207 +1966,207 @@ msgstr "lis fiks"
 
 #: apps/draws/models.py
 msgid "listes figées"
-msgstr ""
+msgstr "lis fiks"
 
 #: apps/draws/models.py
 msgid "mode de tirage"
-msgstr ""
+msgstr "mòd tiraj"
 
 #: apps/draws/models.py
 msgid "mode géographique"
-msgstr ""
+msgstr "mòd jewografik"
 
 #: apps/draws/models.py
 msgid "modèle de tirage"
-msgstr ""
+msgstr "modèl tiraj"
 
 #: apps/draws/models.py
 msgid "modèles de tirage"
-msgstr ""
+msgstr "modèl tiraj"
 
 #: apps/draws/models.py
 msgid "montant"
-msgstr ""
+msgstr "montan"
 
 #: apps/accounting/models.py
 msgid "montant ventilé"
-msgstr ""
+msgstr "montan repati"
 
 #: apps/draws/models.py
 msgid "méthode du tirage physique"
-msgstr ""
+msgstr "metòd tiraj fizik la"
 
 #: apps/draws/models.py
 msgid "national"
-msgstr ""
+msgstr "nasyonal"
 
 #: apps/draws/models.py
 msgid "nombre de gagnants"
-msgstr ""
+msgstr "kantite moun ki genyen"
 
 #: apps/draws/models.py
 msgid "nombre de gagnants par pool"
-msgstr ""
+msgstr "kantite moun ki genyen pa pool"
 
 #: apps/audit/models.py
 msgid "note de décision"
-msgstr ""
+msgstr "nòt desizyon"
 
 #: apps/draws/models.py
 msgid "numéro d'ordre"
-msgstr ""
+msgstr "nimewo lòd"
 
 #: apps/draws/models.py
 msgid "numéros gagnants par pool"
-msgstr ""
+msgstr "nimewo ki genyen pa pool"
 
 #: apps/draws/models.py
 msgid "ordre de traitement des pools"
-msgstr ""
+msgstr "lòd tretman pool yo"
 
 #: apps/draws/models.py
 msgid "ouverture des ventes"
-msgstr ""
+msgstr "ouvèti lavant"
 
 #: apps/draws/models.py
 msgid "ouverture des ventes (jours avant le tirage)"
-msgstr ""
+msgstr "ouvèti lavant (jou anvan tiraj la)"
 
 #: apps/audit/models.py
 msgid "paramètres"
-msgstr ""
+msgstr "paramèt"
 
 #: apps/draws/models.py
 msgid "payé le"
-msgstr ""
+msgstr "peye le"
 
 #: apps/draws/models.py
 msgid "pool"
-msgstr ""
+msgstr "pool"
 
 #: apps/draws/models.py
 msgid "pools"
-msgstr ""
+msgstr "pool"
 
 #: apps/draws/models.py
 msgid "prix"
-msgstr ""
+msgstr "pri"
 
 #: apps/accounting/models.py
 msgid "prix (%)"
-msgstr ""
+msgstr "pri (%)"
 
 #: apps/draws/models.py
 msgid "prix du billet (HTG)"
-msgstr ""
+msgstr "pri tikè a (HTG)"
 
 #: apps/draws/models.py
 msgid "prix unitaire"
-msgstr ""
+msgstr "pri inite"
 
 #: apps/draws/admin.py
 msgid "programmé"
-msgstr ""
+msgstr "pwograme"
 
 #: apps/draws/models.py
 msgid "publié le"
-msgstr ""
+msgstr "pibliye le"
 
 #: apps/draws/models.py
 msgid "quantité"
-msgstr ""
+msgstr "kantite"
 
 #: apps/prizes/models.py
 msgid "rang du tirage"
-msgstr ""
+msgstr "ran tiraj la"
 
 #: apps/draws/models.py
 msgid "reporté depuis"
-msgstr ""
+msgstr "transfere soti nan"
 
 #: apps/draws/models.py
 msgid "round drand annoncé"
-msgstr ""
+msgstr "round drand anonse"
 
 #: apps/accounting/models.py
 msgid "règle de répartition des recettes"
-msgstr ""
+msgstr "règ repatisyon resèt"
 
 #: apps/accounting/models.py
 msgid "règles de répartition des recettes"
-msgstr ""
+msgstr "règ repatisyon resèt"
 
 #: apps/accounting/models.py
 msgid "réserve (%)"
-msgstr ""
+msgstr "rezèv (%)"
 
 #: apps/draws/models.py
 msgid "résultat de tirage"
-msgstr ""
+msgstr "rezilta tiraj"
 
 #: apps/draws/models.py
 msgid "résultats de tirage"
-msgstr ""
+msgstr "rezilta tiraj"
 
 #: apps/draws/models.py
 msgid "seuil minimum de billets par pool"
-msgstr ""
+msgstr "sèy minimòm tikè pa pool"
 
 #: apps/draws/models.py
 msgid "signature drand"
-msgstr ""
+msgstr "siyati drand"
 
 #: apps/accounting/models.py
 msgid "taxes (%)"
-msgstr ""
+msgstr "taks (%)"
 
 #: apps/draws/models.py
 msgid "tirage"
-msgstr ""
+msgstr "tiraj"
 
 #: apps/draws/models.py
 msgid "tirages"
-msgstr ""
+msgstr "tiraj"
 
 #: apps/draws/models.py
 msgid "type de gain"
-msgstr ""
+msgstr "kalite genyen"
 
 #: apps/draws/models.py
 msgid "un seul gain par joueur et par tirage"
-msgstr ""
+msgstr "yon sèl genyen pou chak jwè pa tiraj"
 
 #: apps/draws/models.py
 msgid "valeur drand"
-msgstr ""
+msgstr "valè drand"
 
 #: apps/audit/models.py
 msgid "validation à deux"
-msgstr ""
+msgstr "validasyon a de"
 
 #: apps/audit/models.py
 msgid "validations à deux"
-msgstr ""
+msgstr "validasyon a de"
 
 #: apps/draws/models.py
 msgid "ventes"
-msgstr ""
+msgstr "lavant"
 
 #: apps/draws/admin.py
 msgid "ventes ouvertes"
-msgstr ""
+msgstr "lavant louvri"
 
 #: apps/accounting/models.py
 msgid "ventilation de vente"
-msgstr ""
+msgstr "repatisyon lavant"
 
 #: apps/accounting/models.py
 msgid "ventilations de ventes"
-msgstr ""
+msgstr "repatisyon lavant"
 
 #: apps/audit/models.py
 msgid "Échec à l'exécution"
-msgstr ""
+msgstr "Echèk nan egzekisyon"
 
 #: apps/draws/models.py
 msgid "Échouée"
@@ -2172,7 +2174,7 @@ msgstr "Echwe"
 
 #: templates/admin/draws/physical_results.html
 msgid "Accueil"
-msgstr ""
+msgstr "Akèy"
 
 #: apps/prizes/models.py
 msgid "Annulé (non réclamé)"
@@ -2180,73 +2182,75 @@ msgstr "Anile (pa reklame)"
 
 #: apps/prizes/services.py
 msgid "Banque et numéro de chèque obligatoires."
-msgstr ""
+msgstr "Bank ak nimewo chèk obligatwa."
 
 #: apps/prizes/services.py
 msgid "Ce chèque n'est plus à remettre."
-msgstr ""
+msgstr "Chèk sa a pa pou remèt ankò."
 
 #: apps/prizes/services.py
 msgid "Ce numéro de chèque est déjà utilisé."
-msgstr ""
+msgstr "Nimewo chèk sa a deja itilize."
 
 #: apps/draws/physical.py
 msgid "Ce tirage n'est pas un tirage physique."
-msgstr ""
+msgstr "Tiraj sa a pa yon tiraj fizik."
 
 #: apps/draws/physical.py
 msgid "Ces résultats ont été remplacés par une saisie plus récente."
-msgstr ""
+msgstr "Yon antre ki pi resan ranplase rezilta sa yo."
 
 #: templates/admin/draws/physical_results.html
 msgid "Chiffres à tirer"
-msgstr ""
+msgstr "Chif pou tire"
 
 #: apps/wallet/models.py
 msgid "Chèque de gain"
-msgstr ""
+msgstr "Chèk genyen"
 
 #: templates/admin/draws/physical_results.html
 msgid "Dernière saisie"
-msgstr ""
+msgstr "Dènye antre"
 
 #: templates/admin/draws/physical_results.html
 msgid "Enregistrer et demander la validation"
-msgstr ""
+msgstr "Anrejistre epi mande validasyon"
 
 #: templates/admin/draws/physical_results.html
 msgid "Fichier vidéo (facultatif)"
-msgstr ""
+msgstr "Fichye videyo (si ou vle)"
 
 #: apps/prizes/admin.py
 msgid ""
 "Je confirme avoir vérifié la pièce d'identité du gagnant et lui avoir remis "
 "le chèque."
 msgstr ""
+"Mwen konfime mwen verifye pyès idantite moun ki genyen an epi mwen remèt li "
+"chèk la."
 
 #: apps/prizes/services.py
 msgid "La pièce d'identité présentée par le gagnant est obligatoire."
-msgstr ""
+msgstr "Pyès idantite moun ki genyen an obligatwa."
 
 #: apps/accounting/models.py
 msgid "La somme des taux doit être égale à 100 (actuellement %(total)s)."
-msgstr ""
+msgstr "Total to yo dwe egal 100 (kounye a %(total)s)."
 
 #: apps/draws/physical.py
 msgid "Le procès-verbal signé est obligatoire."
-msgstr ""
+msgstr "Pwosèvèbal siyen an obligatwa."
 
 #: apps/draws/physical.py
 msgid "Le tirage n'a pas encore eu lieu."
-msgstr ""
+msgstr "Tiraj la poko fèt."
 
 #: templates/admin/draws/physical_results.html
 msgid "Lien de la vidéo"
-msgstr ""
+msgstr "Lyen videyo a"
 
 #: templates/admin/draws/physical_results.html
 msgid "Méthode"
-msgstr ""
+msgstr "Metòd"
 
 #: apps/draws/physical.py
 msgid "National"
@@ -2254,11 +2258,11 @@ msgstr "Nasyonal"
 
 #: apps/prizes/admin.py
 msgid "Numéro de la pièce"
-msgstr ""
+msgstr "Nimewo pyès la"
 
 #: templates/admin/draws/physical_results.html
 msgid "Numéros tirés, dans l'ordre"
-msgstr ""
+msgstr "Nimewo ki soti yo, nan lòd"
 
 #: templates/draws/detail.html
 msgid "Numéros tirés, dans l'ordre (barrés : écartés)"
@@ -2266,11 +2270,11 @@ msgstr "Nimewo ki soti yo, nan lòd (bare : yo pa konte)"
 
 #: templates/admin/draws/physical_results.html
 msgid "Observations"
-msgstr ""
+msgstr "Obsèvasyon"
 
 #: apps/draws/models.py
 msgid "Par pool : liste ordonnée de {number, accepted, reason}."
-msgstr ""
+msgstr "Pa pool : lis an lòd {number, accepted, reason}."
 
 #: apps/prizes/models.py
 msgid "Permis de conduire"
@@ -2282,7 +2286,7 @@ msgstr "Pwosè-vèbal ki siyen"
 
 #: templates/admin/draws/physical_results.html
 msgid "Procès-verbal signé (PDF ou photo)"
-msgstr ""
+msgstr "Pwosèvèbal siyen (PDF oswa foto)"
 
 #: apps/prizes/models.py
 msgid "Remis au gagnant"
@@ -2290,24 +2294,24 @@ msgstr "Remèt bay moun ki genyen an"
 
 #: apps/draws/admin.py templates/admin/draws/physical_results.html
 msgid "Résultats du tirage physique"
-msgstr ""
+msgstr "Rezilta tiraj fizik la"
 
 #: apps/draws/physical.py
 msgid "Résultats du tirage physique saisis."
-msgstr ""
+msgstr "Rezilta tiraj fizik la antre."
 
 #: apps/draws/admin.py
 msgid ""
 "Saisie enregistrée : un second administrateur doit maintenant la valider."
-msgstr ""
+msgstr "Antre a anrejistre : kounye a yon dezyèm administratè dwe valide l."
 
 #: apps/draws/admin.py
 msgid "Saisir les numéros tirés"
-msgstr ""
+msgstr "Antre nimewo ki soti yo"
 
 #: apps/draws/physical.py
 msgid "Saisissez uniquement des numéros séparés par des virgules."
-msgstr ""
+msgstr "Tape sèlman nimewo separe ak vigil."
 
 #: templates/admin/draws/physical_results.html
 msgid ""
@@ -2315,10 +2319,14 @@ msgid ""
 "l'ordre, y compris ceux qui ont été écartés. Un second administrateur devra "
 "valider la saisie avant publication."
 msgstr ""
+"Pou chak pool, tape <strong>tout</strong> nimewo ki soti yo nan lòd, menm sa"
+" yo ki pa konte. Yon dezyèm administratè ap dwe valide antre a anvan "
+"piblikasyon."
 
 #: apps/prizes/services.py
 msgid "Seul un gain déclaré, non encore payé, peut recevoir un chèque."
 msgstr ""
+"Se sèlman yon genyen ki deklare, ki poko peye, ki ka resevwa yon chèk."
 
 #: templates/draws/detail.html
 msgid "Tirage en direct"
@@ -2326,17 +2334,19 @@ msgstr "Tiraj an dirèk"
 
 #: templates/admin/draws/physical_results.html
 msgid "Témoins"
-msgstr ""
+msgstr "Temwen"
 
 #: apps/draws/physical.py
 msgid "Une saisie attend déjà la validation d'un second administrateur."
-msgstr ""
+msgstr "Gen yon antre k ap tann validasyon yon dezyèm administratè deja."
 
 #: templates/admin/draws/physical_results.html
 msgid ""
 "Une saisie attend la validation d'un second administrateur (menu « "
 "Validations à deux »)."
 msgstr ""
+"Gen yon antre k ap tann validasyon yon dezyèm administratè (meni « "
+"Validasyon a de »)."
 
 #: templates/draws/detail.html
 msgid "Vidéo du tirage"
@@ -2348,103 +2358,103 @@ msgstr "Videyo tiraj la (fichye)"
 
 #: apps/draws/physical.py
 msgid "au-delà du nombre de gagnants"
-msgstr ""
+msgstr "depase kantite moun ki genyen"
 
 #: apps/prizes/models.py
 msgid "banque"
-msgstr ""
+msgstr "bank"
 
 #: apps/prizes/models.py
 msgid "chèque de gain"
-msgstr ""
+msgstr "chèk genyen"
 
 #: apps/prizes/models.py
 msgid "chèques de gains"
-msgstr ""
+msgstr "chèk genyen"
 
 #: apps/draws/physical.py
 msgid "déjà sorti"
-msgstr ""
+msgstr "deja soti"
 
 #: apps/draws/models.py
 msgid "fichier vidéo"
-msgstr ""
+msgstr "fichye videyo"
 
 #: apps/draws/physical.py
 msgid "joueur déjà gagnant"
-msgstr ""
+msgstr "jwè ki deja genyen"
 
 #: apps/draws/models.py
 msgid "lien de la vidéo"
-msgstr ""
+msgstr "lyen videyo a"
 
 #: apps/draws/physical.py
 msgid "numéro 0"
-msgstr ""
+msgstr "nimewo 0"
 
 #: apps/prizes/models.py
 msgid "numéro du chèque"
-msgstr ""
+msgstr "nimewo chèk la"
 
 #: apps/draws/models.py
 msgid "numéros gagnants retenus"
-msgstr ""
+msgstr "nimewo ki genyen ki konte"
 
 #: apps/draws/models.py
 msgid "numéros tirés"
-msgstr ""
+msgstr "nimewo ki soti"
 
 #: apps/draws/models.py
 msgid "observations"
-msgstr ""
+msgstr "obsèvasyon"
 
 #: apps/prizes/models.py
 msgid "photo ou signature de remise"
-msgstr ""
+msgstr "foto oswa siyati remèt"
 
 #: apps/prizes/models.py
 msgid "pièce présentée"
-msgstr ""
+msgstr "pyès ki prezante"
 
 #: apps/draws/models.py
 msgid "procès-verbal publié"
-msgstr ""
+msgstr "pwosèvèbal pibliye"
 
 #: apps/draws/models.py
 msgid "procès-verbal signé"
-msgstr ""
+msgstr "pwosèvèbal siyen"
 
 #: apps/prizes/models.py
 msgid "remis le"
-msgstr ""
+msgstr "remèt le"
 
 #: apps/prizes/models.py
 msgid "remis par"
-msgstr ""
+msgstr "remèt pa"
 
 #: apps/draws/models.py
 msgid "saisi le"
-msgstr ""
+msgstr "antre le"
 
 #: apps/draws/models.py
 msgid "saisi par"
-msgstr ""
+msgstr "antre pa"
 
 #: apps/draws/models.py
 msgid "saisie de tirage physique"
-msgstr ""
+msgstr "antre tiraj fizik"
 
 #: apps/draws/models.py
 msgid "saisies de tirages physiques"
-msgstr ""
+msgstr "antre tiraj fizik"
 
 #: apps/draws/physical.py
 msgid "supérieur au nombre de billets"
-msgstr ""
+msgstr "plis pase kantite tikè"
 
 #: apps/draws/models.py
 msgid "validé le"
-msgstr ""
+msgstr "valide le"
 
 #: apps/prizes/models.py
 msgid "Émis, à remettre"
@@ -2452,8 +2462,1187 @@ msgstr "Chèk la fèt, pou remèt"
 
 #: apps/prizes/models.py
 msgid "émis le"
-msgstr ""
+msgstr "emèt le"
 
 #: apps/prizes/models.py
 msgid "émis par"
+msgstr "emèt pa"
+
+#: apps/accounting/admin.py
+msgid "Abondement demandé : un second administrateur doit le valider."
+msgstr "Konpleman an mande : yon dezyèm administratè dwe valide l."
+
+#: apps/accounting/admin.py
+msgid "Abondement écarté."
+msgstr "Konpleman an mete sou kote."
+
+#: apps/fund/admin.py
+msgid "Actions"
+msgstr "Aksyon"
+
+#: templates/sponsors/portal.html
+msgid "Affectation"
+msgstr "Kote lajan an ale"
+
+#: apps/fund/models.py
+msgid "Agriculture et élevage"
+msgstr "Agrikilti ak elvaj"
+
+#: apps/fund/admin.py
+msgid "Ajouter une visite ou clôturer"
+msgstr "Ajoute yon vizit oswa fèmen pwojè a"
+
+#: templates/fund/home.html
+msgid "Appels à projets"
+msgstr "Apèl pou pwojè"
+
+#: apps/sponsors/models.py
+msgid "Argent"
+msgstr "Ajan"
+
+#: apps/fund/models.py
+msgid "Artisanat"
+msgstr "Atizana"
+
+#: apps/fund/models.py
+msgid "Aucun = tous les départements."
+msgstr "Okenn = tout depatman yo."
+
+#: templates/fund/home.html
+msgid "Aucun appel à projets pour le moment."
+msgstr "Pa gen apèl pou pwojè kounye a."
+
+#: templates/admin/fund/ranking.html
+msgid "Aucun dossier noté."
+msgstr "Pa gen dosye ki gen nòt."
+
+#: templates/sponsors/portal.html
+msgid "Aucun projet financé pour le moment."
+msgstr "Poko gen pwojè ki finanse."
+
+#: templates/sponsors/portal.html
+msgid "Aucune contribution enregistrée."
+msgstr "Pa gen kontribisyon ki anrejistre."
+
+#: apps/fund/models.py
+msgid "Autre pièce"
+msgstr "Lòt dokiman"
+
+#: apps/fund/services.py
+msgid "Avoir au moins %(age)s ans."
+msgstr "Fòk ou gen omwen %(age)s an."
+
+#: apps/sponsors/models.py
+msgid "Bronze"
+msgstr "Bwonz"
+
+#: apps/fund/models.py
+msgid "Budget détaillé"
+msgstr "Bidjè detaye"
+
+#: apps/fund/admin.py
+msgid "Candidature marquée « non retenue »."
+msgstr "Kandidati a make « pa chwazi »."
+
+#: templates/admin/fund/action_form.html
+msgid "Candidatures"
+msgstr "Kandidati"
+
+#: templates/fund/call_detail.html
+msgid "Candidatures fermées"
+msgstr "Kandidati yo fèmen"
+
+#: templates/fund/call_detail.html
+msgid "Candidatures ouvertes"
+msgstr "Kandidati yo louvri"
+
+#: apps/accounting/services.py
+msgid "Cet abondement a déjà été traité."
+msgstr "Konpleman sa a te deja trete."
+
+#: apps/fund/services.py
+msgid "Cet appel à projets n'est pas ouvert."
+msgstr "Apèl pou pwojè sa a pa louvri."
+
+#: apps/fund/services.py
+msgid "Cette candidature est déjà soumise."
+msgstr "Kandidati sa a soumèt deja."
+
+#: apps/fund/services.py
+msgid "Cette candidature n'est plus en revue."
+msgstr "Kandidati sa a pa an revizyon ankò."
+
+#: apps/fund/services.py
+msgid "Cette candidature ne peut pas être notée."
+msgstr "Kandidati sa a pa ka resevwa nòt."
+
+#: apps/fund/services.py
+msgid "Cette candidature ne peut plus être refusée."
+msgstr "Kandidati sa a pa ka refize ankò."
+
+#: apps/fund/services.py
+msgid "Cette sélection n'est plus en attente."
+msgstr "Seleksyon sa a pa an atant ankò."
+
+#: apps/fund/services.py
+msgid "Cette tranche n'est pas à décaisser."
+msgstr "Tranch sa a pa pou peye."
+
+#: apps/fund/admin.py
+msgid "Chiffre d'affaires du trimestre (HTG)"
+msgstr "Chif dafè trimès la (HTG)"
+
+#: apps/fund/services.py
+msgid "Choisissez le département du projet."
+msgstr "Chwazi depatman pwojè a."
+
+#: apps/fund/admin.py templates/admin/fund/ranking.html
+msgid "Classement"
+msgstr "Klasman"
+
+#: apps/fund/models.py
+msgid "Clôture du projet"
+msgstr "Fèmti pwojè a"
+
+#: apps/fund/models.py
+msgid "Clôturée"
+msgstr "Fèmen"
+
+#: apps/fund/admin.py
+msgid "Commentaire"
+msgstr "Kòmantè"
+
+#: apps/fund/models.py
+msgid "Commerce"
+msgstr "Komès"
+
+#: apps/fund/admin.py
+msgid "Compte rendu"
+msgstr "Rapò"
+
+#: apps/fund/models.py
+msgid "Compte vérifié"
+msgstr "Kont verifye"
+
+#: apps/fund/services.py
+msgid "Compte vérifié requis (téléphone ou pièce d'identité)."
+msgstr "Fòk kont ou verifye (telefòn oswa pyès idantite)."
+
+#: templates/fund/call_detail.html
+msgid "Conditions d'éligibilité"
+msgstr "Kondisyon pou kalifye"
+
+#: apps/fund/services.py
+msgid "Conflit d'intérêts déclaré : notation impossible."
+msgstr "Ou deklare yon konfli enterè : ou pa ka bay nòt."
+
+#: apps/fund/admin.py
+msgid "Conflit d'intérêts déclaré : vous ne noterez pas ce dossier."
+msgstr "Konfli enterè deklare : ou p ap bay dosye sa a nòt."
+
+#: apps/fund/admin.py
+msgid "Contrôle d'éligibilité"
+msgstr "Kontwòl kalifikasyon"
+
+#: templates/fund/call_detail.html
+msgid "Critère"
+msgstr "Kritè"
+
+#: templates/sponsors/portal.html
+msgid "Date"
+msgstr "Dat"
+
+#: templates/admin/accounting/topup_decide.html
+msgid "Demander la validation"
+msgstr "Mande validasyon"
+
+#: apps/fund/admin.py
+msgid "Demander le versement"
+msgstr "Mande vèsman an"
+
+#: templates/sponsors/portal.html
+msgid "Derniers rapports"
+msgstr "Dènye rapò yo"
+
+#: templates/sponsors/partners.html
+msgid "Devenez le premier partenaire du Fonds : écrivez-nous."
+msgstr "Vin premye patnè Fon an : ekri nou."
+
+#: apps/fund/models.py
+msgid "Dossier minimum complet"
+msgstr "Dosye minimòm konplè"
+
+#: templates/impact/impact.html
+msgid "Décaissé"
+msgstr "Peye"
+
+#: apps/accounting/admin.py
+msgid "Décider"
+msgstr "Deside"
+
+#: apps/fund/admin.py
+msgid "Décision"
+msgstr "Desizyon"
+
+#: apps/fund/admin.py
+msgid "Décision d'éligibilité enregistrée."
+msgstr "Desizyon kalifikasyon an anrejistre."
+
+#: apps/fund/services.py
+msgid "Déclarez d'abord l'absence de conflit d'intérêts."
+msgstr "Deklare anvan ke pa gen konfli enterè."
+
+#: apps/fund/services.py
+msgid "Déjà financé au cours des %(months)s derniers mois."
+msgstr "Ou te deja jwenn finansman nan %(months)s dènye mwa yo."
+
+#: apps/fund/models.py
+msgid "Délai de carence pour un ancien bénéficiaire"
+msgstr "Delè tann pou yon ansyen benefisyè"
+
+#: templates/admin/fund/ranking.html templates/impact/impact.html
+msgid "Département"
+msgstr "Depatman"
+
+#: templates/fund/call_detail.html
+msgid "Départements"
+msgstr "Depatman yo"
+
+#: templates/impact/impact.html templates/sponsors/portal.html
+msgid "Emplois"
+msgstr "Travay"
+
+#: apps/fund/admin.py
+msgid "Emplois créés (cumul)"
+msgstr "Travay kreye (total)"
+
+#: apps/fund/models.py
+msgid "En suivi"
+msgstr "Anba swivi"
+
+#: templates/admin/fund/action_form.html
+msgid "Enregistrer"
+msgstr "Anrejistre"
+
+#: templates/admin/fund/ranking.html templates/fund/call_detail.html
+msgid "Enveloppe"
+msgstr "Anvlòp"
+
+#: templates/sponsors/login.html templates/sponsors/partners.html
+#: templates/sponsors/portal.html
+msgid "Espace sponsor"
+msgstr "Espas sponsò"
+
+#: apps/fund/admin.py
+msgid "Ex. : 60000, 40000"
+msgstr "Egz. : 60000, 40000"
+
+#: apps/fund/models.py
+msgid "Exclusion du personnel et de leurs proches"
+msgstr "Anplwaye yo ak fanmi yo pa kalifye"
+
+#: apps/accounting/models.py
+msgid "Exécuté"
+msgstr "Egzekite"
+
+#: templates/fund/home.html
+msgid "Fermé"
+msgstr "Fèmen"
+
+#: apps/fund/models.py
+msgid "Financée"
+msgstr "Finanse"
+
+#: templates/fund/home.html
+msgid "Fonds LotoPreneur"
+msgstr "Fon LotoPreneur"
+
+#: templates/impact/impact.html
+msgid "Fonds collecté"
+msgstr "Lajan Fon an resevwa"
+
+#: templates/sponsors/portal.html
+msgid "Fonds national"
+msgstr "Fon nasyonal"
+
+#: apps/fund/admin.py
+msgid "Format invalide."
+msgstr "Fòma a pa bon."
+
+#: templates/fund/call_detail.html
+msgid "Grille de notation"
+msgstr "Griy nòt"
+
+#: apps/fund/models.py
+msgid "Histoire LotoPreneur"
+msgstr "Istwa LotoPreneur"
+
+#: apps/fund/models.py templates/fund/home.html
+msgid "Histoires LotoPreneur"
+msgstr "Istwa LotoPreneur"
+
+#: templates/sponsors/partners.html
+msgid "Ils soutiennent le Fonds LotoPreneur et l'entrepreneuriat en Haïti."
+msgstr "Yo sipòte Fon LotoPreneur ak antreprenarya an Ayiti."
+
+#: templates/impact/impact.html
+msgid "Impact"
+msgstr "Enpak"
+
+#: templates/impact/impact.html
+msgid "Impact du Fonds LotoPreneur"
+msgstr "Enpak Fon LotoPreneur"
+
+#: apps/fund/services.py
+msgid "Impossible de noter sa propre candidature."
+msgstr "Ou pa ka bay pwòp kandidati pa w nòt."
+
+#: apps/accounting/services.py
+msgid "Indiquez la source de l'abondement."
+msgstr "Endike sous konpleman an."
+
+#: apps/fund/admin.py apps/fund/models.py
+msgid "Inéligible"
+msgstr "Pa kalifye"
+
+#: apps/fund/admin.py
+msgid "Je déclare avoir un conflit d'intérêts avec ce candidat"
+msgstr "Mwen deklare mwen gen yon konfli enterè ak kandida sa a"
+
+#: apps/fund/admin.py
+msgid "Justification (usage de la tranche précédente)"
+msgstr "Jistifikasyon (kijan tranch anvan an itilize)"
+
+#: apps/fund/services.py
+msgid "Justifiez l'usage de la tranche précédente."
+msgstr "Montre kijan ou te itilize tranch anvan an."
+
+#: apps/fund/services.py
+msgid "L'enveloppe de l'appel est dépassée."
+msgstr "Anvlòp apèl la depase."
+
+#: apps/fund/services.py
+msgid "La clôture doit suivre l'ouverture."
+msgstr "Fèmti a dwe vini apre ouvèti a."
+
+#: apps/fund/services.py
+msgid "La déclaration ne peut plus être modifiée."
+msgstr "Deklarasyon an pa ka chanje ankò."
+
+#: apps/fund/services.py
+msgid "La grille de notation n'a aucun critère."
+msgstr "Griy nòt la pa gen okenn kritè."
+
+#: apps/sponsors/services.py
+msgid "La référence bancaire est obligatoire."
+msgstr "Fòk ou bay referans bank lan."
+
+#: apps/fund/services.py
+msgid "La somme des tranches doit être égale au montant accordé."
+msgstr "Total tranch yo dwe egal ak montan yo bay la."
+
+#: apps/fund/services.py
+msgid "La tranche précédente n'est pas versée."
+msgstr "Tranch anvan an poko peye."
+
+#: apps/fund/services.py
+msgid "Le consentement écrit du bénéficiaire est obligatoire."
+msgstr "Fòk benefisyè a bay konsantman l alekri."
+
+#: apps/fund/services.py
+msgid "Le montant demandé doit être compris entre 1 et %(max)s HTG."
+msgstr "Montan ou mande a dwe ant 1 ak %(max)s HTG."
+
+#: apps/fund/services.py
+msgid "Le personnel de l'opérateur et ses proches ne peuvent pas candidater."
+msgstr "Anplwaye operatè a ak fanmi yo pa ka poze kandidati."
+
+#: templates/impact/impact.html
+msgid "Le premier rapport mensuel sera publié au début du mois prochain."
+msgstr "Premye rapò chak mwa a ap pibliye kòmansman mwa pwochen."
+
+#: apps/fund/services.py
+msgid "Le suivi commence après le premier versement."
+msgstr "Swivi a kòmanse apre premye vèsman an."
+
+#: templates/fund/call_detail.html
+msgid "Les candidatures se déposent depuis l'application LotoPreneur."
+msgstr "Kandidati yo fèt nan aplikasyon LotoPreneur la."
+
+#: templates/admin/accounting/topup_decide.html
+msgid "Minimum garanti"
+msgstr "Minimòm garanti"
+
+#: apps/accounting/services.py
+msgid "Minimum mensuel garanti du Fonds"
+msgstr "Minimòm garanti chak mwa pou Fon an"
+
+#: templates/impact/impact.html
+msgid "Mis à jour le"
+msgstr "Mete ajou"
+
+#: templates/sponsors/portal.html
+msgid "Montant"
+msgstr "Montan"
+
+#: apps/fund/admin.py
+msgid "Montant accordé (HTG)"
+msgstr "Montan yo bay (HTG)"
+
+#: templates/admin/fund/action_form.html templates/admin/fund/ranking.html
+msgid "Montant demandé"
+msgstr "Montan mande"
+
+#: apps/fund/models.py
+msgid "Montant demandé sous le plafond"
+msgstr "Montan mande a anba plafon an"
+
+#: apps/sponsors/admin.py apps/sponsors/services.py
+msgid "Montant invalide."
+msgstr "Montan an pa bon."
+
+#: apps/fund/services.py
+msgid "Montant supérieur au plafond par projet."
+msgstr "Montan an depase plafon pou chak pwojè."
+
+#: apps/fund/admin.py
+msgid "Motif (communiqué au candidat)"
+msgstr "Rezon (n ap kominike l bay kandida a)"
+
+#: apps/fund/admin.py
+msgid "Motif de la sélection"
+msgstr "Rezon seleksyon an"
+
+#: apps/fund/admin.py
+msgid "Ne pas retenir"
+msgstr "Pa chwazi"
+
+#: apps/fund/models.py
+msgid "Non retenue"
+msgstr "Pa chwazi"
+
+#: templates/sponsors/partners.html
+msgid "Nos partenaires"
+msgstr "Patnè nou yo"
+
+#: apps/fund/admin.py
+msgid "Notation du dossier"
+msgstr "Bay dosye a nòt"
+
+#: templates/admin/fund/action_form.html
+msgid "Note"
+msgstr "Nòt"
+
+#: templates/admin/fund/ranking.html
+msgid "Note /100"
+msgstr "Nòt /100"
+
+#: apps/fund/services.py
+msgid "Note hors barème pour « %(c)s »."
+msgstr "Nòt la depase limit pou « %(c)s »."
+
+#: apps/fund/admin.py
+msgid "Noter"
+msgstr "Bay nòt"
+
+#: apps/fund/admin.py
+msgid "Notes enregistrées."
+msgstr "Nòt yo anrejistre."
+
+#: apps/fund/admin.py apps/fund/services.py
+msgid "Notez chaque critère de la grille."
+msgstr "Bay chak kritè nan griy la yon nòt."
+
+#: apps/fund/models.py
+msgid "Notée"
+msgstr "Gen nòt"
+
+#: apps/fund/admin.py
+msgid "Numéro du bénéficiaire"
+msgstr "Nimewo benefisyè a"
+
+#: apps/accounting/models.py
+msgid "Opérateur"
+msgstr "Operatè"
+
+#: apps/sponsors/models.py
+msgid "Or"
+msgstr "Lò"
+
+#: templates/fund/home.html
+msgid "Ouvert"
+msgstr "Louvri"
+
+#: templates/impact/impact.html
+msgid "Par département"
+msgstr "Pa depatman"
+
+#: apps/sponsors/models.py
+msgid "Partenaire"
+msgstr "Patnè"
+
+#: templates/sponsors/partners.html
+msgid "Partenaires"
+msgstr "Patnè"
+
+#: templates/sponsors/portal.html
+msgid "Pas encore de rapport."
+msgstr "Poko gen rapò."
+
+#: apps/fund/models.py
+msgid "Photo du projet"
+msgstr "Foto pwojè a"
+
+#: apps/fund/models.py
+msgid "Pièce d'identité"
+msgstr "Pyès idantite"
+
+#: templates/admin/fund/ranking.html templates/fund/call_detail.html
+#: templates/fund/home.html
+msgid "Plafond par projet"
+msgstr "Plafon pou chak pwojè"
+
+#: apps/fund/models.py
+msgid "Plan d'affaires"
+msgstr "Plan biznis"
+
+#: apps/sponsors/models.py
+msgid "Platine"
+msgstr "Platin"
+
+#: templates/fund/call_detail.html
+msgid "Poids"
+msgstr "Pwa"
+
+#: apps/accounting/models.py
+msgid "Premier jour du mois concerné."
+msgstr "Premye jou mwa a."
+
+#: apps/fund/services.py
+msgid "Première tranche"
+msgstr "Premye tranch"
+
+#: templates/admin/fund/ranking.html
+msgid "Projet"
+msgstr "Pwojè"
+
+#: templates/impact/impact.html
+msgid "Projets"
+msgstr "Pwojè"
+
+#: templates/sponsors/portal.html
+msgid "Projets soutenus"
+msgstr "Pwojè ou sipòte"
+
+#: apps/fund/admin.py
+msgid "Proposer la sélection"
+msgstr "Pwopoze seleksyon an"
+
+#: apps/accounting/models.py
+msgid "Proposé"
+msgstr "Pwopoze"
+
+#: apps/fund/models.py
+msgid "Prévue"
+msgstr "Planifye"
+
+#: apps/fund/admin.py
+msgid "Publier (consentement écrit obligatoire)"
+msgstr "Pibliye (konsantman alekri obligatwa)"
+
+#: apps/fund/admin.py
+msgid "Publier les appels sélectionnés"
+msgstr "Pibliye apèl ou chwazi yo"
+
+#: templates/impact/impact.html
+msgid "Rapport"
+msgstr "Rapò"
+
+#: apps/fund/models.py
+msgid "Rapport d'étape du bénéficiaire"
+msgstr "Rapò etap benefisyè a"
+
+#: templates/impact/impact.html
+msgid "Rapports de transparence"
+msgstr "Rapò transparans"
+
+#: apps/fund/admin.py
+msgid "Retirer de la publication"
+msgstr "Retire l nan piblikasyon"
+
+#: apps/fund/admin.py
+msgid "Revoir l'éligibilité"
+msgstr "Revize kalifikasyon an"
+
+#: apps/fund/admin.py
+msgid "Revue de l'éligibilité"
+msgstr "Revizyon kalifikasyon"
+
+#: templates/admin/accounting/topup_decide.html
+msgid "Reçu sur le mois"
+msgstr "Resevwa nan mwa a"
+
+#: apps/fund/services.py
+msgid "Réservé à l'équipe du Fonds."
+msgstr "Rezève pou ekip Fon an."
+
+#: apps/fund/models.py
+msgid "Résidence dans un département de l'appel"
+msgstr "Abite nan yon depatman apèl la kouvri"
+
+#: templates/sponsors/login.html
+msgid "Se connecter"
+msgstr "Konekte"
+
+#: templates/sponsors/portal.html
+msgid "Se déconnecter"
+msgstr "Dekonekte"
+
+#: apps/fund/models.py
+msgid "Secteur autorisé"
+msgstr "Sektè otorize"
+
+#: apps/fund/services.py
+msgid "Secteur non couvert par cet appel."
+msgstr "Apèl sa a pa kouvri sektè sa a."
+
+#: apps/fund/models.py
+msgid "Services"
+msgstr "Sèvis"
+
+#: apps/fund/services.py
+msgid "Seul le bénéficiaire peut déposer un rapport."
+msgstr "Se benefisyè a sèlman ki ka depoze yon rapò."
+
+#: apps/fund/services.py
+msgid "Seule une candidature notée peut être retenue."
+msgstr "Se kandidati ki gen nòt sèlman ki ka chwazi."
+
+#: apps/fund/models.py
+msgid "Soumise"
+msgstr "Soumèt"
+
+#: apps/accounting/admin.py
+msgid "Source"
+msgstr "Sous"
+
+#: apps/accounting/admin.py apps/accounting/models.py
+msgid "Sponsor"
+msgstr "Sponsò"
+
+#: apps/fund/admin.py
+msgid "Suivi du projet"
+msgstr "Swivi pwojè a"
+
+#: apps/fund/admin.py
+msgid "Suivi enregistré."
+msgstr "Swivi a anrejistre."
+
+#: apps/fund/services.py
+msgid "Sélection du projet"
+msgstr "Seleksyon pwojè a"
+
+#: apps/fund/models.py
+msgid "Sélection en attente de validation"
+msgstr "Seleksyon an ap tann validasyon"
+
+#: apps/fund/admin.py
+msgid "Sélection proposée : un second administrateur doit la valider."
+msgstr "Seleksyon an pwopoze : yon dezyèm administratè dwe valide l."
+
+#: apps/fund/models.py
+msgid "Sélectionnée"
+msgstr "Chwazi"
+
+#: apps/fund/models.py
+msgid "Technologie et numérique"
+msgstr "Teknoloji ak nimerik"
+
+#: templates/sponsors/portal.html
+msgid "Total versé"
+msgstr "Total ou vèse"
+
+#: apps/fund/models.py
+msgid "Tourisme et restauration"
+msgstr "Touris ak restoran"
+
+#: apps/fund/admin.py
+msgid "Toutes les conditions sont remplies."
+msgstr "Tout kondisyon yo ranpli."
+
+#: apps/fund/admin.py
+msgid "Tranches (HTG, séparées par des virgules)"
+msgstr "Tranch (HTG, separe ak vigil)"
+
+#: apps/fund/models.py
+msgid "Transformation agroalimentaire"
+msgstr "Transfòmasyon pwodwi agrikòl"
+
+#: apps/fund/admin.py
+msgid "Type"
+msgstr "Kalite"
+
+#: apps/fund/services.py
+msgid "Une candidature soumise ne peut plus être modifiée."
+msgstr "Yon kandidati ki soumèt pa ka chanje ankò."
+
+#: templates/fund/home.html
+msgid ""
+"Une part de chaque billet alimente le Fonds, qui finance des projets "
+"d'entrepreneurs dans chaque département. Tout le monde peut candidater, "
+"joueur ou non."
 msgstr ""
+"Yon pati nan chak tikè ale nan Fon an, ki finanse pwojè antreprenè nan chak "
+"depatman. Tout moun ka poze kandidati, kit ou jwe kit ou pa jwe."
+
+#: apps/fund/admin.py
+msgid "Versement de la tranche %(n)s (%(amount)s HTG)"
+msgstr "Vèsman tranch %(n)s (%(amount)s HTG)"
+
+#: apps/fund/admin.py
+msgid "Versement demandé : un second administrateur doit le valider."
+msgstr "Vèsman an mande : yon dezyèm administratè dwe valide l."
+
+#: apps/fund/models.py
+msgid "Versée"
+msgstr "Peye"
+
+#: apps/sponsors/models.py
+msgid "Vide = Fonds national."
+msgstr "Vid = Fon nasyonal."
+
+#: apps/fund/admin.py
+msgid "Vide = numéro du compte."
+msgstr "Vid = nimewo kont lan."
+
+#: apps/fund/models.py
+msgid "Vide = tous les secteurs."
+msgstr "Vid = tout sektè."
+
+#: apps/fund/models.py
+msgid "Visite de suivi"
+msgstr "Vizit swivi"
+
+#: templates/fund/home.html
+msgid "Voir l'impact du Fonds"
+msgstr "Gade enpak Fon an"
+
+#: templates/sponsors/portal.html
+msgid "Vos contributions"
+msgstr "Kontribisyon ou yo"
+
+#: apps/fund/services.py
+msgid "Vous avez déjà une candidature pour cet appel."
+msgstr "Ou gen yon kandidati pou apèl sa a deja."
+
+#: apps/accounting/models.py
+msgid "abondement du Fonds"
+msgstr "konpleman Fon"
+
+#: apps/accounting/models.py
+msgid "abondements du Fonds"
+msgstr "konpleman Fon"
+
+#: apps/fund/models.py
+msgid "active"
+msgstr "aktif"
+
+#: apps/fund/models.py
+msgid "appel à projets"
+msgstr "apèl pou pwojè"
+
+#: apps/sponsors/models.py
+msgid "appel à projets soutenu"
+msgstr "apèl pou pwojè sipòte"
+
+#: apps/fund/models.py
+msgid "appels à projets"
+msgstr "apèl pou pwojè"
+
+#: templates/impact/impact.html
+msgid "billets vendus"
+msgstr "tikè vann"
+
+#: apps/fund/models.py
+msgid "budget total (HTG)"
+msgstr "bidjè total (HTG)"
+
+#: apps/fund/models.py
+msgid "candidature"
+msgstr "kandidati"
+
+#: apps/fund/admin.py apps/fund/models.py
+msgid "candidatures"
+msgstr "kandidati"
+
+#: apps/fund/models.py
+msgid "chiffre d'affaires du trimestre (HTG)"
+msgstr "chif dafè trimès la (HTG)"
+
+#: apps/impact/models.py
+msgid "chiffres"
+msgstr "chif"
+
+#: apps/fund/admin.py
+msgid "classement"
+msgstr "klasman"
+
+#: apps/fund/models.py
+msgid "clôture des candidatures"
+msgstr "fèmti kandidati"
+
+#: apps/fund/models.py
+msgid "commentaire"
+msgstr "kòmantè"
+
+#: apps/fund/models.py
+msgid "compte rendu"
+msgstr "rapò"
+
+#: apps/sponsors/models.py
+msgid "comptes ayant accès au portail"
+msgstr "kont ki gen aksè nan pòtay la"
+
+#: apps/fund/models.py
+msgid "condition"
+msgstr "kondisyon"
+
+#: apps/fund/models.py
+msgid "condition d'éligibilité"
+msgstr "kondisyon kalifikasyon"
+
+#: apps/fund/models.py
+msgid "conditions d'éligibilité"
+msgstr "kondisyon kalifikasyon"
+
+#: apps/fund/models.py
+msgid "conflit d'intérêts déclaré"
+msgstr "konfli enterè deklare"
+
+#: apps/fund/models.py
+msgid "consentement écrit signé"
+msgstr "konsantman alekri siyen"
+
+#: apps/sponsors/models.py
+msgid "contribution de sponsor"
+msgstr "kontribisyon sponsò"
+
+#: apps/sponsors/models.py
+msgid "contributions de sponsors"
+msgstr "kontribisyon sponsò"
+
+#: apps/fund/models.py
+msgid "critère"
+msgstr "kritè"
+
+#: apps/fund/models.py
+msgid "critère de notation"
+msgstr "kritè nòt"
+
+#: apps/fund/models.py
+msgid "critères de notation"
+msgstr "kritè nòt"
+
+#: apps/fund/models.py
+msgid "date du consentement"
+msgstr "dat konsantman an"
+
+#: templates/impact/impact.html
+msgid "de gains payés"
+msgstr "genyen ki peye"
+
+#: apps/fund/models.py
+msgid "description du projet"
+msgstr "deskripsyon pwojè a"
+
+#: templates/impact/impact.html
+msgid "décaissés"
+msgstr "peye"
+
+#: apps/fund/models.py
+msgid "décision manuelle d'éligibilité"
+msgstr "desizyon kalifikasyon manyèl"
+
+#: apps/fund/models.py
+msgid "déclaration d'évaluateur"
+msgstr "deklarasyon evalyatè"
+
+#: apps/fund/models.py
+msgid "déclarations d'évaluateurs"
+msgstr "deklarasyon evalyatè"
+
+#: apps/sponsors/models.py
+msgid "département affecté"
+msgstr "depatman ki resevwa"
+
+#: apps/fund/models.py
+msgid "département du projet"
+msgstr "depatman pwojè a"
+
+#: apps/fund/models.py
+msgid "emplois créés (cumul)"
+msgstr "travay kreye (total)"
+
+#: templates/impact/impact.html
+msgid "emplois déclarés"
+msgstr "travay deklare"
+
+#: apps/fund/models.py
+msgid "emplois prévus"
+msgstr "travay prevwa"
+
+#: apps/fund/models.py
+msgid "enveloppe totale (HTG)"
+msgstr "anvlòp total (HTG)"
+
+#: apps/fund/models.py
+msgid "grille de notation"
+msgstr "griy nòt"
+
+#: apps/fund/models.py
+msgid "grilles de notation"
+msgstr "griy nòt"
+
+#: apps/impact/models.py
+msgid "indicateurs"
+msgstr "endikatè"
+
+#: apps/impact/models.py
+msgid "instantané d'impact"
+msgstr "foto enpak"
+
+#: apps/impact/models.py
+msgid "instantanés d'impact"
+msgstr "foto enpak"
+
+#: apps/fund/models.py
+msgid "justification"
+msgstr "jistifikasyon"
+
+#: apps/fund/models.py
+msgid "lien avec l'opérateur"
+msgstr "relasyon ak operatè a"
+
+#: apps/accounting/models.py
+msgid "minimum garanti"
+msgstr "minimòm garanti"
+
+#: apps/accounting/models.py apps/impact/models.py
+msgid "mois"
+msgstr "mwa"
+
+#: apps/fund/models.py
+msgid "montant accordé"
+msgstr "montan yo bay"
+
+#: apps/fund/models.py
+msgid "montant demandé (HTG)"
+msgstr "montan mande (HTG)"
+
+#: apps/accounting/models.py
+msgid "montant à compléter"
+msgstr "montan pou konplete"
+
+#: apps/sponsors/models.py
+msgid "niveau de partenariat"
+msgstr "nivo patenarya"
+
+#: apps/fund/models.py
+msgid "nom du projet"
+msgstr "non pwojè a"
+
+#: apps/fund/models.py apps/sponsors/models.py
+msgid "note"
+msgstr "nòt"
+
+#: apps/fund/models.py
+msgid "note globale (/100)"
+msgstr "nòt total (/100)"
+
+#: apps/fund/models.py
+msgid "note maximale"
+msgstr "nòt maksimòm"
+
+#: apps/fund/models.py
+msgid "notes"
+msgstr "nòt"
+
+#: apps/fund/models.py
+msgid "ouverture des candidatures"
+msgstr "ouvèti kandidati"
+
+#: apps/fund/models.py
+msgid "personne exclue du Fonds"
+msgstr "moun ki eskli nan Fon an"
+
+#: apps/fund/models.py
+msgid "personnes exclues du Fonds"
+msgstr "moun ki eskli nan Fon an"
+
+#: apps/fund/models.py
+msgid "photo"
+msgstr "foto"
+
+#: apps/fund/models.py
+msgid "photo de suivi"
+msgstr "foto swivi"
+
+#: apps/fund/models.py
+msgid "photos de suivi"
+msgstr "foto swivi"
+
+#: apps/fund/models.py
+msgid "pièce de candidature"
+msgstr "dokiman kandidati"
+
+#: apps/fund/models.py
+msgid "pièces de candidature"
+msgstr "dokiman kandidati"
+
+#: apps/fund/models.py
+msgid "pièces demandées"
+msgstr "dokiman mande"
+
+#: apps/fund/models.py
+msgid "plafond par projet (HTG)"
+msgstr "plafon pa pwojè (HTG)"
+
+#: apps/fund/models.py
+msgid "poids"
+msgstr "pwa"
+
+#: templates/impact/impact.html
+msgid "projets financés"
+msgstr "pwojè finanse"
+
+#: apps/fund/models.py apps/sponsors/models.py
+msgid "présentation"
+msgstr "prezantasyon"
+
+#: apps/fund/models.py
+msgid "publié"
+msgstr "pibliye"
+
+#: apps/impact/models.py
+msgid "rapport PDF"
+msgstr "rapò PDF"
+
+#: apps/fund/models.py
+msgid "rapport d'éligibilité"
+msgstr "rapò kalifikasyon"
+
+#: apps/impact/models.py
+msgid "rapport de transparence"
+msgstr "rapò transparans"
+
+#: apps/impact/models.py
+msgid "rapports de transparence"
+msgstr "rapò transparans"
+
+#: apps/sponsors/models.py
+msgid "reçu le"
+msgstr "resevwa le"
+
+#: apps/accounting/models.py
+msgid "reçu sur le mois"
+msgstr "resevwa nan mwa a"
+
+#: apps/fund/models.py
+msgid "récit (Markdown)"
+msgstr "istwa (Markdown)"
+
+#: apps/sponsors/models.py
+msgid "référence bancaire"
+msgstr "referans bank"
+
+#: apps/fund/models.py
+msgid "secteur"
+msgstr "sektè"
+
+#: apps/fund/models.py
+msgid "secteurs autorisés"
+msgstr "sektè otorize"
+
+#: apps/sponsors/models.py
+msgid "site web"
+msgstr "sit entènèt"
+
+#: apps/accounting/models.py
+msgid "source"
+msgstr "sous"
+
+#: apps/sponsors/models.py
+msgid "sponsor"
+msgstr "sponsò"
+
+#: apps/sponsors/models.py
+msgid "sponsors"
+msgstr "sponsò"
+
+#: apps/fund/models.py
+msgid "suivi de projet"
+msgstr "swivi pwojè"
+
+#: apps/fund/models.py
+msgid "suivis de projets"
+msgstr "swivi pwojè"
+
+#: apps/sponsors/admin.py
+msgid "total versé (HTG)"
+msgstr "total vèse (HTG)"
+
+#: templates/fund/call_detail.html
+msgid "tous"
+msgstr "tout"
+
+#: apps/fund/models.py
+msgid "tranche"
+msgstr "tranch"
+
+#: apps/fund/models.py
+msgid "tranche de décaissement"
+msgstr "tranch vèsman"
+
+#: apps/fund/models.py
+msgid "tranches de décaissement"
+msgstr "tranch vèsman"
+
+#: apps/fund/models.py
+msgid "utilisation des fonds"
+msgstr "itilizasyon lajan an"
+
+#: templates/impact/impact.html
+msgid "versés au Fonds"
+msgstr "vèse nan Fon an"
+
+#: apps/sponsors/models.py
+msgid "visible sur le site"
+msgstr "vizib sou sit la"
+
+#: templates/admin/accounting/topup_decide.html
+msgid "À compléter"
+msgstr "Pou konplete"
+
+#: apps/fund/models.py
+msgid "Âge minimum"
+msgstr "Laj minimòm"
+
+#: templates/admin/accounting/topup_decide.html
+msgid "Écarter (motif obligatoire)"
+msgstr "Mete sou kote (rezon obligatwa)"
+
+#: apps/accounting/models.py
+msgid "Écarté"
+msgstr "Mete sou kote"
+
+#: apps/fund/models.py
+msgid "Éducation et formation"
+msgstr "Edikasyon ak fòmasyon"
+
+#: apps/fund/admin.py apps/fund/models.py
+msgid "Éligible"
+msgstr "Kalifye"
+
+#: apps/fund/models.py
+msgid "Énergie"
+msgstr "Enèji"

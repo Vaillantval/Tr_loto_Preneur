@@ -1,0 +1,11 @@
+{% extends "admin/base_site.html" %}{% load i18n %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">{% translate "Accueil" %}</a> › <a href="{% url 'admin:fund_application_changelist' %}">{% translate "Candidatures" %}</a> › <a href="{% url 'admin:fund_application_change' application.pk %}">{{ application.project_name }}</a> › {{ title }}</div>{% endblock %}
+{% block content %}
+<h1>{{ title }} — {{ application.project_name }}</h1>
+<p>{{ application.call }} · {{ application.department }} · {{ application.get_sector_display }} · {% translate "Montant demandé" %} : {{ application.amount_requested }} HTG{% if application.total_score is not None %} · {% translate "Note" %} : {{ application.total_score }}/100{% endif %}</p>
+{% if intro %}<p class="help">{{ intro }}</p>{% endif %}
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <input type="submit" value="{% translate 'Enregistrer' %}" class="default">
+</form>
+{% endblock %}

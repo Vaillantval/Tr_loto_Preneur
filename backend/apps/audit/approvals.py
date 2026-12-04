@@ -21,15 +21,28 @@ from .models import Approval
 from .services import record
 
 _HANDLERS = {}
+_REJECT_HANDLERS = {}
 APPROVER_ROLES = ("admin", "superadmin")
 
 
-def register(action):
+def register(action, *, on_reject=None):
+    """Enregistre l'exécution d'une action validée ; `on_reject(approval, obj)` remet l'objet
+    dans son état initial si la demande est rejetée ou échoue."""
+
     def decorator(func):
         _HANDLERS[action] = func
+        if on_reject is not None:
+            _REJECT_HANDLERS[action] = on_reject
         return func
 
     return decorator
+
+
+def _rollback_target(approval, obj):
+    handler = _REJECT_HANDLERS.get(approval.action)
+    if handler is not None and obj is not None:
+        with transaction.atomic():
+            handler(approval, obj)
 
 
 def _can_decide(user) -> bool:
@@ -116,6 +129,7 @@ def approve(approval: Approval, user, note="") -> Approval:
             decided_at=timezone.now(),
             decision_note=str(exc.message),
         )
+        _rollback_target(approval, obj)
         record(
             "approval.failed",
             obj=obj,
@@ -137,6 +151,7 @@ def reject(approval: Approval, user, note: str) -> Approval:
     approval.decided_at = timezone.now()
     approval.decision_note = note
     approval.save()
+    _rollback_target(approval, _target(approval))
     record(
         "approval.rejected",
         actor=user,

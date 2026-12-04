@@ -46,6 +46,9 @@ INSTALLED_APPS = [
     "apps.accounting",
     "apps.draws",
     "apps.prizes",
+    "apps.sponsors",
+    "apps.fund",
+    "apps.impact",
 ]
 
 MIDDLEWARE = [
@@ -283,6 +286,11 @@ SPECTACULAR_SETTINGS = {
         "TicketStatusEnum": "apps.draws.models.Ticket.Status",
         "PrizeStatusEnum": "apps.prizes.models.Prize.Status",
         "KycStatusEnum": "apps.kyc.models.KYCProfile.Status",
+        "FundDocumentKindEnum": "apps.fund.models.DocumentKind",
+        "ApplicationStatusEnum": "apps.fund.models.Application.Status",
+        "FundSectorEnum": "apps.fund.models.Sector",
+        "PageKindEnum": "apps.core.models.Page.Kind",
+        "KycDocumentKindEnum": "apps.kyc.models.KYCDocument.Kind",
     },
 }
 
@@ -309,6 +317,11 @@ CELERY_BEAT_SCHEDULE = {
     "draws-tick": {"task": "apps.draws.tasks.draws_tick", "schedule": 60.0},
     "draws-generate": {"task": "apps.draws.tasks.generate_upcoming_draws", "schedule": 3600.0},
     "prizes-expire": {"task": "apps.prizes.tasks.expire_unclaimed_prizes", "schedule": 24 * 3600.0},
+    "fund-topups": {
+        "task": "apps.accounting.tasks.propose_monthly_topups",
+        "schedule": 24 * 3600.0,
+    },
+    "impact-snapshot": {"task": "apps.impact.tasks.compute_snapshot", "schedule": 24 * 3600.0},
     "purge-idempotency": {"task": "apps.core.tasks.purge_idempotency_keys", "schedule": 6 * 3600.0},
 }
 # Les retraits passent par une file dédiée, consommée par un worker à concurrence 1.

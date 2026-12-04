@@ -304,6 +304,48 @@ def request_withdrawal(user, amount, method, recipient) -> Withdrawal:
     return withdrawal
 
 
+def create_payout_withdrawal(
+    source_account, beneficiary, amount, method, recipient, *, reference_prefix="FD", metadata=None
+) -> Withdrawal:
+    """Retrait PlopPlop financé par un compte système (décaissement du Fonds).
+
+    Les frais estimés sont ajoutés au montant bloqué sur le compte source ; les contrôles
+    réservés aux joueurs (plafonds, KYC) ne s'appliquent pas, la décision ayant été validée
+    par deux administrateurs."""
+    amount = wallet.money(amount)
+    if method not in PlatformSettings.WITHDRAWAL_METHODS:
+        raise BusinessError("method_unavailable", _("Ce moyen de retrait n'est pas disponible."))
+    try:
+        recipient = normalize_phone(recipient)
+    except Exception as exc:
+        raise BusinessError(
+            "invalid_recipient", _("Numéro de téléphone haïtien invalide (format 509XXXXXXXX).")
+        ) from exc
+    fee = estimate_fee(amount, method)
+    reference = _new_reference(reference_prefix)
+    with transaction.atomic():
+        lock = wallet.lock_account_for_payout(
+            source_account,
+            amount + fee,
+            f"{reference}-LOCK",
+            metadata={"withdrawal": reference, **(metadata or {})},
+        )
+        withdrawal = Withdrawal.objects.create(
+            user=beneficiary,
+            amount=amount,
+            estimated_fee=fee,
+            method=method,
+            recipient=recipient,
+            reference=reference,
+            lock_entry=lock,
+            purpose="fund",
+        )
+    from .tasks import withdrawal_queue_tick
+
+    transaction.on_commit(lambda: withdrawal_queue_tick.delay())
+    return withdrawal
+
+
 def queue_position(withdrawal: Withdrawal) -> int | None:
     if withdrawal.status != Withdrawal.Status.QUEUED:
         return None
@@ -337,7 +379,16 @@ def _complete_success(withdrawal: Withdrawal, total, transaction_id=""):
         withdrawal.transaction_id = transaction_id or withdrawal.transaction_id
         withdrawal.completed_at = timezone.now()
         withdrawal.save()
+        _notify_purpose(withdrawal)
     return withdrawal
+
+
+def _notify_purpose(withdrawal: Withdrawal):
+    """Les décaissements du Fonds suivent l'issue de leur retrait PlopPlop."""
+    if withdrawal.purpose == "fund":
+        from apps.fund.services import on_payout_completed
+
+        on_payout_completed(withdrawal)
 
 
 def _complete_failure(withdrawal: Withdrawal, reason: str, *, actor=None):
@@ -350,6 +401,7 @@ def _complete_failure(withdrawal: Withdrawal, reason: str, *, actor=None):
         withdrawal.failure_reason = reason[:255]
         withdrawal.completed_at = timezone.now()
         withdrawal.save()
+        _notify_purpose(withdrawal)
     if actor is not None:
         record("withdrawal.marked_failed", obj=withdrawal, actor=actor, reason=reason)
     return withdrawal
@@ -497,6 +549,7 @@ def cancel_withdrawal(withdrawal: Withdrawal, actor, reason: str) -> Withdrawal:
         withdrawal.failure_reason = reason[:255]
         withdrawal.completed_at = timezone.now()
         withdrawal.save()
+        _notify_purpose(withdrawal)
     record("withdrawal.cancelled", obj=withdrawal, actor=actor, reason=reason)
     return withdrawal
 

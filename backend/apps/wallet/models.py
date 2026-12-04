@@ -49,6 +49,7 @@ class LedgerAccount(models.Model):
     OPERATOR_CONTRIBUTIONS = "operator_contributions"  # apports (abondements, ajustements)
     CHEQUES_PAYABLE = "cheques_payable"  # chèques de gains émis, non encore remis
     BANK = "bank"  # compte bancaire de l'opérateur (sortie des chèques)
+    PAYOUTS_LOCKED = "payouts_locked"  # décaissements du Fonds en cours d'envoi
 
     code = models.CharField(_("code"), max_length=80, unique=True)
     name = models.CharField(_("nom"), max_length=150)

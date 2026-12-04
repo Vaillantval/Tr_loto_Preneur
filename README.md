@@ -109,3 +109,28 @@ back-office (« Règles de répartition des recettes ») avant la mise en produc
    sont publiés et les gains déclarés.
 5. Chèques : « Chèques de gains » → ajouter (gain, banque, numéro), puis, à la remise, saisir la
    pièce d'identité présentée et cocher la confirmation.
+
+## Fonds LotoPreneur (back-office)
+
+1. **Appel à projets** : « Appels à projets » → ajouter (départements, dates, enveloppe, plafond,
+   secteurs, pièces demandées, grille), régler les 8 conditions d'éligibilité, puis action
+   « Publier ». Une grille standard (5 critères pondérés) est fournie.
+2. Les candidats déposent leur dossier depuis l'app ; à la soumission, le contrôle d'éligibilité
+   est automatique et la liste des conditions non remplies leur est affichée. Le gestionnaire
+   peut revoir une décision (motif obligatoire, journalisé).
+3. **Notation** : fiche candidature → « Noter » ; chaque évaluateur déclare d'abord l'absence de
+   conflit d'intérêts. Classement : lien « classement » dans la liste des appels.
+4. **Sélection** : « Proposer la sélection » (montant et tranches) → un second administrateur
+   valide dans « Validations à deux ».
+5. **Versement** : sur la tranche, « Demander le versement » → validation par un second
+   administrateur → envoi par la file des retraits PlopPlop (référence `FD-…`). Une tranche
+   suivante exige une justification de l'usage de la précédente.
+6. **Suivi** : le bénéficiaire envoie ses rapports depuis l'app ; l'équipe ajoute visites et
+   clôture. Les « Histoires LotoPreneur » ne se publient qu'avec le consentement écrit signé.
+7. **Minimum mensuel** : le 1er du mois, une proposition d'abondement est créée pour chaque
+   département sous le minimum (« Abondements du Fonds » → « Décider » : opérateur, sponsor
+   ou écarter avec motif), puis validée par un second administrateur.
+8. **Sponsors** : fiche sponsor (niveau, logo, comptes ayant accès au portail
+   `/espace-sponsor/`) ; chaque versement reçu s'enregistre dans « Contributions de sponsors ».
+   Pages publiques : `/fonds/`, `/impact/` (indicateurs et rapports PDF mensuels),
+   `/partenaires/`.

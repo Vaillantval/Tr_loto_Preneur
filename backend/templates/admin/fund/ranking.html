@@ -1,0 +1,15 @@
+{% extends "admin/base_site.html" %}{% load i18n %}
+{% block content %}
+<h1>{% translate "Classement" %} — {{ call }}</h1>
+<p>{% translate "Enveloppe" %} : {{ call.envelope }} HTG · {% translate "Plafond par projet" %} : {{ call.max_amount_per_project }} HTG</p>
+<table>
+  <thead><tr><th>#</th><th>{% translate "Projet" %}</th><th>{% translate "Département" %}</th><th>{% translate "Montant demandé" %}</th><th>{% translate "Note /100" %}</th></tr></thead>
+  <tbody>
+  {% for a in applications %}
+    <tr><td>{{ forloop.counter }}</td><td><a href="{% url 'admin:fund_application_change' a.pk %}">{{ a.project_name }}</a></td><td>{{ a.department.code }}</td><td>{{ a.amount_requested }}</td><td>{{ a.total_score }}</td></tr>
+  {% empty %}
+    <tr><td colspan="5">{% translate "Aucun dossier noté." %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

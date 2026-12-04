@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Partenaires" %} · {{ site.name }}{% endblock %}
+{% block content %}
+<h1>{% translate "Nos partenaires" %}</h1>
+<p>{% translate "Ils soutiennent le Fonds LotoPreneur et l'entrepreneuriat en Haïti." %}</p>
+{% for sponsor in sponsors %}
+  <article class="card">
+    {% if sponsor.logo %}<img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}" height="60">{% endif %}
+    <h2>{% if sponsor.website %}<a href="{{ sponsor.website }}" rel="noopener">{{ sponsor.name }}</a>{% else %}{{ sponsor.name }}{% endif %}</h2>
+    <p class="muted">{{ sponsor.get_level_display }}</p>
+    {% if sponsor.description %}<p>{{ sponsor.description }}</p>{% endif %}
+  </article>
+{% empty %}
+  <p>{% translate "Devenez le premier partenaire du Fonds : écrivez-nous." %}</p>
+{% endfor %}
+<p><a href="{% url 'sponsors:portal' %}">{% translate "Espace sponsor" %}</a></p>
+{% endblock %}
