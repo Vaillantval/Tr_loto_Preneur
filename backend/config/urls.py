@@ -11,6 +11,7 @@ urlpatterns = [
     path("health/", health, name="health"),
     path("i18n/", include("django.conf.urls.i18n")),
     path("api/v1/", include("config.api_urls")),
+    path("", include("apps.payments.urls")),
 ]
 
 if settings.API_DOCS_ENABLED:

@@ -7,7 +7,7 @@ lancer un lot, vérifier que le précédent est fusionné dans `develop` et que 
 | --- | --- | --- |
 | 0 | — fondations (livré : squelette, core, audit, CI, Railway) | fait |
 | 1 | [lot-1-comptes-wallet.md](lot-1-comptes-wallet.md) | fait |
-| 2 | [lot-2-paiements-plopplop.md](lot-2-paiements-plopplop.md) | à faire |
+| 2 | [lot-2-paiements-plopplop.md](lot-2-paiements-plopplop.md) | fait |
 | 3 | [lot-3-tirages-en-ligne.md](lot-3-tirages-en-ligne.md) | à faire |
 | 4 | [lot-4-tirage-physique.md](lot-4-tirage-physique.md) | à faire |
 | 5 | [lot-5-fonds-sponsors-impact.md](lot-5-fonds-sponsors-impact.md) | à faire |

@@ -968,3 +968,368 @@ msgstr ""
 #: apps/wallet/models.py
 msgid "écritures"
 msgstr ""
+
+#: apps/payments/admin.py
+msgid "%(n)s dépôt(s) confirmé(s)."
+msgstr ""
+
+#: templates/payments/demo_checkout.html
+msgid "Annuler"
+msgstr ""
+
+#: apps/payments/admin.py
+msgid "Annuler (retraits en file uniquement, fonds débloqués)"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "Annulé"
+msgstr "Anile"
+
+#: apps/payments/admin.py
+msgid "Annulé par l'administration."
+msgstr ""
+
+#: apps/payments/models.py
+msgid "Anomalie (à vérifier)"
+msgstr "Pwoblèm (pou verifye)"
+
+#: apps/payments/models.py
+msgid "Au choix sur la page de paiement"
+msgstr "Chwazi sou paj peman an"
+
+#: templates/payments/demo_checkout.html
+msgid ""
+"Aucun argent réel n'est débité. Cette page remplace la page PlopPlop en "
+"démo."
+msgstr ""
+
+#: templates/payments/return.html
+msgid "Aucun montant n'a été ajouté à votre LotoWallet."
+msgstr "Pa gen kòb ki ajoute nan LotoWallet ou."
+
+#: apps/payments/models.py
+msgid "Carte bancaire"
+msgstr "Kat bankè"
+
+#: apps/payments/services.py
+msgid "Ce moyen de paiement n'est pas disponible."
+msgstr "Mwayen peman sa a pa disponib."
+
+#: apps/payments/services.py
+msgid "Ce moyen de retrait n'est pas disponible."
+msgstr "Mwayen retrè sa a pa disponib."
+
+#: apps/core/api/idempotency.py
+msgid "Cette clé a déjà servi pour une autre requête."
+msgstr "Kle sa a te deja sèvi pou yon lòt demann."
+
+#: templates/payments/return.html
+msgid ""
+"Cette page se met à jour automatiquement. Vous pouvez aussi revenir dans "
+"l'application."
+msgstr ""
+"Paj sa a ap mete l ajou poukont li. Ou ka retounen nan aplikasyon an tou."
+
+#: apps/payments/models.py
+msgid "Confirmé"
+msgstr "Konfime"
+
+#: apps/payments/models.py
+msgid "Créé"
+msgstr "Kreye"
+
+#: apps/core/admin.py
+msgid "Dépôts et retraits"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "En attente de paiement"
+msgstr "Ap tann peman"
+
+#: apps/payments/models.py
+msgid "En file d'attente"
+msgstr "Nan liy datant"
+
+#: apps/core/api/idempotency.py
+msgid "En-tête Idempotency-Key obligatoire."
+msgstr "Antèt Idempotency-Key obligatwa."
+
+#: apps/payments/models.py
+msgid "Envoi en cours"
+msgstr "Ap voye"
+
+#: apps/payments/models.py
+msgid "Envoyé, en attente de confirmation"
+msgstr "Voye, ap tann konfimasyon"
+
+#: apps/payments/models.py
+msgid "Erreur de traitement"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "Ignoré"
+msgstr ""
+
+#: apps/payments/services.py
+msgid "Le montant doit être compris entre %(min)s et %(max)s HTG."
+msgstr "Montan an dwe ant %(min)s ak %(max)s HTG."
+
+#: apps/payments/services.py
+msgid "Le service de paiement est momentanément indisponible."
+msgstr "Sèvis peman an pa disponib pou kounye a."
+
+#: templates/payments/return.html
+msgid ""
+"Nous n'avons pas trouvé ce paiement. Si votre compte a été débité, "
+"contactez-nous avec votre reçu."
+msgstr ""
+"Nou pa jwenn peman sa a. Si yo retire kòb sou kont ou, kontakte nou ak resi "
+"w."
+
+#: templates/payments/return.html
+msgid "Paiement"
+msgstr "Peman"
+
+#: templates/payments/return.html
+msgid "Paiement confirmé"
+msgstr "Peman konfime"
+
+#: templates/payments/return.html
+msgid "Paiement en cours de vérification"
+msgstr "N ap verifye peman an"
+
+#: templates/payments/return.html
+msgid "Paiement introuvable"
+msgstr "Nou pa jwenn peman an"
+
+#: templates/payments/return.html
+msgid "Paiement non abouti"
+msgstr "Peman an pa pase"
+
+#: templates/payments/demo_checkout.html
+msgid "Paiement simulé"
+msgstr ""
+
+#: templates/payments/demo_checkout.html
+msgid "Paiement simulé (démo)"
+msgstr ""
+
+#: apps/payments/services.py
+msgid "Plafond de retrait journalier atteint."
+msgstr "Ou rive nan limit retrè pou jodi a."
+
+#: apps/payments/models.py
+msgid "Rejeté (signature invalide)"
+msgstr ""
+
+#: apps/core/api/idempotency.py
+msgid "Requête déjà en cours de traitement."
+msgstr "Demann lan deja ap trete."
+
+#: apps/payments/admin.py
+msgid "Retraits marqués échoués."
+msgstr ""
+
+#: apps/payments/models.py
+msgid "Reçu"
+msgstr ""
+
+#: templates/payments/return.html
+msgid "Référence"
+msgstr "Referans"
+
+#: apps/payments/models.py
+msgid "Réussi"
+msgstr "Reyisi"
+
+#: apps/payments/services.py
+msgid "Seul un retrait en file d'attente peut être annulé."
+msgstr "Se sèlman yon retrè k ap tann ki ka anile."
+
+#: templates/payments/demo_checkout.html
+msgid "Simuler le paiement"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "Traité"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "URL de paiement"
+msgstr ""
+
+#: apps/payments/services.py
+msgid "Une vérification d'identité est nécessaire pour retirer."
+msgstr "Ou bezwen verifye idantite w pou w ka retire kòb."
+
+#: apps/payments/services.py
+msgid "Votre compte est en auto-exclusion."
+msgstr "Kont ou an oto-eksklizyon."
+
+#: apps/payments/admin.py
+msgid "Vérification effectuée."
+msgstr ""
+
+#: apps/payments/admin.py
+msgid "Vérifier l'issue auprès de PlopPlop"
+msgstr ""
+
+#: apps/payments/admin.py
+msgid "Vérifier maintenant auprès de PlopPlop"
+msgstr ""
+
+#: apps/core/models.py
+msgid "clé d'idempotence"
+msgstr ""
+
+#: apps/core/models.py
+msgid "clés d'idempotence"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "code d'erreur"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "confirmé le"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "corps brut"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "dernière vérification"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "destinataire"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "dépôt"
+msgstr ""
+
+#: apps/core/models.py
+msgid "dépôt maximum (HTG)"
+msgstr ""
+
+#: apps/core/models.py
+msgid "dépôt minimum (HTG)"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "erreur"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "frais estimés"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "frais fixes (HTG)"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "frais minimum (HTG)"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "frais réels"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "message"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "montant (HTG)"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "montant envoyé (HTG)"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "méthode"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "player = retrait joueur ; fund = décaissement Fonds"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "prestataire"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "retrait"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "retraits"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "règle de frais de retrait"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "règles de frais de retrait"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "référence MonCash/NatCash"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "résultat"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "signature"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "signature valide"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "taux (%)"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "tentative de retrait"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "tentatives de retrait"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "transaction prestataire"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "webhook reçu"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "webhooks reçus"
+msgstr ""
+
+#: apps/payments/admin.py
+msgid "Échec confirmé par l'administration."
+msgstr ""
+
+#: apps/payments/models.py
+msgid "événement"
+msgstr ""
+
+#: templates/payments/return.html
+msgid "%(amount)s HTG ont été ajoutés à votre LotoWallet."
+msgstr "Nou ajoute %(amount)s HTG nan LotoWallet ou."
+
+#: templates/payments/demo_checkout.html
+msgid "Montant : %(amount)s HTG"
+msgstr "Montan : %(amount)s HTG"

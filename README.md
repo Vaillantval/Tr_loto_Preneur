@@ -33,7 +33,7 @@ python manage.py runserver
 - Back-office : http://localhost:8000/gestion/
 - API : http://localhost:8000/api/v1/config/ — documentation Swagger : `/api/docs/`
 - Santé : http://localhost:8000/health/
-- Worker et beat : `celery -A config worker -B -l info`
+- Worker et beat : `celery -A config worker -B -l info -Q default,withdrawals`
 
 Tests et qualité :
 
@@ -52,6 +52,7 @@ Un projet Railway par opérateur, avec deux environnements : `demo` (branche `de
 | web | `backend` | `backend/railway.json` |
 | worker | `backend` | `backend/railway.worker.json` |
 | beat | `backend` | `backend/railway.beat.json` (une seule instance) |
+| withdrawals | `backend` | `backend/railway.withdrawals.json` (une seule instance, file des retraits) |
 | PostgreSQL, Redis | — | plugins Railway |
 
 Pour chaque service : connecter le dépôt GitHub, choisir la branche, indiquer le root directory
@@ -68,3 +69,18 @@ Premier accès au back-office en production (TOTP obligatoire, `ADMIN_REQUIRE_OT
 le shell Railway du service web, `python manage.py createsuperuser` puis
 `python manage.py setup_totp 509XXXXXXXX` et scanner le QR code avec une application
 d'authentification. En démo, `SMS_PROVIDER` est forcé sur `console` : le code OTP est `000000`.
+
+## PlopPlop
+
+À configurer dans l'espace marchand PlopPlop pour chaque déploiement :
+
+- **`lien_retour`** : `https://<domaine>/paiement/retour/` (l'app intercepte cette URL dans sa
+  WebView) ;
+- **`webhook_url`** : `https://<domaine>/api/v1/webhooks/plopplop/` (signature HMAC avec le
+  `client_secret`) ;
+- variables `PLOPPLOP_CLIENT_ID` et `PLOPPLOP_CLIENT_SECRET` sur Railway (production uniquement :
+  en démo, les paiements sont simulés et la page de paiement est `/paiement/demo/<référence>/`).
+
+Les frais de retrait estimés se règlent dans le back-office (« Règles de frais de retrait ») ;
+les frais réels renvoyés par PlopPlop remplacent l'estimation au règlement. En démo, un retrait
+vers un numéro qui se termine par `0000` échoue volontairement.
