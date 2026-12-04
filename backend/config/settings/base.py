@@ -34,10 +34,14 @@ INSTALLED_APPS = [
     "drf_spectacular",
     "corsheaders",
     "storages",
+    "django_otp",
+    "django_otp.plugins.otp_totp",
     # LotoPreneur
     "apps.core",
     "apps.audit",
     "apps.accounts",
+    "apps.kyc",
+    "apps.wallet",
 ]
 
 MIDDLEWARE = [
@@ -50,6 +54,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django_otp.middleware.OTPMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "apps.audit.middleware.AuditRequestMiddleware",
@@ -110,6 +115,25 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
 ]
 LOGIN_URL = "admin:login"
+
+# Double authentification (TOTP) obligatoire pour le back-office
+ADMIN_REQUIRE_OTP = env.bool("ADMIN_REQUIRE_OTP", default=True)
+OTP_TOTP_ISSUER = env("OTP_TOTP_ISSUER", default="LotoPreneur")
+
+# Verrouillage après échecs de connexion
+LOGIN_MAX_FAILED_ATTEMPTS = 5
+LOGIN_LOCK_MINUTES = 15
+
+# OTP par SMS : "console" (démo, tests) ou "twilio"
+SMS_PROVIDER = env("SMS_PROVIDER", default="console")
+TWILIO_ACCOUNT_SID = env("TWILIO_ACCOUNT_SID", default="")
+TWILIO_AUTH_TOKEN = env("TWILIO_AUTH_TOKEN", default="")
+TWILIO_VERIFY_SERVICE_SID = env("TWILIO_VERIFY_SERVICE_SID", default="")
+OTP_TTL_MINUTES = 10
+OTP_MAX_ATTEMPTS = 5
+
+# Âge minimum pour jouer
+MINIMUM_AGE = 18
 
 # Internationalisation : kreyòl, français (défaut), anglais
 django.conf.locale.LANG_INFO["ht"] = {
@@ -218,6 +242,8 @@ SIMPLE_JWT = {
     "USER_ID_CLAIM": "uid",
 }
 
+THROTTLING_ENABLED = env.bool("THROTTLING_ENABLED", default=True)
+
 API_DOCS_ENABLED = env.bool("API_DOCS_ENABLED", default=False)
 SPECTACULAR_SETTINGS = {
     "TITLE": "LotoPreneur API",
@@ -236,6 +262,8 @@ CELERY_WORKER_PREFETCH_MULTIPLIER = 1
 CELERY_TASK_DEFAULT_QUEUE = "default"
 CELERY_BEAT_SCHEDULE = {
     "heartbeat": {"task": "apps.core.tasks.heartbeat", "schedule": 60.0},
+    "check-ledger": {"task": "apps.wallet.tasks.check_ledger_task", "schedule": 24 * 3600.0},
+    "expire-otp": {"task": "apps.accounts.tasks.expire_otp_challenges", "schedule": 3600.0},
 }
 
 # Sentry (optionnel)

@@ -19,7 +19,10 @@ python manage.py migrate
 python -m pytest                          # tests (PostgreSQL requis)
 ruff check . && ruff format --check .     # lint
 python manage.py makemigrations --check --dry-run
+python scripts/extract_messages.py       # ajoute les nouvelles chaînes aux .po
 python scripts/compile_messages.py       # .po → .mo (gettext non requis)
+python manage.py setup_totp 509XXXXXXXX  # TOTP d'un membre du staff (QR code)
+python manage.py check_ledger            # contrôle du registre comptable
 celery -A config worker -B -l info        # worker + beat en local
 ```
 
@@ -42,11 +45,18 @@ celery -A config worker -B -l info        # worker + beat en local
 7. **Fuseau** : `America/Port-au-Prince`, `USE_TZ=True` ; comparer des datetimes aware.
 8. **Langues** : chaque texte visible passe par `gettext` ; champs de contenu traduits via
    django-modeltranslation (`translation.py`) ; l'API suit `Accept-Language` (ht, fr, en).
-   Après ajout de chaînes : éditer `locale/*/LC_MESSAGES/django.po` puis
-   `python scripts/compile_messages.py` et committer les `.mo`.
+   Après ajout de chaînes : `python scripts/extract_messages.py`, traduire en ht/en au moins
+   les messages vus par les joueurs (erreurs API, libellés exposés), puis
+   `python scripts/compile_messages.py` et committer `.po` et `.mo`.
 9. **Mode démo** : `settings.IS_DEMO_ENVIRONMENT` (variable `APP_ENVIRONMENT`) ; en démo, aucun
    appel réel à PlopPlop/Twilio, adaptateurs simulés.
-10. **Erreurs API** : format `{code, message, details}` (`apps/core/api/exceptions.py`).
+10. **Erreurs API** : format `{code, message, details}` (`apps/core/api/exceptions.py`). Les
+    erreurs métier lèvent `apps.core.exceptions.BusinessError(code, message, status)` (ou une
+    sous-classe), converties automatiquement.
+11. **Wallet** : n'utiliser que `apps.wallet.services` (`credit_deposit`, `debit_purchase`,
+    `lock_for_withdrawal`, `release_lock`, `settle_withdrawal`, `credit_prize`, `refund`,
+    `post_entry`). Chaque opération a une référence unique (`DEP-…`, `ORD-…`, `WD-…`) qui la rend
+    idempotente.
 
 ## Conventions
 
@@ -54,7 +64,8 @@ celery -A config worker -B -l info        # worker + beat en local
   les tâches), `api/` (serializers, views, urls), `tasks.py`, `admin.py`, `tests/`.
 - Routes API ajoutées dans `config/api_urls.py` via `include("apps.<nom>.api.urls")`.
 - Logique métier dans `services.py`, jamais dans les vues, serializers ou signaux.
-- Tests pytest à côté du code ; couverture ≥ 85 % (CI) et ≥ 95 % visée sur wallet, payments,
+- Tests pytest à côté du code (fixtures `player`, `make_player`, `auth_client`, `superuser` dans
+  `conftest.py`) ; tests transactionnels avec `serialized_rollback=True` ; couverture ≥ 85 % (CI) et ≥ 95 % visée sur wallet, payments,
   draws, prizes, accounting. Les appels HTTP externes sont simulés dans les tests.
 - Ruff (ligne 100). Noms de code en anglais, textes utilisateur et commentaires en français.
 - Une migration de données pour tout référentiel ; jamais de modification d'une migration publiée.

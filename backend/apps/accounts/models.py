@@ -1,10 +1,10 @@
 """Utilisateur LotoPreneur : le téléphone (509XXXXXXXX) est l'identifiant.
 
-Le lot 0 ne pose que le modèle utilisateur (il doit exister avant la première migration).
-Le lot 1 ajoute OTP, rôles, acceptation des CGU, appareils et KYC.
+Rôles = groupes Django (voir `roles.py`). OTP, acceptation des CGU et appareils ci-dessous.
 """
 
 import uuid
+from datetime import timedelta
 
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
 from django.db import models
@@ -55,6 +55,9 @@ class User(AbstractBaseUser, PermissionsMixin):
     )
     preferred_language = models.CharField(_("langue"), max_length=5, default="fr")
     phone_verified_at = models.DateTimeField(_("téléphone vérifié le"), null=True, blank=True)
+    failed_login_attempts = models.PositiveSmallIntegerField(_("échecs de connexion"), default=0)
+    locked_until = models.DateTimeField(_("verrouillé jusqu'au"), null=True, blank=True)
+    self_excluded_until = models.DateTimeField(_("auto-exclu jusqu'au"), null=True, blank=True)
     is_active = models.BooleanField(_("actif"), default=True)
     is_staff = models.BooleanField(_("accès back-office"), default=False)
     date_joined = models.DateTimeField(_("inscrit le"), default=timezone.now)
@@ -80,3 +83,115 @@ class User(AbstractBaseUser, PermissionsMixin):
         super().clean()
         if self.phone_number:
             self.phone_number = normalize_phone(self.phone_number)
+
+    def has_role(self, role: str) -> bool:
+        if role == "superadmin" and self.is_superuser:
+            return True
+        return self.groups.filter(name=role).exists()
+
+    @property
+    def is_locked(self) -> bool:
+        return bool(self.locked_until and self.locked_until > timezone.now())
+
+    @property
+    def is_self_excluded(self) -> bool:
+        return bool(self.self_excluded_until and self.self_excluded_until > timezone.now())
+
+    @property
+    def age(self) -> int | None:
+        if not self.date_of_birth:
+            return None
+        today = timezone.localdate()
+        born = self.date_of_birth
+        return today.year - born.year - ((today.month, today.day) < (born.month, born.day))
+
+
+class OTPChallenge(models.Model):
+    """Code envoyé par SMS (vérification du téléphone, mot de passe oublié, retrait)."""
+
+    class Purpose(models.TextChoices):
+        REGISTER = "register", _("Inscription")
+        PASSWORD_RESET = "password_reset", _("Mot de passe oublié")
+        WITHDRAWAL = "withdrawal", _("Retrait")
+
+    class Status(models.TextChoices):
+        PENDING = "pending", _("En attente")
+        VERIFIED = "verified", _("Vérifié")
+        FAILED = "failed", _("Échoué")
+        EXPIRED = "expired", _("Expiré")
+
+    user = models.ForeignKey(
+        User, on_delete=models.CASCADE, null=True, blank=True, related_name="otp_challenges"
+    )
+    phone_number = models.CharField(_("téléphone"), max_length=11, db_index=True)
+    purpose = models.CharField(_("finalité"), max_length=20, choices=Purpose.choices)
+    status = models.CharField(
+        _("statut"), max_length=10, choices=Status.choices, default=Status.PENDING
+    )
+    attempts = models.PositiveSmallIntegerField(_("tentatives"), default=0)
+    provider = models.CharField(_("fournisseur"), max_length=20)
+    provider_ref = models.CharField(_("référence fournisseur"), max_length=100, blank=True)
+    expires_at = models.DateTimeField(_("expire le"))
+    verified_at = models.DateTimeField(_("vérifié le"), null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = _("code OTP")
+        verbose_name_plural = _("codes OTP")
+
+    def __str__(self):
+        return f"{self.get_purpose_display()} — {self.phone_number[:5]}••••"
+
+    @classmethod
+    def default_expiry(cls):
+        from django.conf import settings
+
+        return timezone.now() + timedelta(minutes=settings.OTP_TTL_MINUTES)
+
+    @property
+    def is_usable(self) -> bool:
+        return self.status == self.Status.PENDING and self.expires_at > timezone.now()
+
+
+class TermsAcceptance(models.Model):
+    """Acceptation d'une version précise des CGU, du Règlement ou de la confidentialité."""
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="terms_acceptances")
+    page_version = models.ForeignKey(
+        "core.PageVersion", on_delete=models.PROTECT, related_name="acceptances"
+    )
+    accepted_at = models.DateTimeField(default=timezone.now)
+    ip_address = models.GenericIPAddressField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["user", "page_version"], name="unique_terms_acceptance")
+        ]
+        verbose_name = _("acceptation des conditions")
+        verbose_name_plural = _("acceptations des conditions")
+
+    def __str__(self):
+        return f"{self.user} — {self.page_version}"
+
+
+class Device(models.Model):
+    """Appareil utilisé pour se connecter (détection multi-comptes)."""
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="devices")
+    device_id = models.CharField(_("identifiant appareil"), max_length=128, db_index=True)
+    platform = models.CharField(_("plateforme"), max_length=20, blank=True)
+    app_version = models.CharField(_("version de l'app"), max_length=20, blank=True)
+    first_seen_at = models.DateTimeField(auto_now_add=True)
+    last_seen_at = models.DateTimeField(auto_now=True)
+    last_ip = models.GenericIPAddressField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["user", "device_id"], name="unique_user_device")
+        ]
+        verbose_name = _("appareil")
+        verbose_name_plural = _("appareils")
+
+    def __str__(self):
+        return f"{self.device_id[:12]} ({self.platform})"

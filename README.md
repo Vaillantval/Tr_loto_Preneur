@@ -63,3 +63,8 @@ Variables à définir (voir `backend/.env.example`) : `DJANGO_SETTINGS_MODULE=co
 (références Railway), `APP_ENVIRONMENT` (`demo` ou `production`), variables R2, `SENTRY_DSN`.
 Les migrations s'exécutent en pre-deploy, `collectstatic` au build, et `/health/` sert de
 healthcheck.
+
+Premier accès au back-office en production (TOTP obligatoire, `ADMIN_REQUIRE_OTP=True`) : depuis
+le shell Railway du service web, `python manage.py createsuperuser` puis
+`python manage.py setup_totp 509XXXXXXXX` et scanner le QR code avec une application
+d'authentification. En démo, `SMS_PROVIDER` est forcé sur `console` : le code OTP est `000000`.
