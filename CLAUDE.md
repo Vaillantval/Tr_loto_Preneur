@@ -67,8 +67,14 @@ celery -A config worker -B -l info -Q default,withdrawals  # worker + beat en lo
     `status` à la main). `apps/draws/engine.py` ne dépend que de la bibliothèque standard et
     son vecteur de test figé (`test_frozen_vector`) ne doit jamais changer : un tirage publié
     doit rester vérifiable par `scripts/verify_draw.py`.
-14. **Double validation** : `apps.audit.approvals` (`@register`, `request_approval`,
-    `approve`, `reject`) ; le valideur doit être un autre administrateur.
+14. **Double validation** : `apps.audit.approvals` (`@register(action, on_reject=...)`,
+    `request_approval`, `approve`, `reject`) ; le valideur doit être un autre administrateur.
+    `on_reject` remet l'objet dans son état initial si la demande est rejetée ou échoue.
+15. **Fonds** : un décaissement ne sort que via `apps.payments.services.create_payout_withdrawal`
+    (bloque le sous-compte `fund:<dep>` sur `payouts_locked`, puis file `withdrawals`) après
+    validation « fund.disburse » ; les contributions de sponsors passent par
+    `apps.sponsors.services.record_contribution` (banque → Fonds) ; l'impact public ne contient
+    que des agrégats, jamais de donnée personnelle.
 
 ## Conventions
 

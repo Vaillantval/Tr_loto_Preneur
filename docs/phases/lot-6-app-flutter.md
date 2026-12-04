@@ -4,6 +4,14 @@
 L'API `/api/v1/` est disponible (lots 1–3 au minimum ; Fonds au lot 5). Schéma OpenAPI :
 `/api/schema/` sur l'environnement démo. Référence : cahier des charges §9 et §10.
 
+Endpoints du Fonds (lot 5) : `GET fund/calls/` et `fund/calls/{id}/` (conditions, grille),
+`GET|POST fund/applications/`, `GET|PATCH fund/applications/{id}/` (brouillon),
+`POST fund/applications/{id}/documents/` (multipart, `kind` ∈ id, business_plan, budget, photo,
+other ; 10 Mo max), `POST fund/applications/{id}/submit/` (renvoie `eligibility_report` : liste
+des conditions non remplies, à afficher au candidat), `POST fund/applications/{id}/reports/`
+(rapport d'étape du bénéficiaire : texte, emplois, CA, photos), `GET fund/stories/`,
+`GET impact/` (indicateurs publics + rapports de transparence PDF), `GET sponsors/`.
+
 ## Objectif
 Une app joueur Android, distribuée en APK, en marque blanche (un flavor par opérateur), en
 kreyòl/français/anglais, qui couvre inscription, tirages, achat de billets, paiement WebView,

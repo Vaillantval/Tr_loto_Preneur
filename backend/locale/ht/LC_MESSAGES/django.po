@@ -1340,7 +1340,7 @@ msgstr "Aksepte dènye vèsyon kondisyon yo ak règleman an."
 
 #: apps/audit/approvals.py
 msgid "Action réservée aux administrateurs."
-msgstr ""
+msgstr "Aksyon sa a rezève pou administratè yo."
 
 #: apps/draws/models.py
 msgid "Annuler et rembourser"
@@ -1420,7 +1420,7 @@ msgstr ""
 
 #: apps/audit/approvals.py
 msgid "Cette demande a déjà été traitée."
-msgstr ""
+msgstr "Demann sa a te deja trete."
 
 #: apps/draws/services.py
 msgid "Choisissez un département."
@@ -1528,7 +1528,7 @@ msgstr ""
 
 #: apps/audit/approvals.py
 msgid "La validation doit être faite par un autre administrateur."
-msgstr ""
+msgstr "Se yon lòt administratè ki dwe valide."
 
 #: apps/draws/models.py
 msgid "Le regroupement national n'a de sens qu'en mode départemental."
@@ -1764,11 +1764,11 @@ msgstr "Transparans"
 
 #: apps/audit/approvals.py
 msgid "Un motif est obligatoire."
-msgstr ""
+msgstr "Fòk ou bay yon rezon."
 
 #: apps/audit/approvals.py
 msgid "Une demande identique attend déjà une validation."
-msgstr ""
+msgstr "Gen yon menm demann k ap tann validasyon deja."
 
 #: apps/draws/models.py
 msgid "Valide"
@@ -2457,3 +2457,1182 @@ msgstr ""
 #: apps/prizes/models.py
 msgid "émis par"
 msgstr ""
+
+#: apps/accounting/admin.py
+msgid "Abondement demandé : un second administrateur doit le valider."
+msgstr ""
+
+#: apps/accounting/admin.py
+msgid "Abondement écarté."
+msgstr ""
+
+#: apps/fund/admin.py
+msgid "Actions"
+msgstr ""
+
+#: templates/sponsors/portal.html
+msgid "Affectation"
+msgstr "Kote lajan an ale"
+
+#: apps/fund/models.py
+msgid "Agriculture et élevage"
+msgstr "Agrikilti ak elvaj"
+
+#: apps/fund/admin.py
+msgid "Ajouter une visite ou clôturer"
+msgstr ""
+
+#: templates/fund/home.html
+msgid "Appels à projets"
+msgstr "Apèl pou pwojè"
+
+#: apps/sponsors/models.py
+msgid "Argent"
+msgstr "Ajan"
+
+#: apps/fund/models.py
+msgid "Artisanat"
+msgstr "Atizana"
+
+#: apps/fund/models.py
+msgid "Aucun = tous les départements."
+msgstr ""
+
+#: templates/fund/home.html
+msgid "Aucun appel à projets pour le moment."
+msgstr "Pa gen apèl pou pwojè kounye a."
+
+#: templates/admin/fund/ranking.html
+msgid "Aucun dossier noté."
+msgstr ""
+
+#: templates/sponsors/portal.html
+msgid "Aucun projet financé pour le moment."
+msgstr "Poko gen pwojè ki finanse."
+
+#: templates/sponsors/portal.html
+msgid "Aucune contribution enregistrée."
+msgstr "Pa gen kontribisyon ki anrejistre."
+
+#: apps/fund/models.py
+msgid "Autre pièce"
+msgstr "Lòt dokiman"
+
+#: apps/fund/services.py
+msgid "Avoir au moins %(age)s ans."
+msgstr "Fòk ou gen omwen %(age)s an."
+
+#: apps/sponsors/models.py
+msgid "Bronze"
+msgstr "Bwonz"
+
+#: apps/fund/models.py
+msgid "Budget détaillé"
+msgstr "Bidjè detaye"
+
+#: apps/fund/admin.py
+msgid "Candidature marquée « non retenue »."
+msgstr ""
+
+#: templates/admin/fund/action_form.html
+msgid "Candidatures"
+msgstr ""
+
+#: templates/fund/call_detail.html
+msgid "Candidatures fermées"
+msgstr "Kandidati yo fèmen"
+
+#: templates/fund/call_detail.html
+msgid "Candidatures ouvertes"
+msgstr "Kandidati yo louvri"
+
+#: apps/accounting/services.py
+msgid "Cet abondement a déjà été traité."
+msgstr ""
+
+#: apps/fund/services.py
+msgid "Cet appel à projets n'est pas ouvert."
+msgstr "Apèl pou pwojè sa a pa louvri."
+
+#: apps/fund/services.py
+msgid "Cette candidature est déjà soumise."
+msgstr "Kandidati sa a soumèt deja."
+
+#: apps/fund/services.py
+msgid "Cette candidature n'est plus en revue."
+msgstr "Kandidati sa a pa an revizyon ankò."
+
+#: apps/fund/services.py
+msgid "Cette candidature ne peut pas être notée."
+msgstr "Kandidati sa a pa ka resevwa nòt."
+
+#: apps/fund/services.py
+msgid "Cette candidature ne peut plus être refusée."
+msgstr "Kandidati sa a pa ka refize ankò."
+
+#: apps/fund/services.py
+msgid "Cette sélection n'est plus en attente."
+msgstr "Seleksyon sa a pa an atant ankò."
+
+#: apps/fund/services.py
+msgid "Cette tranche n'est pas à décaisser."
+msgstr "Tranch sa a pa pou peye."
+
+#: apps/fund/admin.py
+msgid "Chiffre d'affaires du trimestre (HTG)"
+msgstr ""
+
+#: apps/fund/services.py
+msgid "Choisissez le département du projet."
+msgstr "Chwazi depatman pwojè a."
+
+#: apps/fund/admin.py templates/admin/fund/ranking.html
+msgid "Classement"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "Clôture du projet"
+msgstr "Fèmti pwojè a"
+
+#: apps/fund/models.py
+msgid "Clôturée"
+msgstr "Fèmen"
+
+#: apps/fund/admin.py
+msgid "Commentaire"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "Commerce"
+msgstr "Komès"
+
+#: apps/fund/admin.py
+msgid "Compte rendu"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "Compte vérifié"
+msgstr "Kont verifye"
+
+#: apps/fund/services.py
+msgid "Compte vérifié requis (téléphone ou pièce d'identité)."
+msgstr "Fòk kont ou verifye (telefòn oswa pyès idantite)."
+
+#: templates/fund/call_detail.html
+msgid "Conditions d'éligibilité"
+msgstr "Kondisyon pou kalifye"
+
+#: apps/fund/services.py
+msgid "Conflit d'intérêts déclaré : notation impossible."
+msgstr "Ou deklare yon konfli enterè : ou pa ka bay nòt."
+
+#: apps/fund/admin.py
+msgid "Conflit d'intérêts déclaré : vous ne noterez pas ce dossier."
+msgstr ""
+
+#: apps/fund/admin.py
+msgid "Contrôle d'éligibilité"
+msgstr ""
+
+#: templates/fund/call_detail.html
+msgid "Critère"
+msgstr "Kritè"
+
+#: templates/sponsors/portal.html
+msgid "Date"
+msgstr "Dat"
+
+#: templates/admin/accounting/topup_decide.html
+msgid "Demander la validation"
+msgstr ""
+
+#: apps/fund/admin.py
+msgid "Demander le versement"
+msgstr ""
+
+#: templates/sponsors/portal.html
+msgid "Derniers rapports"
+msgstr "Dènye rapò yo"
+
+#: templates/sponsors/partners.html
+msgid "Devenez le premier partenaire du Fonds : écrivez-nous."
+msgstr "Vin premye patnè Fon an : ekri nou."
+
+#: apps/fund/models.py
+msgid "Dossier minimum complet"
+msgstr "Dosye minimòm konplè"
+
+#: templates/impact/impact.html
+msgid "Décaissé"
+msgstr "Peye"
+
+#: apps/accounting/admin.py
+msgid "Décider"
+msgstr ""
+
+#: apps/fund/admin.py
+msgid "Décision"
+msgstr ""
+
+#: apps/fund/admin.py
+msgid "Décision d'éligibilité enregistrée."
+msgstr ""
+
+#: apps/fund/services.py
+msgid "Déclarez d'abord l'absence de conflit d'intérêts."
+msgstr "Deklare anvan ke pa gen konfli enterè."
+
+#: apps/fund/services.py
+msgid "Déjà financé au cours des %(months)s derniers mois."
+msgstr "Ou te deja jwenn finansman nan %(months)s dènye mwa yo."
+
+#: apps/fund/models.py
+msgid "Délai de carence pour un ancien bénéficiaire"
+msgstr "Delè tann pou yon ansyen benefisyè"
+
+#: templates/admin/fund/ranking.html templates/impact/impact.html
+msgid "Département"
+msgstr "Depatman"
+
+#: templates/fund/call_detail.html
+msgid "Départements"
+msgstr "Depatman yo"
+
+#: templates/impact/impact.html templates/sponsors/portal.html
+msgid "Emplois"
+msgstr "Travay"
+
+#: apps/fund/admin.py
+msgid "Emplois créés (cumul)"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "En suivi"
+msgstr "Anba swivi"
+
+#: templates/admin/fund/action_form.html
+msgid "Enregistrer"
+msgstr ""
+
+#: templates/admin/fund/ranking.html templates/fund/call_detail.html
+msgid "Enveloppe"
+msgstr "Anvlòp"
+
+#: templates/sponsors/login.html templates/sponsors/partners.html
+#: templates/sponsors/portal.html
+msgid "Espace sponsor"
+msgstr "Espas sponsò"
+
+#: apps/fund/admin.py
+msgid "Ex. : 60000, 40000"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "Exclusion du personnel et de leurs proches"
+msgstr "Anplwaye yo ak fanmi yo pa kalifye"
+
+#: apps/accounting/models.py
+msgid "Exécuté"
+msgstr ""
+
+#: templates/fund/home.html
+msgid "Fermé"
+msgstr "Fèmen"
+
+#: apps/fund/models.py
+msgid "Financée"
+msgstr "Finanse"
+
+#: templates/fund/home.html
+msgid "Fonds LotoPreneur"
+msgstr "Fon LotoPreneur"
+
+#: templates/impact/impact.html
+msgid "Fonds collecté"
+msgstr "Lajan Fon an resevwa"
+
+#: templates/sponsors/portal.html
+msgid "Fonds national"
+msgstr "Fon nasyonal"
+
+#: apps/fund/admin.py
+msgid "Format invalide."
+msgstr ""
+
+#: templates/fund/call_detail.html
+msgid "Grille de notation"
+msgstr "Griy nòt"
+
+#: apps/fund/models.py
+msgid "Histoire LotoPreneur"
+msgstr "Istwa LotoPreneur"
+
+#: apps/fund/models.py templates/fund/home.html
+msgid "Histoires LotoPreneur"
+msgstr "Istwa LotoPreneur"
+
+#: templates/sponsors/partners.html
+msgid "Ils soutiennent le Fonds LotoPreneur et l'entrepreneuriat en Haïti."
+msgstr "Yo sipòte Fon LotoPreneur ak antreprenarya an Ayiti."
+
+#: templates/impact/impact.html
+msgid "Impact"
+msgstr "Enpak"
+
+#: templates/impact/impact.html
+msgid "Impact du Fonds LotoPreneur"
+msgstr "Enpak Fon LotoPreneur"
+
+#: apps/fund/services.py
+msgid "Impossible de noter sa propre candidature."
+msgstr "Ou pa ka bay pwòp kandidati pa w nòt."
+
+#: apps/accounting/services.py
+msgid "Indiquez la source de l'abondement."
+msgstr ""
+
+#: apps/fund/admin.py apps/fund/models.py
+msgid "Inéligible"
+msgstr "Pa kalifye"
+
+#: apps/fund/admin.py
+msgid "Je déclare avoir un conflit d'intérêts avec ce candidat"
+msgstr ""
+
+#: apps/fund/admin.py
+msgid "Justification (usage de la tranche précédente)"
+msgstr ""
+
+#: apps/fund/services.py
+msgid "Justifiez l'usage de la tranche précédente."
+msgstr "Montre kijan ou te itilize tranch anvan an."
+
+#: apps/fund/services.py
+msgid "L'enveloppe de l'appel est dépassée."
+msgstr "Anvlòp apèl la depase."
+
+#: apps/fund/services.py
+msgid "La clôture doit suivre l'ouverture."
+msgstr "Fèmti a dwe vini apre ouvèti a."
+
+#: apps/fund/services.py
+msgid "La déclaration ne peut plus être modifiée."
+msgstr "Deklarasyon an pa ka chanje ankò."
+
+#: apps/fund/services.py
+msgid "La grille de notation n'a aucun critère."
+msgstr "Griy nòt la pa gen okenn kritè."
+
+#: apps/sponsors/services.py
+msgid "La référence bancaire est obligatoire."
+msgstr "Fòk ou bay referans bank lan."
+
+#: apps/fund/services.py
+msgid "La somme des tranches doit être égale au montant accordé."
+msgstr "Total tranch yo dwe egal ak montan yo bay la."
+
+#: apps/fund/services.py
+msgid "La tranche précédente n'est pas versée."
+msgstr "Tranch anvan an poko peye."
+
+#: apps/fund/services.py
+msgid "Le consentement écrit du bénéficiaire est obligatoire."
+msgstr "Fòk benefisyè a bay konsantman l alekri."
+
+#: apps/fund/services.py
+msgid "Le montant demandé doit être compris entre 1 et %(max)s HTG."
+msgstr "Montan ou mande a dwe ant 1 ak %(max)s HTG."
+
+#: apps/fund/services.py
+msgid "Le personnel de l'opérateur et ses proches ne peuvent pas candidater."
+msgstr "Anplwaye operatè a ak fanmi yo pa ka poze kandidati."
+
+#: templates/impact/impact.html
+msgid "Le premier rapport mensuel sera publié au début du mois prochain."
+msgstr "Premye rapò chak mwa a ap pibliye kòmansman mwa pwochen."
+
+#: apps/fund/services.py
+msgid "Le suivi commence après le premier versement."
+msgstr "Swivi a kòmanse apre premye vèsman an."
+
+#: templates/fund/call_detail.html
+msgid "Les candidatures se déposent depuis l'application LotoPreneur."
+msgstr "Kandidati yo fèt nan aplikasyon LotoPreneur la."
+
+#: templates/admin/accounting/topup_decide.html
+msgid "Minimum garanti"
+msgstr ""
+
+#: apps/accounting/services.py
+msgid "Minimum mensuel garanti du Fonds"
+msgstr ""
+
+#: templates/impact/impact.html
+msgid "Mis à jour le"
+msgstr "Mete ajou"
+
+#: templates/sponsors/portal.html
+msgid "Montant"
+msgstr "Montan"
+
+#: apps/fund/admin.py
+msgid "Montant accordé (HTG)"
+msgstr ""
+
+#: templates/admin/fund/action_form.html templates/admin/fund/ranking.html
+msgid "Montant demandé"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "Montant demandé sous le plafond"
+msgstr "Montan mande a anba plafon an"
+
+#: apps/sponsors/admin.py apps/sponsors/services.py
+msgid "Montant invalide."
+msgstr "Montan an pa bon."
+
+#: apps/fund/services.py
+msgid "Montant supérieur au plafond par projet."
+msgstr "Montan an depase plafon pou chak pwojè."
+
+#: apps/fund/admin.py
+msgid "Motif (communiqué au candidat)"
+msgstr ""
+
+#: apps/fund/admin.py
+msgid "Motif de la sélection"
+msgstr ""
+
+#: apps/fund/admin.py
+msgid "Ne pas retenir"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "Non retenue"
+msgstr "Pa chwazi"
+
+#: templates/sponsors/partners.html
+msgid "Nos partenaires"
+msgstr "Patnè nou yo"
+
+#: apps/fund/admin.py
+msgid "Notation du dossier"
+msgstr ""
+
+#: templates/admin/fund/action_form.html
+msgid "Note"
+msgstr ""
+
+#: templates/admin/fund/ranking.html
+msgid "Note /100"
+msgstr ""
+
+#: apps/fund/services.py
+msgid "Note hors barème pour « %(c)s »."
+msgstr "Nòt la depase limit pou « %(c)s »."
+
+#: apps/fund/admin.py
+msgid "Noter"
+msgstr ""
+
+#: apps/fund/admin.py
+msgid "Notes enregistrées."
+msgstr ""
+
+#: apps/fund/admin.py apps/fund/services.py
+msgid "Notez chaque critère de la grille."
+msgstr "Bay chak kritè nan griy la yon nòt."
+
+#: apps/fund/models.py
+msgid "Notée"
+msgstr "Gen nòt"
+
+#: apps/fund/admin.py
+msgid "Numéro du bénéficiaire"
+msgstr ""
+
+#: apps/accounting/models.py
+msgid "Opérateur"
+msgstr ""
+
+#: apps/sponsors/models.py
+msgid "Or"
+msgstr "Lò"
+
+#: templates/fund/home.html
+msgid "Ouvert"
+msgstr "Louvri"
+
+#: templates/impact/impact.html
+msgid "Par département"
+msgstr "Pa depatman"
+
+#: apps/sponsors/models.py
+msgid "Partenaire"
+msgstr "Patnè"
+
+#: templates/sponsors/partners.html
+msgid "Partenaires"
+msgstr "Patnè"
+
+#: templates/sponsors/portal.html
+msgid "Pas encore de rapport."
+msgstr "Poko gen rapò."
+
+#: apps/fund/models.py
+msgid "Photo du projet"
+msgstr "Foto pwojè a"
+
+#: apps/fund/models.py
+msgid "Pièce d'identité"
+msgstr "Pyès idantite"
+
+#: templates/admin/fund/ranking.html templates/fund/call_detail.html
+#: templates/fund/home.html
+msgid "Plafond par projet"
+msgstr "Plafon pou chak pwojè"
+
+#: apps/fund/models.py
+msgid "Plan d'affaires"
+msgstr "Plan biznis"
+
+#: apps/sponsors/models.py
+msgid "Platine"
+msgstr "Platin"
+
+#: templates/fund/call_detail.html
+msgid "Poids"
+msgstr "Pwa"
+
+#: apps/accounting/models.py
+msgid "Premier jour du mois concerné."
+msgstr ""
+
+#: apps/fund/services.py
+msgid "Première tranche"
+msgstr "Premye tranch"
+
+#: templates/admin/fund/ranking.html
+msgid "Projet"
+msgstr ""
+
+#: templates/impact/impact.html
+msgid "Projets"
+msgstr "Pwojè"
+
+#: templates/sponsors/portal.html
+msgid "Projets soutenus"
+msgstr "Pwojè ou sipòte"
+
+#: apps/fund/admin.py
+msgid "Proposer la sélection"
+msgstr ""
+
+#: apps/accounting/models.py
+msgid "Proposé"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "Prévue"
+msgstr "Planifye"
+
+#: apps/fund/admin.py
+msgid "Publier (consentement écrit obligatoire)"
+msgstr ""
+
+#: apps/fund/admin.py
+msgid "Publier les appels sélectionnés"
+msgstr ""
+
+#: templates/impact/impact.html
+msgid "Rapport"
+msgstr "Rapò"
+
+#: apps/fund/models.py
+msgid "Rapport d'étape du bénéficiaire"
+msgstr "Rapò etap benefisyè a"
+
+#: templates/impact/impact.html
+msgid "Rapports de transparence"
+msgstr "Rapò transparans"
+
+#: apps/fund/admin.py
+msgid "Retirer de la publication"
+msgstr ""
+
+#: apps/fund/admin.py
+msgid "Revoir l'éligibilité"
+msgstr ""
+
+#: apps/fund/admin.py
+msgid "Revue de l'éligibilité"
+msgstr ""
+
+#: templates/admin/accounting/topup_decide.html
+msgid "Reçu sur le mois"
+msgstr ""
+
+#: apps/fund/services.py
+msgid "Réservé à l'équipe du Fonds."
+msgstr "Rezève pou ekip Fon an."
+
+#: apps/fund/models.py
+msgid "Résidence dans un département de l'appel"
+msgstr "Abite nan yon depatman apèl la kouvri"
+
+#: templates/sponsors/login.html
+msgid "Se connecter"
+msgstr "Konekte"
+
+#: templates/sponsors/portal.html
+msgid "Se déconnecter"
+msgstr "Dekonekte"
+
+#: apps/fund/models.py
+msgid "Secteur autorisé"
+msgstr "Sektè otorize"
+
+#: apps/fund/services.py
+msgid "Secteur non couvert par cet appel."
+msgstr "Apèl sa a pa kouvri sektè sa a."
+
+#: apps/fund/models.py
+msgid "Services"
+msgstr "Sèvis"
+
+#: apps/fund/services.py
+msgid "Seul le bénéficiaire peut déposer un rapport."
+msgstr "Se benefisyè a sèlman ki ka depoze yon rapò."
+
+#: apps/fund/services.py
+msgid "Seule une candidature notée peut être retenue."
+msgstr "Se kandidati ki gen nòt sèlman ki ka chwazi."
+
+#: apps/fund/models.py
+msgid "Soumise"
+msgstr "Soumèt"
+
+#: apps/accounting/admin.py
+msgid "Source"
+msgstr ""
+
+#: apps/accounting/admin.py apps/accounting/models.py
+msgid "Sponsor"
+msgstr ""
+
+#: apps/fund/admin.py
+msgid "Suivi du projet"
+msgstr ""
+
+#: apps/fund/admin.py
+msgid "Suivi enregistré."
+msgstr ""
+
+#: apps/fund/services.py
+msgid "Sélection du projet"
+msgstr "Seleksyon pwojè a"
+
+#: apps/fund/models.py
+msgid "Sélection en attente de validation"
+msgstr "Seleksyon an ap tann validasyon"
+
+#: apps/fund/admin.py
+msgid "Sélection proposée : un second administrateur doit la valider."
+msgstr ""
+
+#: apps/fund/models.py
+msgid "Sélectionnée"
+msgstr "Chwazi"
+
+#: apps/fund/models.py
+msgid "Technologie et numérique"
+msgstr "Teknoloji ak nimerik"
+
+#: templates/sponsors/portal.html
+msgid "Total versé"
+msgstr "Total ou vèse"
+
+#: apps/fund/models.py
+msgid "Tourisme et restauration"
+msgstr "Touris ak restoran"
+
+#: apps/fund/admin.py
+msgid "Toutes les conditions sont remplies."
+msgstr ""
+
+#: apps/fund/admin.py
+msgid "Tranches (HTG, séparées par des virgules)"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "Transformation agroalimentaire"
+msgstr "Transfòmasyon pwodwi agrikòl"
+
+#: apps/fund/admin.py
+msgid "Type"
+msgstr ""
+
+#: apps/fund/services.py
+msgid "Une candidature soumise ne peut plus être modifiée."
+msgstr "Yon kandidati ki soumèt pa ka chanje ankò."
+
+#: templates/fund/home.html
+msgid ""
+"Une part de chaque billet alimente le Fonds, qui finance des projets "
+"d'entrepreneurs dans chaque département. Tout le monde peut candidater, "
+"joueur ou non."
+msgstr ""
+"Yon pati nan chak tikè ale nan Fon an, ki finanse pwojè antreprenè nan chak "
+"depatman. Tout moun ka poze kandidati, kit ou jwe kit ou pa jwe."
+
+#: apps/fund/admin.py
+msgid "Versement de la tranche %(n)s (%(amount)s HTG)"
+msgstr ""
+
+#: apps/fund/admin.py
+msgid "Versement demandé : un second administrateur doit le valider."
+msgstr ""
+
+#: apps/fund/models.py
+msgid "Versée"
+msgstr "Peye"
+
+#: apps/sponsors/models.py
+msgid "Vide = Fonds national."
+msgstr ""
+
+#: apps/fund/admin.py
+msgid "Vide = numéro du compte."
+msgstr ""
+
+#: apps/fund/models.py
+msgid "Vide = tous les secteurs."
+msgstr ""
+
+#: apps/fund/models.py
+msgid "Visite de suivi"
+msgstr "Vizit swivi"
+
+#: templates/fund/home.html
+msgid "Voir l'impact du Fonds"
+msgstr "Gade enpak Fon an"
+
+#: templates/sponsors/portal.html
+msgid "Vos contributions"
+msgstr "Kontribisyon ou yo"
+
+#: apps/fund/services.py
+msgid "Vous avez déjà une candidature pour cet appel."
+msgstr "Ou gen yon kandidati pou apèl sa a deja."
+
+#: apps/accounting/models.py
+msgid "abondement du Fonds"
+msgstr ""
+
+#: apps/accounting/models.py
+msgid "abondements du Fonds"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "active"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "appel à projets"
+msgstr ""
+
+#: apps/sponsors/models.py
+msgid "appel à projets soutenu"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "appels à projets"
+msgstr ""
+
+#: templates/impact/impact.html
+msgid "billets vendus"
+msgstr "tikè vann"
+
+#: apps/fund/models.py
+msgid "budget total (HTG)"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "candidature"
+msgstr ""
+
+#: apps/fund/admin.py apps/fund/models.py
+msgid "candidatures"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "chiffre d'affaires du trimestre (HTG)"
+msgstr ""
+
+#: apps/impact/models.py
+msgid "chiffres"
+msgstr ""
+
+#: apps/fund/admin.py
+msgid "classement"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "clôture des candidatures"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "commentaire"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "compte rendu"
+msgstr ""
+
+#: apps/sponsors/models.py
+msgid "comptes ayant accès au portail"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "condition"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "condition d'éligibilité"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "conditions d'éligibilité"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "conflit d'intérêts déclaré"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "consentement écrit signé"
+msgstr ""
+
+#: apps/sponsors/models.py
+msgid "contribution de sponsor"
+msgstr ""
+
+#: apps/sponsors/models.py
+msgid "contributions de sponsors"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "critère"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "critère de notation"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "critères de notation"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "date du consentement"
+msgstr ""
+
+#: templates/impact/impact.html
+msgid "de gains payés"
+msgstr "genyen ki peye"
+
+#: apps/fund/models.py
+msgid "description du projet"
+msgstr ""
+
+#: templates/impact/impact.html
+msgid "décaissés"
+msgstr "peye"
+
+#: apps/fund/models.py
+msgid "décision manuelle d'éligibilité"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "déclaration d'évaluateur"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "déclarations d'évaluateurs"
+msgstr ""
+
+#: apps/sponsors/models.py
+msgid "département affecté"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "département du projet"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "emplois créés (cumul)"
+msgstr ""
+
+#: templates/impact/impact.html
+msgid "emplois déclarés"
+msgstr "travay deklare"
+
+#: apps/fund/models.py
+msgid "emplois prévus"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "enveloppe totale (HTG)"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "grille de notation"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "grilles de notation"
+msgstr ""
+
+#: apps/impact/models.py
+msgid "indicateurs"
+msgstr ""
+
+#: apps/impact/models.py
+msgid "instantané d'impact"
+msgstr ""
+
+#: apps/impact/models.py
+msgid "instantanés d'impact"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "justification"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "lien avec l'opérateur"
+msgstr ""
+
+#: apps/accounting/models.py
+msgid "minimum garanti"
+msgstr ""
+
+#: apps/accounting/models.py apps/impact/models.py
+msgid "mois"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "montant accordé"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "montant demandé (HTG)"
+msgstr ""
+
+#: apps/accounting/models.py
+msgid "montant à compléter"
+msgstr ""
+
+#: apps/sponsors/models.py
+msgid "niveau de partenariat"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "nom du projet"
+msgstr ""
+
+#: apps/fund/models.py apps/sponsors/models.py
+msgid "note"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "note globale (/100)"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "note maximale"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "notes"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "ouverture des candidatures"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "personne exclue du Fonds"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "personnes exclues du Fonds"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "photo"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "photo de suivi"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "photos de suivi"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "pièce de candidature"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "pièces de candidature"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "pièces demandées"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "plafond par projet (HTG)"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "poids"
+msgstr ""
+
+#: templates/impact/impact.html
+msgid "projets financés"
+msgstr "pwojè finanse"
+
+#: apps/fund/models.py apps/sponsors/models.py
+msgid "présentation"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "publié"
+msgstr ""
+
+#: apps/impact/models.py
+msgid "rapport PDF"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "rapport d'éligibilité"
+msgstr ""
+
+#: apps/impact/models.py
+msgid "rapport de transparence"
+msgstr ""
+
+#: apps/impact/models.py
+msgid "rapports de transparence"
+msgstr ""
+
+#: apps/sponsors/models.py
+msgid "reçu le"
+msgstr ""
+
+#: apps/accounting/models.py
+msgid "reçu sur le mois"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "récit (Markdown)"
+msgstr ""
+
+#: apps/sponsors/models.py
+msgid "référence bancaire"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "secteur"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "secteurs autorisés"
+msgstr ""
+
+#: apps/sponsors/models.py
+msgid "site web"
+msgstr ""
+
+#: apps/accounting/models.py
+msgid "source"
+msgstr ""
+
+#: apps/sponsors/models.py
+msgid "sponsor"
+msgstr ""
+
+#: apps/sponsors/models.py
+msgid "sponsors"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "suivi de projet"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "suivis de projets"
+msgstr ""
+
+#: apps/sponsors/admin.py
+msgid "total versé (HTG)"
+msgstr ""
+
+#: templates/fund/call_detail.html
+msgid "tous"
+msgstr "tout"
+
+#: apps/fund/models.py
+msgid "tranche"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "tranche de décaissement"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "tranches de décaissement"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "utilisation des fonds"
+msgstr ""
+
+#: templates/impact/impact.html
+msgid "versés au Fonds"
+msgstr "vèse nan Fon an"
+
+#: apps/sponsors/models.py
+msgid "visible sur le site"
+msgstr ""
+
+#: templates/admin/accounting/topup_decide.html
+msgid "À compléter"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "Âge minimum"
+msgstr "Laj minimòm"
+
+#: templates/admin/accounting/topup_decide.html
+msgid "Écarter (motif obligatoire)"
+msgstr ""
+
+#: apps/accounting/models.py
+msgid "Écarté"
+msgstr ""
+
+#: apps/fund/models.py
+msgid "Éducation et formation"
+msgstr "Edikasyon ak fòmasyon"
+
+#: apps/fund/admin.py apps/fund/models.py
+msgid "Éligible"
+msgstr "Kalifye"
+
+#: apps/fund/models.py
+msgid "Énergie"
+msgstr "Enèji"
