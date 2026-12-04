@@ -28,6 +28,21 @@
   <p class="muted">{% translate "Vérifiez le tirage vous-même avec la preuve publiée" %} : <a href="{% url 'api-draw-proof' draw.public_id %}">JSON</a></p>
   {% endif %}
 
+  {% if record %}
+  <h2>{% translate "Tirage en direct" %}</h2>
+  <ul>
+    {% if record.pv_public %}<li><a href="{{ record.pv_public.url }}">{% translate "Procès-verbal signé" %}</a></li>{% endif %}
+    {% if record.video_url %}<li><a href="{{ record.video_url }}" rel="noopener">{% translate "Vidéo du tirage" %}</a></li>{% endif %}
+    {% if record.video_file %}<li><a href="{{ record.video_file.url }}">{% translate "Vidéo du tirage (fichier)" %}</a></li>{% endif %}
+  </ul>
+  <p>{% translate "Numéros tirés, dans l'ordre (barrés : écartés)" %} :</p>
+  <ul>
+  {% for key, rows in record.drawn_numbers.items %}
+    <li>{{ key }} : {% for row in rows %}{% if row.accepted %}<strong>{{ row.number }}</strong>{% else %}<s>{{ row.number }}</s>{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}</li>
+  {% endfor %}
+  </ul>
+  {% endif %}
+
   {% if prizes %}
   <h2>{% translate "Gagnants" %}</h2>
   <table>

@@ -3,15 +3,18 @@
 from datetime import timedelta
 from decimal import ROUND_DOWN, Decimal
 
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from apps.accounting.services import fund_account
+from apps.audit.services import record
+from apps.core.exceptions import BusinessError
 from apps.core.models import PlatformSettings
 from apps.wallet.models import LedgerAccount, LedgerEntry
 from apps.wallet.services import Line, credit_prize, post_entry, system_account
 
-from .models import Prize
+from .models import Prize, PrizeCheque
 
 CENT = Decimal("0.01")
 
@@ -78,23 +81,126 @@ def award_pool(draw, pool, winning_tickets, total: Decimal, *, credit: bool):
     return awarded
 
 
+# --- Chèques (tirages physiques) ---------------------------------------------------------------
+
+
+def issue_cheque(prize: Prize, user, *, bank: str, cheque_number: str) -> PrizeCheque:
+    """Émission du chèque : la provision devient une dette « chèques à payer »."""
+    if not bank.strip() or not cheque_number.strip():
+        raise BusinessError("cheque_incomplete", _("Banque et numéro de chèque obligatoires."))
+    with transaction.atomic():
+        prize = Prize.objects.select_for_update().get(pk=prize.pk)
+        if prize.status != Prize.Status.DECLARED:
+            raise BusinessError(
+                "prize_not_declared",
+                _("Seul un gain déclaré, non encore payé, peut recevoir un chèque."),
+            )
+        entry = post_entry(
+            LedgerEntry.Kind.PRIZE_CHEQUE,
+            f"CHQ-ISSUE-{prize.ticket.code}",
+            [
+                Line(system_account(LedgerAccount.PRIZE_PROVISION), debit=prize.amount),
+                Line(system_account(LedgerAccount.CHEQUES_PAYABLE), credit=prize.amount),
+            ],
+            description=f"Chèque {bank} n° {cheque_number}",
+            created_by=user,
+        )
+        try:
+            with transaction.atomic():
+                cheque = PrizeCheque.objects.create(
+                    prize=prize,
+                    bank=bank.strip(),
+                    cheque_number=cheque_number.strip(),
+                    amount=prize.amount,
+                    issued_at=timezone.now(),
+                    issued_by=user,
+                    issue_entry=entry,
+                )
+        except IntegrityError as exc:
+            raise BusinessError(
+                "cheque_number_used", _("Ce numéro de chèque est déjà utilisé.")
+            ) from exc
+        prize.status = Prize.Status.CHEQUE_ISSUED
+        prize.save(update_fields=["status"])
+    record(
+        "prize.cheque_issued",
+        obj=prize,
+        actor=user,
+        after={"bank": cheque.bank, "number": cheque.cheque_number, "amount": str(cheque.amount)},
+    )
+    return cheque
+
+
+def hand_over_cheque(
+    cheque: PrizeCheque, user, *, id_type: str, id_number: str, proof=None
+) -> PrizeCheque:
+    """Remise du chèque au gagnant, après vérification de sa pièce d'identité en personne."""
+    if id_type not in dict(PrizeCheque.ID_TYPES) or len(id_number.strip()) < 4:
+        raise BusinessError(
+            "id_required", _("La pièce d'identité présentée par le gagnant est obligatoire.")
+        )
+    with transaction.atomic():
+        cheque = PrizeCheque.objects.select_for_update().get(pk=cheque.pk)
+        if cheque.status != PrizeCheque.Status.ISSUED:
+            raise BusinessError("cheque_not_issued", _("Ce chèque n'est plus à remettre."))
+        cheque.settle_entry = post_entry(
+            LedgerEntry.Kind.PRIZE_CHEQUE,
+            f"CHQ-PAID-{cheque.prize.ticket.code}",
+            [
+                Line(system_account(LedgerAccount.CHEQUES_PAYABLE), debit=cheque.amount),
+                Line(system_account(LedgerAccount.BANK), credit=cheque.amount),
+            ],
+            description=f"Chèque {cheque.bank} n° {cheque.cheque_number} remis",
+            created_by=user,
+        )
+        cheque.status = PrizeCheque.Status.HANDED_OVER
+        cheque.handed_over_at = timezone.now()
+        cheque.handed_by = user
+        cheque.id_type = id_type
+        cheque.id_number_last4 = id_number.strip()[-4:]
+        if proof:
+            cheque.proof.save(f"{cheque.prize.ticket.code}.{_ext(proof)}", proof, save=False)
+        cheque.save()
+        Prize.objects.filter(pk=cheque.prize_id).update(
+            status=Prize.Status.PAID, settled_at=cheque.handed_over_at
+        )
+    record(
+        "prize.cheque_handed_over",
+        obj=cheque.prize,
+        actor=user,
+        after={"id_type": id_type, "id_last4": cheque.id_number_last4},
+    )
+    return cheque
+
+
+def _ext(file) -> str:
+    name = getattr(file, "name", "") or ""
+    return name.rsplit(".", 1)[-1].lower() if "." in name else "bin"
+
+
 def expire_unclaimed(now=None) -> int:
-    """Gains non réclamés (tirages physiques) après le délai : versés au Fonds du département."""
+    """Gains non réclamés après le délai (tirages physiques) : versés au Fonds du département.
+    Un chèque émis mais jamais remis est annulé."""
     now = now or timezone.now()
     count = 0
-    for prize in Prize.objects.filter(
-        status=Prize.Status.DECLARED, claim_deadline__lt=now
-    ).select_related("pool__department"):
+    candidates = Prize.objects.filter(
+        status__in=[Prize.Status.DECLARED, Prize.Status.CHEQUE_ISSUED], claim_deadline__lt=now
+    )
+    for prize in candidates.select_related("pool__department", "ticket"):
         with transaction.atomic():
             prize = Prize.objects.select_for_update().get(pk=prize.pk)
-            if prize.status != Prize.Status.DECLARED:
+            if prize.status not in {Prize.Status.DECLARED, Prize.Status.CHEQUE_ISSUED}:
                 continue
             department = prize.pool.department.code if prize.pool.department_id else None
+            source = LedgerAccount.PRIZE_PROVISION
+            if prize.status == Prize.Status.CHEQUE_ISSUED:
+                source = LedgerAccount.CHEQUES_PAYABLE
+                PrizeCheque.objects.filter(prize=prize).update(status=PrizeCheque.Status.VOID)
             prize.ledger_entry = post_entry(
                 LedgerEntry.Kind.PRIZE_EXPIRY,
                 f"PRZ-EXP-{prize.ticket.code}",
                 [
-                    Line(system_account(LedgerAccount.PRIZE_PROVISION), debit=prize.amount),
+                    Line(system_account(source), debit=prize.amount),
                     Line(fund_account(department), credit=prize.amount),
                 ],
                 description="Gain non réclamé versé au Fonds",

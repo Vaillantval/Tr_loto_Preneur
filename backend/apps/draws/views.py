@@ -27,8 +27,11 @@ def draw_detail(request, public_id):
         else []
     )
     snapshots = [p for p in pools if hasattr(p, "snapshot")]
+    record = getattr(draw, "physical_record", None)
+    if record is not None and record.validated_at is None:
+        record = None  # rien n'est montré avant la validation par un second administrateur
     return render(
         request,
         "draws/detail.html",
-        {"draw": draw, "pools": pools, "prizes": prizes, "snapshots": snapshots},
+        {"draw": draw, "pools": pools, "prizes": prizes, "snapshots": snapshots, "record": record},
     )

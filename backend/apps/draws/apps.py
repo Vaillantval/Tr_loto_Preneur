@@ -7,4 +7,4 @@ class DrawsConfig(AppConfig):
     verbose_name = "Tirages"
 
     def ready(self):
-        from . import services  # noqa: F401 — enregistre les gestionnaires de validation
+        from . import physical, services  # noqa: F401 — enregistre les gestionnaires de validation

@@ -1,0 +1,38 @@
+{% extends "admin/base_site.html" %}{% load i18n %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">{% translate "Accueil" %}</a> › <a href="{% url 'admin:draws_draw_changelist' %}">{% translate "Tirages" %}</a> › <a href="{% url 'admin:draws_draw_change' draw.pk %}">{{ draw }}</a> › {% translate "Résultats du tirage physique" %}</div>{% endblock %}
+{% block content %}
+<h1>{% translate "Résultats du tirage physique" %} — {{ draw }}</h1>
+<p>{% translate "Lieu" %} : {{ draw.location }} · {% translate "Témoins" %} : {{ draw.witnesses|default:"—" }} · {% translate "Méthode" %} : {{ draw.physical_method }}</p>
+<p>{% blocktranslate %}Saisissez, pour chaque pool, <strong>tous</strong> les numéros tirés dans l'ordre, y compris ceux qui ont été écartés. Un second administrateur devra valider la saisie avant publication.{% endblocktranslate %}</p>
+
+{% if errors %}<ul class="errorlist">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+{% if pending %}<p class="errornote">{% translate "Une saisie attend la validation d'un second administrateur (menu « Validations à deux »)." %}</p>{% endif %}
+
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+  <table>
+    <thead><tr><th>{% translate "Pool" %}</th><th>{% translate "Billets" %}</th><th>{% translate "Chiffres à tirer" %}</th><th>{% translate "Gagnants" %}</th><th>{% translate "Numéros tirés, dans l'ordre" %}</th></tr></thead>
+    <tbody>
+    {% for pool in guide %}
+      <tr>
+        <td>{{ pool.label }} ({{ pool.key }})</td><td>{{ pool.tickets }}</td><td>{{ pool.digits }}</td><td>{{ pool.winners }}</td>
+        <td><input type="text" name="numbers_{{ pool.key }}" value="{{ pool.value }}" size="40" placeholder="12, 7, 31"></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p><label>{% translate "Procès-verbal signé (PDF ou photo)" %} * <input type="file" name="pv_file" required></label></p>
+  <p><label>{% translate "Lien de la vidéo" %} <input type="url" name="video_url" size="60" value="{{ video_url }}"></label></p>
+  <p><label>{% translate "Fichier vidéo (facultatif)" %} <input type="file" name="video_file"></label></p>
+  <p><label>{% translate "Observations" %}<br><textarea name="notes" rows="3" cols="80">{{ notes }}</textarea></label></p>
+  <input type="submit" value="{% translate 'Enregistrer et demander la validation' %}" class="default">
+</form>
+
+{% if record %}
+<h2>{% translate "Dernière saisie" %}</h2>
+<table>
+  {% for key, rows in record.drawn_numbers.items %}
+    <tr><th>{{ key }}</th><td>{% for row in rows %}{% if row.accepted %}<strong>{{ row.number }}</strong>{% else %}<s>{{ row.number }}</s> ({{ row.reason }}){% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}
