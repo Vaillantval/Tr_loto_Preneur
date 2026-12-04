@@ -1,8 +1,12 @@
 # Lot 2 — Paiements PlopPlop : dépôts, webhooks, réconciliation, retraits
 
 ## Contexte
-Lots 0 et 1 livrés (comptes, wallet en double entrée avec `credit_deposit`,
-`lock_for_withdrawal`, `release_lock`, `settle_withdrawal`). Référence : cahier des charges §6 et
+Lots 0 et 1 livrés. Services du wallet à utiliser (`apps/wallet/services.py`) :
+`credit_deposit(user, amount, reference)`, `lock_for_withdrawal(user, amount, reference)` →
+écriture de blocage, `release_lock(lock_entry, reference)`,
+`settle_withdrawal(lock_entry, actual_total, reference)`, `balances(user).withdrawable`.
+Contrôles déjà disponibles : `kyc.services.can_withdraw(user)`, `user.is_self_excluded`,
+`PlatformSettings` (plafonds, `deposit_withdrawable`). Erreurs métier : `BusinessError`. Référence : cahier des charges §6 et
 la documentation PlopPlop https://plopplop.solutionip.app/paiement-doc (v1.4+, à relire en début
 de lot : endpoints, champs exacts — `refference_id` s'écrit avec deux « f »).
 

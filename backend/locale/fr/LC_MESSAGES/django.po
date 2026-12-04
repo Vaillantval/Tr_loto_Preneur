@@ -28,3 +28,943 @@ msgstr "Version"
 
 msgid "Numéro de téléphone haïtien invalide (format 509XXXXXXXX)."
 msgstr "Numéro de téléphone haïtien invalide (format 509XXXXXXXX)."
+
+#: apps/kyc/admin.py
+msgid "%(n)s demande(s) traitée(s)."
+msgstr "%(n)s demande(s) traitée(s)."
+
+#: apps/wallet/models.py
+msgid "Abondement du Fonds"
+msgstr "Abondement du Fonds"
+
+#: apps/accounts/admin.py
+msgid "Accès et rôles"
+msgstr "Accès et rôles"
+
+#: apps/wallet/models.py
+msgid "Achat de billets"
+msgstr "Achat de billets"
+
+#: apps/wallet/models.py
+msgid "Actif"
+msgstr "Actif"
+
+#: apps/wallet/models.py
+msgid "Ajustement"
+msgstr "Ajustement"
+
+#: apps/core/admin.py
+msgid "Application mobile"
+msgstr "Application mobile"
+
+#: apps/kyc/models.py
+msgid "Aucune demande"
+msgstr "Aucune demande"
+
+#: apps/kyc/services.py
+msgid "Aucune demande en attente."
+msgstr "Aucune demande en attente."
+
+#: apps/core/models.py
+msgid "Autre"
+msgstr "Autre"
+
+#: apps/accounts/services.py
+msgid "Ce compte est désactivé."
+msgstr "Ce compte est désactivé."
+
+#: apps/core/models.py
+msgid "Cet objet de configuration ne peut pas être supprimé."
+msgstr "Cet objet de configuration ne peut pas être supprimé."
+
+#: apps/wallet/models.py
+msgid "Charge"
+msgstr "Charge"
+
+#: apps/core/models.py
+msgid "Choisissez une page ou saisissez une URL."
+msgstr "Choisissez une page ou saisissez une URL."
+
+#: apps/accounts/services.py
+msgid "Code expiré. Demandez un nouveau code."
+msgstr "Code expiré. Demandez un nouveau code."
+
+#: apps/accounts/services.py
+msgid "Code incorrect."
+msgstr "Code incorrect."
+
+#: apps/core/models.py
+msgid "Codes parmi ht, fr, en. Vide = toutes."
+msgstr "Codes parmi ht, fr, en. Vide = toutes."
+
+#: apps/accounts/services.py
+msgid "Compte verrouillé temporairement. Réessayez plus tard."
+msgstr "Compte verrouillé temporairement. Réessayez plus tard."
+
+#: apps/accounts/admin.py
+msgid "Comptes déverrouillés."
+msgstr "Comptes déverrouillés."
+
+#: apps/core/models.py
+msgid "Conditions générales"
+msgstr "Conditions générales"
+
+#: apps/core/admin.py apps/core/models.py
+msgid "Contact"
+msgstr "Contact"
+
+#: apps/core/models.py
+msgid "Couleur au format #RRGGBB."
+msgstr "Couleur au format #RRGGBB."
+
+#: apps/accounts/admin.py
+msgid "Dates"
+msgstr "Dates"
+
+#: apps/core/models.py
+msgid "Doit être inférieur au maximum."
+msgstr "Doit être inférieur au maximum."
+
+#: apps/accounts/services.py
+msgid "Durée d'auto-exclusion invalide."
+msgstr "Durée d'auto-exclusion invalide."
+
+#: apps/wallet/models.py
+msgid "Décaissement du Fonds"
+msgstr "Décaissement du Fonds"
+
+#: apps/wallet/models.py
+msgid "Dépôt"
+msgstr "Dépôt"
+
+#: apps/accounts/admin.py
+msgid "Déverrouiller les comptes sélectionnés"
+msgstr "Déverrouiller les comptes sélectionnés"
+
+#: apps/accounts/models.py
+msgid "En attente"
+msgstr "En attente"
+
+#: apps/kyc/models.py
+msgid "En revue"
+msgstr "En revue"
+
+#: apps/accounts/models.py
+msgid "Expiré"
+msgstr "Expiré"
+
+#: apps/core/models.py
+msgid "FAQ"
+msgstr "FAQ"
+
+#: apps/core/models.py
+msgid "Facebook"
+msgstr "Facebook"
+
+#: apps/kyc/api/views.py
+msgid "Fichier trop volumineux (8 Mo max)."
+msgstr "Fichier trop volumineux (8 Mo max)."
+
+#: apps/core/models.py
+msgid "Footer"
+msgstr "Footer"
+
+#: apps/wallet/models.py
+msgid "Gain"
+msgstr "Gain"
+
+#: apps/wallet/models.py
+msgid "Gain expiré"
+msgstr "Gain expiré"
+
+#: apps/core/admin.py
+msgid "Gains et Fonds"
+msgstr "Gains et Fonds"
+
+#: apps/core/models.py
+msgid "Header"
+msgstr "Header"
+
+#: apps/core/admin.py
+msgid "Header et footer"
+msgstr "Header et footer"
+
+#: apps/audit/models.py
+msgid "IP"
+msgstr "IP"
+
+#: apps/accounts/admin.py apps/core/admin.py
+msgid "Identité"
+msgstr "Identité"
+
+#: apps/kyc/services.py
+msgid "Impossible d'examiner sa propre demande."
+msgstr "Impossible d'examiner sa propre demande."
+
+#: apps/accounts/models.py
+msgid "Inscription"
+msgstr "Inscription"
+
+#: apps/core/admin.py
+msgid "Inscription et KYC"
+msgstr "Inscription et KYC"
+
+#: apps/core/models.py
+msgid "Instagram"
+msgstr "Instagram"
+
+#: apps/accounts/api/views.py
+msgid "Jeton invalide."
+msgstr "Jeton invalide."
+
+#: apps/core/models.py
+msgid "Jeu responsable"
+msgstr "Jeu responsable"
+
+#: apps/accounts/api/serializers.py apps/core/models.py
+msgid "Langue inconnue."
+msgstr "Langue inconnue."
+
+#: apps/core/admin.py
+msgid "Langues et paiements"
+msgstr "Langues et paiements"
+
+#: apps/accounts/services.py
+msgid "Le service SMS est momentanément indisponible."
+msgstr "Le service SMS est momentanément indisponible."
+
+#: apps/core/admin.py
+msgid "LotoPreneur"
+msgstr "LotoPreneur"
+
+#: apps/core/admin.py
+msgid "LotoPreneur — Gestion"
+msgstr "LotoPreneur — Gestion"
+
+#: apps/wallet/models.py
+msgid "LotoWallet"
+msgstr "LotoWallet"
+
+#: apps/wallet/models.py
+msgid "LotoWallets"
+msgstr "LotoWallets"
+
+#: apps/core/admin.py
+msgid "Mentions légales"
+msgstr "Mentions légales"
+
+#: apps/accounts/models.py
+msgid "Mot de passe oublié"
+msgstr "Mot de passe oublié"
+
+#: apps/core/models.py
+msgid "Méthode inconnue."
+msgstr "Méthode inconnue."
+
+#: apps/core/models.py
+msgid "Niveau 0 — téléphone"
+msgstr "Niveau 0 — téléphone"
+
+#: apps/core/models.py
+msgid "Niveau 1 — pièce d'identité"
+msgstr "Niveau 1 — pièce d'identité"
+
+#: apps/core/models.py
+msgid "Niveau 2 — selfie + validation"
+msgstr "Niveau 2 — selfie + validation"
+
+#: apps/kyc/services.py
+msgid "Niveau KYC invalide."
+msgstr "Niveau KYC invalide."
+
+#: apps/core/admin.py
+msgid "Nouvelle version publiée."
+msgstr "Nouvelle version publiée."
+
+#: apps/accounts/services.py
+msgid "Numéro ou mot de passe incorrect."
+msgstr "Numéro ou mot de passe incorrect."
+
+#: apps/core/models.py
+msgid "OTP exigé à l'inscription"
+msgstr "OTP exigé à l'inscription"
+
+#: apps/kyc/admin.py
+msgid "Ouvrir"
+msgstr "Ouvrir"
+
+#: apps/core/models.py
+msgid "Paramètres de la plateforme"
+msgstr "Paramètres de la plateforme"
+
+#: apps/core/models.py
+msgid "Parmi moncash, natcash, kashpaw, carte. Vide = toutes."
+msgstr "Parmi moncash, natcash, kashpaw, carte. Vide = toutes."
+
+#: apps/kyc/models.py
+msgid "Passeport"
+msgstr "Passeport"
+
+#: apps/wallet/models.py
+msgid "Passif"
+msgstr "Passif"
+
+#: apps/kyc/models.py
+msgid "Pièce d'identité (recto)"
+msgstr "Pièce d'identité (recto)"
+
+#: apps/kyc/models.py
+msgid "Pièce d'identité (verso)"
+msgstr "Pièce d'identité (verso)"
+
+#: apps/kyc/admin.py
+msgid "Pièces illisibles ou non conformes."
+msgstr "Pièces illisibles ou non conformes."
+
+#: apps/kyc/services.py
+msgid "Pièces manquantes."
+msgstr "Pièces manquantes."
+
+#: apps/core/models.py
+msgid "Politique de confidentialité"
+msgstr "Politique de confidentialité"
+
+#: apps/wallet/models.py
+msgid "Produit"
+msgstr "Produit"
+
+#: apps/core/admin.py
+msgid "Publier une nouvelle version (CGU, Règlement, Confidentialité)"
+msgstr "Publier une nouvelle version (CGU, Règlement, Confidentialité)"
+
+#: apps/kyc/admin.py
+msgid "Refuser (pièces illisibles ou non conformes)"
+msgstr "Refuser (pièces illisibles ou non conformes)"
+
+#: apps/kyc/models.py
+msgid "Refusé"
+msgstr "Refusé"
+
+#: apps/wallet/models.py
+msgid "Remboursement"
+msgstr "Remboursement"
+
+#: apps/accounts/models.py
+msgid "Retrait"
+msgstr "Retrait"
+
+#: apps/wallet/models.py
+msgid "Retrait — blocage"
+msgstr "Retrait — blocage"
+
+#: apps/wallet/models.py
+msgid "Retrait — déblocage"
+msgstr "Retrait — déblocage"
+
+#: apps/wallet/models.py
+msgid "Retrait — règlement"
+msgstr "Retrait — règlement"
+
+#: apps/core/admin.py
+msgid "Retraits"
+msgstr "Retraits"
+
+#: apps/core/models.py
+msgid "Règlement du jeu"
+msgstr "Règlement du jeu"
+
+#: apps/core/admin.py
+msgid "Réseaux sociaux"
+msgstr "Réseaux sociaux"
+
+#: apps/kyc/models.py
+msgid "Selfie avec la pièce"
+msgstr "Selfie avec la pièce"
+
+#: apps/wallet/services.py
+msgid "Solde insuffisant."
+msgstr "Solde insuffisant."
+
+#: apps/accounts/admin.py
+msgid "Sécurité et jeu responsable"
+msgstr "Sécurité et jeu responsable"
+
+#: apps/core/models.py
+msgid "TikTok"
+msgstr "TikTok"
+
+#: apps/core/models.py
+msgid "URL"
+msgstr "URL"
+
+#: apps/accounts/services.py
+msgid "Un compte existe déjà avec ce numéro."
+msgstr "Un compte existe déjà avec ce numéro."
+
+#: apps/kyc/services.py
+msgid "Un motif est obligatoire en cas de refus."
+msgstr "Un motif est obligatoire en cas de refus."
+
+#: apps/accounts/services.py
+msgid "Une auto-exclusion en cours ne peut pas être raccourcie."
+msgstr "Une auto-exclusion en cours ne peut pas être raccourcie."
+
+#: apps/kyc/services.py
+msgid "Une demande est déjà en cours d'examen."
+msgstr "Une demande est déjà en cours d'examen."
+
+#: apps/core/models.py
+msgid "Utilisée si aucune page n'est choisie."
+msgstr "Utilisée si aucune page n'est choisie."
+
+#: apps/kyc/admin.py
+msgid "Valider les demandes sélectionnées"
+msgstr "Valider les demandes sélectionnées"
+
+#: apps/kyc/models.py
+msgid "Validé"
+msgstr "Validé"
+
+#: apps/wallet/models.py
+msgid "Ventilation de vente"
+msgstr "Ventilation de vente"
+
+#: apps/accounts/services.py
+msgid "Vous devez accepter les conditions générales et le règlement."
+msgstr "Vous devez accepter les conditions générales et le règlement."
+
+#: apps/accounts/api/serializers.py
+msgid "Vous devez avoir au moins %(age)s ans."
+msgstr "Vous devez avoir au moins %(age)s ans."
+
+#: apps/accounts/services.py
+msgid "Vérifiez votre numéro avec le code reçu par SMS."
+msgstr "Vérifiez votre numéro avec le code reçu par SMS."
+
+#: apps/accounts/models.py
+msgid "Vérifié"
+msgstr "Vérifié"
+
+#: apps/core/models.py
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: apps/core/models.py
+msgid "X / Twitter"
+msgstr "X / Twitter"
+
+#: apps/core/models.py
+msgid "YouTube"
+msgstr "YouTube"
+
+#: apps/accounts/models.py
+msgid "acceptation des conditions"
+msgstr "acceptation des conditions"
+
+#: apps/accounts/models.py
+msgid "acceptations des conditions"
+msgstr "acceptations des conditions"
+
+#: apps/accounts/models.py
+msgid "accès back-office"
+msgstr "accès back-office"
+
+#: apps/audit/models.py
+msgid "acteur"
+msgstr "acteur"
+
+#: apps/audit/models.py
+msgid "acteur (texte)"
+msgstr "acteur (texte)"
+
+#: apps/accounts/models.py apps/core/models.py
+msgid "actif"
+msgstr "actif"
+
+#: apps/audit/models.py
+msgid "action"
+msgstr "action"
+
+#: apps/core/models.py
+msgid "adresse"
+msgstr "adresse"
+
+#: apps/accounts/models.py
+msgid "appareil"
+msgstr "appareil"
+
+#: apps/accounts/models.py
+msgid "appareils"
+msgstr "appareils"
+
+#: apps/audit/models.py
+msgid "après"
+msgstr "après"
+
+#: apps/accounts/models.py
+msgid "auto-exclu jusqu'au"
+msgstr "auto-exclu jusqu'au"
+
+#: apps/audit/models.py
+msgid "avant"
+msgstr "avant"
+
+#: apps/wallet/admin.py
+msgid "bloqué"
+msgstr "bloqué"
+
+#: apps/core/models.py apps/wallet/models.py
+msgid "code"
+msgstr "code"
+
+#: apps/accounts/models.py
+msgid "code OTP"
+msgstr "code OTP"
+
+#: apps/accounts/models.py
+msgid "codes OTP"
+msgstr "codes OTP"
+
+#: apps/wallet/models.py
+msgid "compte"
+msgstr "compte"
+
+#: apps/wallet/models.py
+msgid "comptes"
+msgstr "comptes"
+
+#: apps/core/models.py
+msgid "contenu (Markdown)"
+msgstr "contenu (Markdown)"
+
+#: apps/core/models.py
+msgid "contenu par langue"
+msgstr "contenu par langue"
+
+#: apps/core/models.py
+msgid "couleur primaire"
+msgstr "couleur primaire"
+
+#: apps/core/models.py
+msgid "couleur secondaire"
+msgstr "couleur secondaire"
+
+#: apps/audit/models.py
+msgid "date"
+msgstr "date"
+
+#: apps/accounts/models.py
+msgid "date de naissance"
+msgstr "date de naissance"
+
+#: apps/core/models.py
+msgid "dernière version de l'app"
+msgstr "dernière version de l'app"
+
+#: apps/kyc/models.py
+msgid "document KYC"
+msgstr "document KYC"
+
+#: apps/kyc/models.py
+msgid "documents KYC"
+msgstr "documents KYC"
+
+#: apps/kyc/models.py
+msgid "décision"
+msgstr "décision"
+
+#: apps/core/models.py
+msgid "délai de réclamation des gains (jours)"
+msgstr "délai de réclamation des gains (jours)"
+
+#: apps/core/models.py
+msgid "département"
+msgstr "département"
+
+#: apps/accounts/models.py
+msgid "département de résidence"
+msgstr "département de résidence"
+
+#: apps/core/models.py
+msgid "départements"
+msgstr "départements"
+
+#: apps/wallet/admin.py
+msgid "dépôts"
+msgstr "dépôts"
+
+#: apps/wallet/models.py
+msgid "dépôts disponibles"
+msgstr "dépôts disponibles"
+
+#: apps/accounts/models.py apps/core/models.py
+msgid "email"
+msgstr "email"
+
+#: apps/core/models.py
+msgid "emplacement"
+msgstr "emplacement"
+
+#: apps/core/models.py
+msgid "entité juridique"
+msgstr "entité juridique"
+
+#: apps/audit/models.py
+msgid "entrée d'audit"
+msgstr "entrée d'audit"
+
+#: apps/accounts/models.py
+msgid "expire le"
+msgstr "expire le"
+
+#: apps/core/models.py
+msgid "favicon"
+msgstr "favicon"
+
+#: apps/kyc/admin.py apps/kyc/models.py
+msgid "fichier"
+msgstr "fichier"
+
+#: apps/accounts/models.py
+msgid "finalité"
+msgstr "finalité"
+
+#: apps/accounts/models.py
+msgid "fournisseur"
+msgstr "fournisseur"
+
+#: apps/wallet/admin.py
+msgid "gains"
+msgstr "gains"
+
+#: apps/wallet/models.py
+msgid "gains disponibles"
+msgstr "gains disponibles"
+
+#: apps/core/models.py
+msgid "icône de l'app"
+msgstr "icône de l'app"
+
+#: apps/audit/models.py
+msgid "identifiant"
+msgstr "identifiant"
+
+#: apps/accounts/models.py
+msgid "identifiant appareil"
+msgstr "identifiant appareil"
+
+#: apps/core/models.py
+msgid "identité du site"
+msgstr "identité du site"
+
+#: apps/accounts/models.py
+msgid "inscrit le"
+msgstr "inscrit le"
+
+#: apps/audit/models.py
+msgid "journal d'audit"
+msgstr "journal d'audit"
+
+#: apps/accounts/models.py
+msgid "langue"
+msgstr "langue"
+
+#: apps/core/models.py
+msgid "langues actives"
+msgstr "langues actives"
+
+#: apps/core/models.py apps/wallet/models.py
+msgid "libellé"
+msgstr "libellé"
+
+#: apps/core/models.py
+msgid "lien dans le footer"
+msgstr "lien dans le footer"
+
+#: apps/core/models.py
+msgid "lien de menu"
+msgstr "lien de menu"
+
+#: apps/core/models.py
+msgid "lien de téléchargement de l'APK"
+msgstr "lien de téléchargement de l'APK"
+
+#: apps/core/models.py
+msgid "liens de menu"
+msgstr "liens de menu"
+
+#: apps/wallet/models.py
+msgid "ligne d'écriture"
+msgstr "ligne d'écriture"
+
+#: apps/wallet/models.py
+msgid "lignes d'écriture"
+msgstr "lignes d'écriture"
+
+#: apps/core/models.py
+msgid "logo"
+msgstr "logo"
+
+#: apps/core/models.py
+msgid "logo (fond sombre)"
+msgstr "logo (fond sombre)"
+
+#: apps/core/models.py
+msgid "minimum mensuel garanti du Fonds par département (HTG)"
+msgstr "minimum mensuel garanti du Fonds par département (HTG)"
+
+#: apps/wallet/models.py
+msgid "montants bloqués"
+msgstr "montants bloqués"
+
+#: apps/audit/models.py apps/kyc/models.py
+msgid "motif"
+msgstr "motif"
+
+#: apps/wallet/models.py
+msgid "métadonnées"
+msgstr "métadonnées"
+
+#: apps/core/models.py
+msgid "méthodes de paiement actives"
+msgstr "méthodes de paiement actives"
+
+#: apps/wallet/models.py
+msgid "nature"
+msgstr "nature"
+
+#: apps/audit/models.py
+msgid "navigateur"
+msgstr "navigateur"
+
+#: apps/core/models.py
+msgid "niveau KYC exigé pour retirer"
+msgstr "niveau KYC exigé pour retirer"
+
+#: apps/kyc/models.py
+msgid "niveau demandé"
+msgstr "niveau demandé"
+
+#: apps/kyc/models.py
+msgid "niveau examiné"
+msgstr "niveau examiné"
+
+#: apps/kyc/models.py
+msgid "niveau validé"
+msgstr "niveau validé"
+
+#: apps/accounts/models.py apps/core/models.py apps/wallet/models.py
+msgid "nom"
+msgstr "nom"
+
+#: apps/core/models.py
+msgid "nom commercial"
+msgstr "nom commercial"
+
+#: apps/kyc/models.py
+msgid "numéro (4 derniers caractères)"
+msgstr "numéro (4 derniers caractères)"
+
+#: apps/core/models.py
+msgid "numéro de licence"
+msgstr "numéro de licence"
+
+#: apps/audit/models.py
+msgid "objet"
+msgstr "objet"
+
+#: apps/core/models.py
+msgid "ordre"
+msgstr "ordre"
+
+#: apps/core/models.py
+msgid "page"
+msgstr "page"
+
+#: apps/core/models.py
+msgid "pages"
+msgstr "pages"
+
+#: apps/core/models.py
+msgid "paramètres de la plateforme"
+msgstr "paramètres de la plateforme"
+
+#: apps/accounts/models.py
+msgid "plateforme"
+msgstr "plateforme"
+
+#: apps/kyc/models.py
+msgid "profil KYC"
+msgstr "profil KYC"
+
+#: apps/kyc/models.py
+msgid "profils KYC"
+msgstr "profils KYC"
+
+#: apps/accounts/models.py
+msgid "prénom"
+msgstr "prénom"
+
+#: apps/core/models.py
+msgid "publiée"
+msgstr "publiée"
+
+#: apps/core/models.py
+msgid "publiée le"
+msgstr "publiée le"
+
+#: apps/core/models.py
+msgid "retrait maximum (HTG)"
+msgstr "retrait maximum (HTG)"
+
+#: apps/core/models.py
+msgid "retrait minimum (HTG)"
+msgstr "retrait minimum (HTG)"
+
+#: apps/core/models.py
+msgid "retraits max par jour (HTG)"
+msgstr "retraits max par jour (HTG)"
+
+#: apps/kyc/models.py
+msgid "revue KYC"
+msgstr "revue KYC"
+
+#: apps/kyc/models.py
+msgid "revues KYC"
+msgstr "revues KYC"
+
+#: apps/wallet/models.py
+msgid "référence"
+msgstr "référence"
+
+#: apps/accounts/models.py
+msgid "référence fournisseur"
+msgstr "référence fournisseur"
+
+#: apps/core/models.py
+msgid "slogan"
+msgstr "slogan"
+
+#: apps/wallet/admin.py
+msgid "solde (HTG)"
+msgstr "solde (HTG)"
+
+#: apps/core/models.py
+msgid "solde déposé retirable"
+msgstr "solde déposé retirable"
+
+#: apps/wallet/models.py
+msgid "solde négatif autorisé"
+msgstr "solde négatif autorisé"
+
+#: apps/kyc/models.py
+msgid "soumis le"
+msgstr "soumis le"
+
+#: apps/accounts/models.py apps/kyc/models.py
+msgid "statut"
+msgstr "statut"
+
+#: apps/accounts/models.py
+msgid "tentatives"
+msgstr "tentatives"
+
+#: apps/core/models.py
+msgid "texte du footer"
+msgstr "texte du footer"
+
+#: apps/core/models.py
+msgid "texte du header"
+msgstr "texte du header"
+
+#: apps/core/models.py
+msgid "titre"
+msgstr "titre"
+
+#: apps/wallet/models.py
+msgid "titulaire"
+msgstr "titulaire"
+
+#: apps/core/models.py apps/kyc/models.py apps/wallet/models.py
+msgid "type"
+msgstr "type"
+
+#: apps/audit/models.py
+msgid "type d'objet"
+msgstr "type d'objet"
+
+#: apps/kyc/models.py
+msgid "type de pièce"
+msgstr "type de pièce"
+
+#: apps/accounts/models.py apps/core/models.py
+msgid "téléphone"
+msgstr "téléphone"
+
+#: apps/accounts/models.py
+msgid "téléphone vérifié le"
+msgstr "téléphone vérifié le"
+
+#: apps/audit/models.py
+msgid "tête de chaîne d'audit"
+msgstr "tête de chaîne d'audit"
+
+#: apps/accounts/models.py
+msgid "utilisateur"
+msgstr "utilisateur"
+
+#: apps/accounts/models.py
+msgid "utilisateurs"
+msgstr "utilisateurs"
+
+#: apps/accounts/models.py
+msgid "verrouillé jusqu'au"
+msgstr "verrouillé jusqu'au"
+
+#: apps/core/models.py
+msgid "version"
+msgstr "version"
+
+#: apps/accounts/models.py
+msgid "version de l'app"
+msgstr "version de l'app"
+
+#: apps/core/models.py
+msgid "version de page"
+msgstr "version de page"
+
+#: apps/core/models.py
+msgid "version en vigueur"
+msgstr "version en vigueur"
+
+#: apps/core/models.py
+msgid "version minimale de l'app"
+msgstr "version minimale de l'app"
+
+#: apps/core/models.py
+msgid "versions de pages"
+msgstr "versions de pages"
+
+#: apps/accounts/models.py
+msgid "vérifié le"
+msgstr "vérifié le"
+
+#: apps/core/models.py
+msgid "À propos"
+msgstr "À propos"
+
+#: apps/accounts/models.py
+msgid "Échoué"
+msgstr "Échoué"
+
+#: apps/accounts/models.py
+msgid "échecs de connexion"
+msgstr "échecs de connexion"
+
+#: apps/wallet/models.py
+msgid "écriture"
+msgstr "écriture"
+
+#: apps/wallet/models.py
+msgid "écritures"
+msgstr "écritures"

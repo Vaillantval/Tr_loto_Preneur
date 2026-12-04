@@ -186,14 +186,18 @@ Tout l'argent entre par un dépôt PlopPlop sur le LotoWallet et ressort par un 
 
 ### 6.5 Registre comptable
 
+Le wallet d'un joueur se compose de trois comptes de passif : **dépôts** (`available`), **gains** (`winnings`, toujours retirables) et **bloqué** (`locked`, retraits en cours). Les dépôts sont retirables si `deposit_withdrawable` est actif. Un achat consomme les dépôts d'abord, puis les gains ; un retrait bloque les gains d'abord, puis les dépôts. Le compte `plopplop_balance` (actif) suit le solde marchand PlopPlop et doit pouvoir être rapproché de `GET api/marchand/balance`.
+
 | Opération | Débit | Crédit |
 | --- | --- | --- |
-| Dépôt confirmé | PlopPlop à recevoir | Wallet joueur |
-| Achat de billet | Wallet joueur | Ventes du tirage |
-| Ventilation de la vente | Ventes du tirage | Prix, Fonds, taxes, frais, exploitation, réserve |
-| Gain en ligne | Provision prix | Wallet joueur |
-| Retrait | Wallet joueur | PlopPlop à payer + frais |
-| Remboursement | Ventes du tirage | Wallet joueur |
+| Dépôt confirmé | Solde marchand PlopPlop | Wallet joueur (dépôts) |
+| Achat de billet | Wallet joueur (dépôts puis gains) | Ventes du tirage |
+| Ventilation de la vente | Ventes du tirage | Prix, Fonds, taxes, exploitation, réserve |
+| Gain en ligne | Provision prix | Wallet joueur (gains) |
+| Retrait — blocage | Wallet joueur (gains puis dépôts) | Wallet joueur (bloqué) |
+| Retrait — réussi | Wallet joueur (bloqué) | Solde marchand PlopPlop (montant + frais réels) ; écart d'estimation rendu au joueur ou absorbé par l'exploitation |
+| Retrait — échoué | Wallet joueur (bloqué) | Comptes d'origine |
+| Remboursement | Ventes du tirage | Wallet joueur (dépôts) |
 | Gain expiré | Provision prix | Fonds LotoPreneur |
 
 ### 6.6 Mode démo

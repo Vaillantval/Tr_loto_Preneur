@@ -15,3 +15,6 @@ STORAGES = {
     **STORAGES,
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
 }
+ADMIN_REQUIRE_OTP = False
+THROTTLING_ENABLED = False
+SMS_PROVIDER = "console"

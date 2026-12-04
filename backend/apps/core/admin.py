@@ -15,14 +15,40 @@ admin.site.site_title = _("LotoPreneur")
 class AuditedAdminMixin:
     """Journalise chaque modification faite depuis le back-office (valeurs avant / après)."""
 
+    audit_exclude = ("password",)  # jamais de secret dans le journal
+
     def save_model(self, request, obj, form, change):
-        before = snapshot(type(obj).objects.get(pk=obj.pk)) if change and obj.pk else {}
+        exclude = list(self.audit_exclude)
+        before = (
+            snapshot(type(obj).objects.get(pk=obj.pk), exclude=exclude) if change and obj.pk else {}
+        )
         super().save_model(request, obj, form, change)
-        after = snapshot(obj)
+        after = snapshot(obj, exclude=exclude)
         b, a = diff(before, after)
         if b or a:
             action = f"{obj._meta.model_name}.{'updated' if change else 'created'}"
             record(action, obj=obj, before=b, after=a, request=request)
+
+    def save_related(self, request, form, formsets, change):
+        """Trace aussi les changements de rôles (groupes) et permissions."""
+        obj = form.instance
+        tracked = [f.name for f in obj._meta.many_to_many if f.name in form.cleaned_data]
+        before = (
+            {name: sorted(getattr(obj, name).values_list("pk", flat=True)) for name in tracked}
+            if change
+            else {}
+        )
+        super().save_related(request, form, formsets, change)
+        after = {name: sorted(getattr(obj, name).values_list("pk", flat=True)) for name in tracked}
+        b, a = diff(before, after) if change else ({}, {})
+        if b or a:
+            record(
+                f"{obj._meta.model_name}.relations_updated",
+                obj=obj,
+                before=b,
+                after=a,
+                request=request,
+            )
 
 
 class SingletonAdmin(AuditedAdminMixin, admin.ModelAdmin):

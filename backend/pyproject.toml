@@ -13,7 +13,8 @@ select = ["E", "F", "W", "I", "B", "UP", "DJ", "S", "SIM"]
 ignore = ["S101", "DJ012"]  # assert autorisé ; ordre des méthodes libre
 
 [tool.ruff.lint.per-file-ignores]
-"*/tests/*" = ["S105", "S106"]
+"*/tests/*" = ["S105", "S106", "S107"]
+"conftest.py" = ["S105", "S106", "S107"]
 "config/settings/*" = ["F405", "F403"]
 
 [tool.ruff.lint.isort]
