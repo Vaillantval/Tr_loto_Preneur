@@ -1,0 +1,10 @@
+{% extends "admin/base_site.html" %}{% load i18n %}
+{% block content %}
+<h1>{% translate "Abondement du Fonds" %} — {{ topup.department }} {{ topup.month|date:"m/Y" }}</h1>
+<p>{% translate "Minimum garanti" %} : {{ topup.minimum }} HTG · {% translate "Reçu sur le mois" %} : {{ topup.received }} HTG · <strong>{% translate "À compléter" %} : {{ topup.amount }} HTG</strong></p>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <input type="submit" value="{% translate 'Demander la validation' %}" class="default">
+  <input type="submit" name="waive" value="{% translate 'Écarter (motif obligatoire)' %}">
+</form>
+{% endblock %}

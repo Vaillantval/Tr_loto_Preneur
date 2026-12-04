@@ -86,3 +86,51 @@ class SaleAllocation(models.Model):
 
     def __str__(self):
         return f"{self.order} — {self.amount} HTG"
+
+
+class FundTopUp(models.Model):
+    """Abondement de fin de mois : complète le Fonds d'un département jusqu'au minimum garanti.
+    Proposé automatiquement, exécuté après validation par deux administrateurs."""
+
+    class Status(models.TextChoices):
+        PROPOSED = "proposed", _("Proposé")
+        PENDING = "pending", _("En attente de validation")
+        EXECUTED = "executed", _("Exécuté")
+        WAIVED = "waived", _("Écarté")
+
+    class Source(models.TextChoices):
+        OPERATOR = "operator", _("Opérateur")
+        SPONSOR = "sponsor", _("Sponsor")
+
+    department = models.ForeignKey(
+        "core.Department", on_delete=models.PROTECT, related_name="+", verbose_name=_("département")
+    )
+    month = models.DateField(_("mois"), help_text=_("Premier jour du mois concerné."))
+    minimum = models.DecimalField(_("minimum garanti"), max_digits=14, decimal_places=2)
+    received = models.DecimalField(_("reçu sur le mois"), max_digits=14, decimal_places=2)
+    amount = models.DecimalField(_("montant à compléter"), max_digits=14, decimal_places=2)
+    status = models.CharField(
+        _("statut"), max_length=10, choices=Status.choices, default=Status.PROPOSED
+    )
+    source = models.CharField(_("source"), max_length=10, choices=Source.choices, blank=True)
+    sponsor = models.ForeignKey(
+        "sponsors.Sponsor", on_delete=models.PROTECT, null=True, blank=True, related_name="topups"
+    )
+    approval = models.ForeignKey(
+        "audit.Approval", on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    entry = models.OneToOneField(
+        LedgerEntry, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-month", "department"]
+        verbose_name = _("abondement du Fonds")
+        verbose_name_plural = _("abondements du Fonds")
+        constraints = [
+            models.UniqueConstraint(fields=["department", "month"], name="unique_topup_month")
+        ]
+
+    def __str__(self):
+        return f"{self.department} {self.month:%m/%Y} — {self.amount} HTG"

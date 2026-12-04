@@ -294,14 +294,19 @@ def settle_withdrawal(lock_entry: LedgerEntry, actual_total, reference, **kwargs
     actual_total = money(actual_total)
     locked_line = lock_entry.lines.select_related("account").get(credit__gt=0)
     locked_amount = locked_line.credit
-    wallet = Wallet.objects.get(locked=locked_line.account)
+    wallet = Wallet.objects.filter(locked=locked_line.account).select_related("available").first()
+    if wallet is not None:
+        refund_account = wallet.available
+    else:  # blocage hors wallet joueur (ex. décaissement du Fonds) : retour à la source
+        source_code = next(iter(lock_entry.metadata.get("sources", {})))
+        refund_account = LedgerAccount.objects.get(code=source_code)
     lines = [
         Line(locked_line.account, debit=locked_amount),
         Line(system_account(LedgerAccount.PLOPPLOP_BALANCE), credit=actual_total),
     ]
     difference = locked_amount - actual_total
     if difference > 0:
-        lines.append(Line(wallet.available, credit=difference))
+        lines.append(Line(refund_account, credit=difference))
     elif difference < 0:
         lines.append(Line(system_account(LedgerAccount.OPERATIONS), debit=-difference))
     return post_entry(
@@ -310,6 +315,28 @@ def settle_withdrawal(lock_entry: LedgerEntry, actual_total, reference, **kwargs
         lines,
         description=kwargs.pop("description", "Retrait effectué"),
         metadata={"lock_reference": lock_entry.reference, "actual_total": str(actual_total)},
+        **kwargs,
+    )
+
+
+def lock_account_for_payout(source: LedgerAccount, amount, reference, **kwargs):
+    """Bloque un montant d'un compte système (ex. sous-compte du Fonds) pour un retrait
+    PlopPlop ; s'utilise ensuite avec `release_lock` / `settle_withdrawal`."""
+    amount = money(amount)
+    if amount <= 0:
+        raise LedgerError("Montant invalide.")
+    if source.balance() < amount:
+        raise InsufficientFunds()
+    metadata = {**kwargs.pop("metadata", {}), "sources": {source.code: str(amount)}}
+    return post_entry(
+        LedgerEntry.Kind.WITHDRAWAL_LOCK,
+        reference,
+        [
+            Line(source, debit=amount),
+            Line(system_account(LedgerAccount.PAYOUTS_LOCKED), credit=amount),
+        ],
+        description=kwargs.pop("description", "Blocage pour décaissement"),
+        metadata=metadata,
         **kwargs,
     )
 
