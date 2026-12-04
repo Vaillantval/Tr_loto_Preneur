@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "apps.accounts",
     "apps.kyc",
     "apps.wallet",
+    "apps.payments",
 ]
 
 MIDDLEWARE = [
@@ -131,6 +132,16 @@ TWILIO_AUTH_TOKEN = env("TWILIO_AUTH_TOKEN", default="")
 TWILIO_VERIFY_SERVICE_SID = env("TWILIO_VERIFY_SERVICE_SID", default="")
 OTP_TTL_MINUTES = 10
 OTP_MAX_ATTEMPTS = 5
+
+# PlopPlop (paiements et retraits marchand) — https://plopplop.solutionip.app/paiement-doc
+PLOPPLOP_BASE_URL = env("PLOPPLOP_BASE_URL", default="https://plopplop.solutionip.app/")
+PLOPPLOP_CLIENT_ID = env("PLOPPLOP_CLIENT_ID", default="")
+PLOPPLOP_CLIENT_SECRET = env("PLOPPLOP_CLIENT_SECRET", default="")
+PLOPPLOP_TIMEOUT = 20
+DEPOSIT_EXPIRY_HOURS = 24
+# PlopPlop impose 120 s entre deux retraits depuis la même IP : marge de 5 s
+WITHDRAWAL_COOLDOWN_SECONDS = env.int("WITHDRAWAL_COOLDOWN_SECONDS", default=125)
+WITHDRAWAL_MAX_ATTEMPTS = 5
 
 # Âge minimum pour jouer
 MINIMUM_AGE = 18
@@ -249,6 +260,10 @@ SPECTACULAR_SETTINGS = {
     "TITLE": "LotoPreneur API",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
+    "ENUM_NAME_OVERRIDES": {
+        "DepositMethodEnum": "apps.payments.models.Deposit.Method",
+        "WithdrawalMethodEnum": "apps.payments.models.WITHDRAWAL_METHOD_CHOICES",
+    },
 }
 
 CORS_ALLOWED_ORIGINS = env.list("CORS_ALLOWED_ORIGINS", default=[])
@@ -264,6 +279,18 @@ CELERY_BEAT_SCHEDULE = {
     "heartbeat": {"task": "apps.core.tasks.heartbeat", "schedule": 60.0},
     "check-ledger": {"task": "apps.wallet.tasks.check_ledger_task", "schedule": 24 * 3600.0},
     "expire-otp": {"task": "apps.accounts.tasks.expire_otp_challenges", "schedule": 3600.0},
+    "reconcile-deposits": {"task": "apps.payments.tasks.reconcile_deposits", "schedule": 300.0},
+    "withdrawal-queue": {"task": "apps.payments.tasks.withdrawal_queue_tick", "schedule": 60.0},
+    "verify-withdrawals": {
+        "task": "apps.payments.tasks.verify_sent_withdrawals",
+        "schedule": 300.0,
+    },
+    "merchant-balance": {"task": "apps.payments.tasks.check_merchant_balance", "schedule": 3600.0},
+    "purge-idempotency": {"task": "apps.core.tasks.purge_idempotency_keys", "schedule": 6 * 3600.0},
+}
+# Les retraits passent par une file dédiée, consommée par un worker à concurrence 1.
+CELERY_TASK_ROUTES = {
+    "apps.payments.tasks.withdrawal_queue_tick": {"queue": "withdrawals"},
 }
 
 # Sentry (optionnel)

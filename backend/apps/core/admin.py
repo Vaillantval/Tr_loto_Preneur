@@ -102,9 +102,11 @@ class PlatformSettingsAdmin(SingletonAdmin):
             {"fields": ("otp_required", "kyc_level_required_for_withdrawal")},
         ),
         (
-            _("Retraits"),
+            _("Dépôts et retraits"),
             {
                 "fields": (
+                    "deposit_min",
+                    "deposit_max",
                     "deposit_withdrawable",
                     "withdrawal_min",
                     "withdrawal_max",

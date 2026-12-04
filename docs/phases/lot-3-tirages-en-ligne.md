@@ -1,7 +1,11 @@
 # Lot 3 — Tirages en ligne, billets, gains et ventilation comptable
 
 ## Contexte
-Lots 0–2 livrés (comptes, wallet double entrée, dépôts/retraits PlopPlop). Référence : cahier des
+Lots 0–2 livrés (comptes, wallet double entrée, dépôts/retraits PlopPlop). À réutiliser :
+`wallet.services.debit_purchase / refund / credit_prize / post_entry`,
+`payments.services.create_deposit` (ajouter un lien optionnel `Deposit.order` pour l'achat avec
+solde insuffisant, et déclencher l'émission des billets dans `confirm_deposit`),
+`@idempotent` pour `POST orders/`, `user.is_self_excluded`, `BusinessError`, `audit.record`. Référence : cahier des
 charges §3.3, §4 (draws, prizes, accounting), §5.1, §5.2, §5.4, §6.1, §6.5.
 
 ## Objectif

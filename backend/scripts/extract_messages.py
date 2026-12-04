@@ -23,6 +23,10 @@ PY_PATTERN = re.compile(
     re.S,
 )
 TPL_PATTERN = re.compile(r"""\{%\s*trans(?:late)?\s+(?P<q>["'])(?P<msg>.*?)(?P=q)""")
+BLOCK_PATTERN = re.compile(
+    r"\{%\s*blocktrans(?:late)?\b[^%]*%\}(?P<msg>.*?)\{%\s*endblocktrans(?:late)?\s*%\}", re.S
+)
+VAR_PATTERN = re.compile(r"\{\{\s*(\w+)\s*\}\}")
 
 
 def unescape(text: str) -> str:
@@ -42,8 +46,12 @@ def collect() -> dict[str, set[str]]:
             else:
                 continue
             text = path.read_text(encoding="utf-8")
-            for match in pattern.finditer(text):
-                msg = unescape(match.group("msg"))
+            matches = [unescape(m.group("msg")) for m in pattern.finditer(text)]
+            if pattern is TPL_PATTERN:
+                matches += [
+                    VAR_PATTERN.sub(r"%(\1)s", m.group("msg")) for m in BLOCK_PATTERN.finditer(text)
+                ]
+            for msg in matches:
                 if msg.strip():
                     found.setdefault(msg, set()).add(str(path.relative_to(ROOT)))
     return found

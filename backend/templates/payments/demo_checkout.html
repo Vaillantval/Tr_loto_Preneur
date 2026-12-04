@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Paiement simulé" %} · {{ site.name }}{% endblock %}
+{% block content %}
+<section class="page">
+  <h1>{% translate "Paiement simulé (démo)" %}</h1>
+  <p>{% blocktranslate with amount=deposit.amount %}Montant : {{ amount }} HTG{% endblocktranslate %}</p>
+  <p class="muted">{% translate "Aucun argent réel n'est débité. Cette page remplace la page PlopPlop en démo." %}</p>
+  <form method="post">{% csrf_token %}
+    <button name="action" value="pay" type="submit">{% translate "Simuler le paiement" %}</button>
+    <button name="action" value="cancel" type="submit">{% translate "Annuler" %}</button>
+  </form>
+</section>
+{% endblock %}

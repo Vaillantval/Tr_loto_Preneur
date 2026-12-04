@@ -5,6 +5,7 @@ from decimal import Decimal
 from django.conf import settings
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
+from django.core.serializers.json import DjangoJSONEncoder
 from django.core.validators import MinValueValidator, RegexValidator
 from django.db import models
 from django.utils import timezone
@@ -92,6 +93,16 @@ class PlatformSettings(SingletonModel):
         _("niveau KYC exigé pour retirer"), choices=KYC_LEVELS, default=0
     )
     deposit_withdrawable = models.BooleanField(_("solde déposé retirable"), default=True)
+    deposit_min = models.DecimalField(
+        _("dépôt minimum (HTG)"),
+        max_digits=14,
+        decimal_places=2,
+        default=Decimal("50"),
+        validators=[MinValueValidator(Decimal("20"))],
+    )
+    deposit_max = models.DecimalField(
+        _("dépôt maximum (HTG)"), max_digits=14, decimal_places=2, default=Decimal("100000")
+    )
     withdrawal_min = models.DecimalField(
         _("retrait minimum (HTG)"),
         max_digits=14,
@@ -136,6 +147,7 @@ class PlatformSettings(SingletonModel):
     updated_at = models.DateTimeField(auto_now=True)
 
     PAYMENT_METHODS = ["moncash", "natcash", "kashpaw", "carte"]
+    WITHDRAWAL_METHODS = ["moncash", "natcash"]
 
     class Meta:
         verbose_name = _("paramètres de la plateforme")
@@ -300,3 +312,27 @@ class MenuLink(models.Model):
 
             return reverse("core:page", args=[self.page.slug])
         return self.url
+
+
+class IdempotencyKey(models.Model):
+    """Réponse mémorisée pour un en-tête `Idempotency-Key` (rejeu sans double effet, 24 h)."""
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    key = models.CharField(max_length=100)
+    endpoint = models.CharField(max_length=200)
+    request_hash = models.CharField(max_length=64)
+    status_code = models.PositiveSmallIntegerField(null=True, blank=True)
+    response_body = models.JSONField(null=True, blank=True, encoder=DjangoJSONEncoder)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "key", "endpoint"], name="unique_idempotency_key"
+            )
+        ]
+        verbose_name = _("clé d'idempotence")
+        verbose_name_plural = _("clés d'idempotence")
+
+    def __str__(self):
+        return f"{self.endpoint} {self.key}"

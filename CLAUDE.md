@@ -23,7 +23,7 @@ python scripts/extract_messages.py       # ajoute les nouvelles chaînes aux .po
 python scripts/compile_messages.py       # .po → .mo (gettext non requis)
 python manage.py setup_totp 509XXXXXXXX  # TOTP d'un membre du staff (QR code)
 python manage.py check_ledger            # contrôle du registre comptable
-celery -A config worker -B -l info        # worker + beat en local
+celery -A config worker -B -l info -Q default,withdrawals  # worker + beat en local
 ```
 
 ## Règles non négociables
@@ -57,6 +57,12 @@ celery -A config worker -B -l info        # worker + beat en local
     `lock_for_withdrawal`, `release_lock`, `settle_withdrawal`, `credit_prize`, `refund`,
     `post_entry`). Chaque opération a une référence unique (`DEP-…`, `ORD-…`, `WD-…`) qui la rend
     idempotente.
+12. **Paiements** : uniquement via `apps.payments.services` et `get_gateway()` (PlopPlop en
+    production, `FakeGateway` en démo et en tests). Un dépôt n'est crédité qu'après
+    `paiement-verify`. Les retraits passent par la file `withdrawals` (un envoi toutes les
+    125 s minimum) ; un retrait au résultat incertain n'est jamais renvoyé sans vérification.
+    Les endpoints qui créent de l'argent ou des billets utilisent `@idempotent`
+    (`apps/core/api/idempotency.py`).
 
 ## Conventions
 
