@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Fonds LotoPreneur" %} · {{ site.name }}{% endblock %}
+{% block content %}
+<section>
+  <h1>{% translate "Fonds LotoPreneur" %}</h1>
+  <p>{% blocktranslate %}Une part de chaque billet alimente le Fonds, qui finance des projets d'entrepreneurs dans chaque département. Tout le monde peut candidater, joueur ou non.{% endblocktranslate %}</p>
+  <p><a href="{% url 'impact:impact' %}">{% translate "Voir l'impact du Fonds" %}</a></p>
+</section>
+<section>
+  <h2>{% translate "Appels à projets" %}</h2>
+  {% for call in calls %}
+    <article class="card">
+      <h3><a href="{% url 'fund:call' call.public_id %}">{{ call.title }}</a></h3>
+      <p>{% if call.is_open %}<strong>{% translate "Ouvert" %}</strong>{% else %}{% translate "Fermé" %}{% endif %} · {{ call.opens_at|date:"j F Y" }} → {{ call.closes_at|date:"j F Y" }} · {% translate "Plafond par projet" %} : {{ call.max_amount_per_project }} HTG</p>
+    </article>
+  {% empty %}
+    <p>{% translate "Aucun appel à projets pour le moment." %}</p>
+  {% endfor %}
+</section>
+{% if stories %}
+<section>
+  <h2>{% translate "Histoires LotoPreneur" %}</h2>
+  {% for story in stories %}
+    <article class="card">
+      {% if story.photo %}<img src="{{ story.photo.url }}" alt="" width="240">{% endif %}
+      <h3><a href="{% url 'fund:story' story.public_id %}">{{ story.title }}</a></h3>
+    </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

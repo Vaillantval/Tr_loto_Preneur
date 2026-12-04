@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Espace sponsor" %} · {{ site.name }}{% endblock %}
+{% block content %}
+<h1>{% translate "Espace sponsor" %}</h1>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button type="submit">{% translate "Se connecter" %}</button>
+</form>
+{% endblock %}

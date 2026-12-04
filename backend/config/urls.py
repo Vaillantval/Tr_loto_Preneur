@@ -24,6 +24,9 @@ if settings.API_DOCS_ENABLED:
 urlpatterns += i18n_patterns(
     path("gestion/", admin.site.urls),
     path("", include("apps.draws.urls")),
+    path("", include("apps.fund.urls")),
+    path("", include("apps.impact.urls")),
+    path("", include("apps.sponsors.urls")),
     path("", include("apps.core.urls")),
     prefix_default_language=False,
 )
