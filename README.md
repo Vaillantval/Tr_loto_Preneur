@@ -97,3 +97,15 @@ python backend/scripts/verify_draw.py https://<domaine>/api/v1/draws/<id>/proof/
 La répartition des recettes livrée par défaut (50 % prix, 25 % Fonds, 10 % taxes,
 10 % exploitation, 5 % réserve) est **provisoire** : créez la règle définitive dans le
 back-office (« Règles de répartition des recettes ») avant la mise en production.
+
+## Tirage physique en direct (back-office)
+
+1. Créer le tirage en mode « Physique » (lieu, diffusion, témoins), le programmer ; les ventes
+   s'ouvrent et se clôturent automatiquement.
+2. Après la clôture, chaque joueur voit son numéro d'ordre ; la liste PDF est publiée.
+3. Après le direct : fiche du tirage → « Saisir les numéros tirés » (tous les numéros, dans
+   l'ordre) + PV signé + lien vidéo.
+4. Un **second administrateur** approuve la saisie dans « Validations à deux » : les résultats
+   sont publiés et les gains déclarés.
+5. Chèques : « Chèques de gains » → ajouter (gain, banque, numéro), puis, à la remise, saisir la
+   pièce d'identité présentée et cocher la confirmation.

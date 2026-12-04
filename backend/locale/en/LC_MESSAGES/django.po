@@ -2168,3 +2168,291 @@ msgstr ""
 #: apps/draws/models.py
 msgid "Échouée"
 msgstr "Failed"
+
+#: templates/admin/draws/physical_results.html
+msgid "Accueil"
+msgstr ""
+
+#: apps/prizes/models.py
+msgid "Annulé (non réclamé)"
+msgstr "Cancelled (unclaimed)"
+
+#: apps/prizes/services.py
+msgid "Banque et numéro de chèque obligatoires."
+msgstr ""
+
+#: apps/prizes/services.py
+msgid "Ce chèque n'est plus à remettre."
+msgstr ""
+
+#: apps/prizes/services.py
+msgid "Ce numéro de chèque est déjà utilisé."
+msgstr ""
+
+#: apps/draws/physical.py
+msgid "Ce tirage n'est pas un tirage physique."
+msgstr ""
+
+#: apps/draws/physical.py
+msgid "Ces résultats ont été remplacés par une saisie plus récente."
+msgstr ""
+
+#: templates/admin/draws/physical_results.html
+msgid "Chiffres à tirer"
+msgstr ""
+
+#: apps/wallet/models.py
+msgid "Chèque de gain"
+msgstr ""
+
+#: templates/admin/draws/physical_results.html
+msgid "Dernière saisie"
+msgstr ""
+
+#: templates/admin/draws/physical_results.html
+msgid "Enregistrer et demander la validation"
+msgstr ""
+
+#: templates/admin/draws/physical_results.html
+msgid "Fichier vidéo (facultatif)"
+msgstr ""
+
+#: apps/prizes/services.py
+msgid "La pièce d'identité présentée par le gagnant est obligatoire."
+msgstr ""
+
+#: apps/accounting/models.py
+msgid "La somme des taux doit être égale à 100 (actuellement %(total)s)."
+msgstr ""
+
+#: apps/draws/physical.py
+msgid "Le procès-verbal signé est obligatoire."
+msgstr ""
+
+#: apps/draws/physical.py
+msgid "Le tirage n'a pas encore eu lieu."
+msgstr ""
+
+#: templates/admin/draws/physical_results.html
+msgid "Lien de la vidéo"
+msgstr ""
+
+#: templates/admin/draws/physical_results.html
+msgid "Méthode"
+msgstr ""
+
+#: apps/draws/physical.py
+msgid "National"
+msgstr "National"
+
+#: apps/prizes/admin.py
+msgid "Numéro de la pièce"
+msgstr ""
+
+#: templates/admin/draws/physical_results.html
+msgid "Numéros tirés, dans l'ordre"
+msgstr ""
+
+#: templates/draws/detail.html
+msgid "Numéros tirés, dans l'ordre (barrés : écartés)"
+msgstr "Numbers drawn, in order (struck through: discarded)"
+
+#: templates/admin/draws/physical_results.html
+msgid "Observations"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Par pool : liste ordonnée de {number, accepted, reason}."
+msgstr ""
+
+#: apps/prizes/models.py
+msgid "Permis de conduire"
+msgstr "Driving licence"
+
+#: templates/draws/detail.html
+msgid "Procès-verbal signé"
+msgstr "Signed official report"
+
+#: templates/admin/draws/physical_results.html
+msgid "Procès-verbal signé (PDF ou photo)"
+msgstr ""
+
+#: apps/prizes/models.py
+msgid "Remis au gagnant"
+msgstr "Handed over to the winner"
+
+#: apps/draws/admin.py templates/admin/draws/physical_results.html
+msgid "Résultats du tirage physique"
+msgstr ""
+
+#: apps/draws/physical.py
+msgid "Résultats du tirage physique saisis."
+msgstr ""
+
+#: apps/draws/admin.py
+msgid ""
+"Saisie enregistrée : un second administrateur doit maintenant la valider."
+msgstr ""
+
+#: apps/draws/admin.py
+msgid "Saisir les numéros tirés"
+msgstr ""
+
+#: apps/draws/physical.py
+msgid "Saisissez uniquement des numéros séparés par des virgules."
+msgstr ""
+
+#: templates/admin/draws/physical_results.html
+msgid ""
+"Saisissez, pour chaque pool, <strong>tous</strong> les numéros tirés dans "
+"l'ordre, y compris ceux qui ont été écartés. Un second administrateur devra "
+"valider la saisie avant publication."
+msgstr ""
+
+#: templates/draws/detail.html
+msgid "Tirage en direct"
+msgstr "Live draw"
+
+#: templates/admin/draws/physical_results.html
+msgid "Témoins"
+msgstr ""
+
+#: templates/admin/draws/physical_results.html
+msgid ""
+"Une saisie attend la validation d'un second administrateur (menu « "
+"Validations à deux »)."
+msgstr ""
+
+#: templates/draws/detail.html
+msgid "Vidéo du tirage"
+msgstr "Draw video"
+
+#: templates/draws/detail.html
+msgid "Vidéo du tirage (fichier)"
+msgstr "Draw video (file)"
+
+#: apps/draws/physical.py
+msgid "au-delà du nombre de gagnants"
+msgstr ""
+
+#: apps/prizes/models.py
+msgid "banque"
+msgstr ""
+
+#: apps/prizes/models.py
+msgid "chèque de gain"
+msgstr ""
+
+#: apps/prizes/models.py
+msgid "chèques de gains"
+msgstr ""
+
+#: apps/draws/physical.py
+msgid "déjà sorti"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "fichier vidéo"
+msgstr ""
+
+#: apps/draws/physical.py
+msgid "joueur déjà gagnant"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "lien de la vidéo"
+msgstr ""
+
+#: apps/draws/physical.py
+msgid "numéro 0"
+msgstr ""
+
+#: apps/prizes/models.py
+msgid "numéro du chèque"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "numéros gagnants retenus"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "numéros tirés"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "observations"
+msgstr ""
+
+#: apps/prizes/models.py
+msgid "photo ou signature de remise"
+msgstr ""
+
+#: apps/prizes/models.py
+msgid "pièce présentée"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "procès-verbal publié"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "procès-verbal signé"
+msgstr ""
+
+#: apps/prizes/models.py
+msgid "remis le"
+msgstr ""
+
+#: apps/prizes/models.py
+msgid "remis par"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "saisi le"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "saisi par"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "saisie de tirage physique"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "saisies de tirages physiques"
+msgstr ""
+
+#: apps/draws/physical.py
+msgid "supérieur au nombre de billets"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "validé le"
+msgstr ""
+
+#: apps/prizes/models.py
+msgid "Émis, à remettre"
+msgstr "Issued, to be handed over"
+
+#: apps/prizes/models.py
+msgid "émis le"
+msgstr ""
+
+#: apps/prizes/models.py
+msgid "émis par"
+msgstr ""
+
+#: apps/prizes/admin.py
+msgid ""
+"Je confirme avoir vérifié la pièce d'identité du gagnant et lui avoir remis "
+"le chèque."
+msgstr ""
+
+#: apps/prizes/services.py
+msgid "Seul un gain déclaré, non encore payé, peut recevoir un chèque."
+msgstr ""
+
+#: apps/draws/physical.py
+msgid "Une saisie attend déjà la validation d'un second administrateur."
+msgstr ""

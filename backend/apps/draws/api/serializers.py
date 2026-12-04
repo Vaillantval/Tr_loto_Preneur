@@ -97,9 +97,11 @@ class PrizeSerializer(serializers.ModelSerializer):
     id = serializers.UUIDField(source="public_id")
     draw = serializers.UUIDField(source="draw.public_id")
     draw_name = serializers.CharField(source="draw.name")
+    draw_mode = serializers.CharField(source="draw.draw_mode")
     ticket = serializers.CharField(source="ticket.code")
     pool = serializers.CharField(source="pool.key")
     status_label = serializers.CharField(source="get_status_display")
+    cheque = serializers.SerializerMethodField()
 
     class Meta:
         model = Prize
@@ -107,6 +109,8 @@ class PrizeSerializer(serializers.ModelSerializer):
             "id",
             "draw",
             "draw_name",
+            "draw_mode",
+            "cheque",
             "ticket",
             "pool",
             "rank",
@@ -116,6 +120,18 @@ class PrizeSerializer(serializers.ModelSerializer):
             "claim_deadline",
             "created_at",
         ]
+
+    def get_cheque(self, obj) -> dict | None:
+        cheque = getattr(obj, "cheque", None)
+        if cheque is None:
+            return None
+        return {
+            "bank": cheque.bank,
+            "status": cheque.status,
+            "status_label": cheque.get_status_display(),
+            "issued_at": cheque.issued_at,
+            "handed_over_at": cheque.handed_over_at,
+        }
 
 
 class PublicWinnerSerializer(serializers.ModelSerializer):

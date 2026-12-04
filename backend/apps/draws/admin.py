@@ -1,18 +1,24 @@
 from django import forms
 from django.contrib import admin, messages
 from django.contrib.admin.helpers import ActionForm
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import path, reverse
+from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
+from apps.audit.models import Approval
 from apps.core.admin import AuditedAdminMixin
 from apps.core.exceptions import BusinessError
 
-from . import services
+from . import physical, services
 from .models import (
     Draw,
     DrawCancellation,
+    DrawMode,
     DrawPool,
     DrawTemplate,
     Order,
+    PhysicalDrawRecord,
     ThresholdAction,
     Ticket,
 )
@@ -136,13 +142,88 @@ class DrawAdmin(AuditedAdminMixin, admin.ModelAdmin):
                     "drand_round",
                     "pool_order",
                     "published_at",
+                    "physical_results_link",
                 )
             },
         ),
     )
 
+    def get_urls(self):
+        return [
+            path(
+                "<int:pk>/physical-results/",
+                self.admin_site.admin_view(self.physical_results_view),
+                name="draws_draw_physical_results",
+            ),
+            *super().get_urls(),
+        ]
+
+    @admin.display(description=_("Résultats du tirage physique"))
+    def physical_results_link(self, obj):
+        if (
+            obj is None
+            or obj.draw_mode != DrawMode.PHYSICAL
+            or obj.status not in {Draw.Status.CLOSED, Draw.Status.PENDING_VALIDATION}
+        ):
+            return "—"
+        return format_html(
+            '<a class="button" href="{}">{}</a>',
+            reverse("admin:draws_draw_physical_results", args=[obj.pk]),
+            _("Saisir les numéros tirés"),
+        )
+
+    def physical_results_view(self, request, pk):
+        draw = get_object_or_404(Draw, pk=pk)
+        ready = draw.status in {Draw.Status.CLOSED, Draw.Status.PENDING_VALIDATION}
+        guide = physical.pool_guide(draw) if ready else []
+        errors = []
+        if request.method == "POST":
+            try:
+                drawn = {
+                    g["key"]: physical.parse_numbers(request.POST.get(f"numbers_{g['key']}", ""))
+                    for g in guide
+                }
+                physical.submit_results(
+                    draw,
+                    request.user,
+                    drawn,
+                    pv_file=request.FILES.get("pv_file"),
+                    video_url=request.POST.get("video_url", ""),
+                    video_file=request.FILES.get("video_file"),
+                    notes=request.POST.get("notes", ""),
+                )
+                self.message_user(
+                    request,
+                    _("Saisie enregistrée : un second administrateur doit maintenant la valider."),
+                    messages.SUCCESS,
+                )
+                return redirect("admin:draws_draw_change", draw.pk)
+            except BusinessError as exc:
+                errors.append(exc.message)
+            for g in guide:
+                g["value"] = request.POST.get(f"numbers_{g['key']}", "")
+        pending = Approval.objects.filter(
+            action=physical.ACTION, object_id=str(draw.pk), status=Approval.Status.PENDING
+        ).exists()
+        return render(
+            request,
+            "admin/draws/physical_results.html",
+            {
+                **self.admin_site.each_context(request),
+                "draw": draw,
+                "guide": guide,
+                "errors": errors,
+                "pending": pending,
+                "record": PhysicalDrawRecord.objects.filter(draw=draw).first(),
+                "video_url": request.POST.get("video_url", ""),
+                "notes": request.POST.get("notes", ""),
+                "title": _("Résultats du tirage physique"),
+            },
+        )
+
     def get_readonly_fields(self, request, obj=None):
         always = [
+            "physical_results_link",
             "status",
             "template",
             "config_hash",
@@ -254,6 +335,11 @@ class TicketAdmin(ReadOnlyAdmin):
     list_display = ("code", "draw", "pool", "user", "order_number", "status")
     list_filter = ("status",)
     search_fields = ("code", "user__phone_number")
+
+
+@admin.register(PhysicalDrawRecord)
+class PhysicalDrawRecordAdmin(ReadOnlyAdmin):
+    list_display = ("draw", "entered_by", "entered_at", "validated_at")
 
 
 @admin.register(DrawCancellation)

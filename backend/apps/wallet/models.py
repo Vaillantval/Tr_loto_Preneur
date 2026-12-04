@@ -47,6 +47,8 @@ class LedgerAccount(models.Model):
     OPERATIONS = "operations"  # exploitation de l'opérateur
     RESERVE = "reserve"
     OPERATOR_CONTRIBUTIONS = "operator_contributions"  # apports (abondements, ajustements)
+    CHEQUES_PAYABLE = "cheques_payable"  # chèques de gains émis, non encore remis
+    BANK = "bank"  # compte bancaire de l'opérateur (sortie des chèques)
 
     code = models.CharField(_("code"), max_length=80, unique=True)
     name = models.CharField(_("nom"), max_length=150)
@@ -130,6 +132,7 @@ class LedgerEntry(models.Model):
         WITHDRAWAL_RELEASE = "withdrawal_release", _("Retrait — déblocage")
         WITHDRAWAL_SETTLE = "withdrawal_settle", _("Retrait — règlement")
         PRIZE_EXPIRY = "prize_expiry", _("Gain expiré")
+        PRIZE_CHEQUE = "prize_cheque", _("Chèque de gain")
         FUND_TOPUP = "fund_topup", _("Abondement du Fonds")
         FUND_DISBURSEMENT = "fund_disbursement", _("Décaissement du Fonds")
         ADJUSTMENT = "adjustment", _("Ajustement")

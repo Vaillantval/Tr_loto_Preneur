@@ -163,6 +163,15 @@ Code public lisible (`LP-2026W49-OUE-7K3F9Q` : semaine, département, suffixe al
 4. Un admin saisit les numéros gagnants, téléverse le PV signé et la vidéo (lien ou fichier) ; un second admin valide ; publication.
 5. Gains payés par chèque : banque, numéro, date d'émission, puis remise (date, pièce d'identité vérifiée en personne, photo ou signature).
 
+Mise en œuvre (lot 4) : écran « Saisir les numéros tirés » sur la fiche du tirage dans le
+back-office (nombre de billets et de chiffres à tirer par pool) ; tous les numéros sortis sont
+saisis dans l'ordre et contrôlés comme dans le moteur en ligne (0, au-delà de N, déjà sorti,
+joueur déjà gagnant, surnombre) ; la saisie crée une demande de validation que seul un second
+administrateur peut approuver. Rien n'est public avant cette validation ; le PV signé est alors
+publié avec les numéros tirés. Comptabilité des chèques : provision prix → chèques à payer
+(émission) → compte bancaire (remise) ; chèque non remis dans le délai → annulé, montant au
+Fonds du département.
+
 ### 5.4 Annulation exceptionnelle
 
 Motifs : incident technique, fraude détectée, décision d'une autorité, force majeure, seuil non atteint. Deux admins, motif écrit, choix pour les billets : remboursement au LotoWallet ou report au tirage suivant. Notification push, email et SMS.

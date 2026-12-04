@@ -443,3 +443,47 @@ class DrawCancellation(models.Model):
 
     def __str__(self):
         return f"Annulation {self.draw}"
+
+
+def _private_storage():
+    from django.core.files.storage import storages
+
+    return storages["private"]
+
+
+class PhysicalDrawRecord(models.Model):
+    """Saisie d'un tirage physique : numéros tirés dans l'ordre (y compris écartés), PV, vidéo.
+
+    Saisi par un administrateur, validé par un second (`audit.Approval`) avant publication.
+    """
+
+    draw = models.OneToOneField(Draw, on_delete=models.CASCADE, related_name="physical_record")
+    drawn_numbers = models.JSONField(
+        _("numéros tirés"),
+        default=dict,
+        help_text=_("Par pool : liste ordonnée de {number, accepted, reason}."),
+    )
+    winners = models.JSONField(_("numéros gagnants retenus"), default=dict)
+    pv_file = models.FileField(_("procès-verbal signé"), upload_to="pv/", storage=_private_storage)
+    pv_public = models.FileField(_("procès-verbal publié"), upload_to="pv/", blank=True)
+    video_url = models.URLField(_("lien de la vidéo"), blank=True)
+    video_file = models.FileField(_("fichier vidéo"), upload_to="videos/", blank=True)
+    notes = models.TextField(_("observations"), blank=True)
+    entered_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="+",
+        verbose_name=_("saisi par"),
+    )
+    entered_at = models.DateTimeField(_("saisi le"), auto_now=True)
+    approval = models.ForeignKey(
+        "audit.Approval", on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    validated_at = models.DateTimeField(_("validé le"), null=True, blank=True)
+
+    class Meta:
+        verbose_name = _("saisie de tirage physique")
+        verbose_name_plural = _("saisies de tirages physiques")
+
+    def __str__(self):
+        return f"Tirage physique — {self.draw}"

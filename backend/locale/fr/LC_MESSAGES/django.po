@@ -2172,3 +2172,299 @@ msgstr "Échec à l'exécution"
 #: apps/draws/models.py
 msgid "Échouée"
 msgstr "Échouée"
+
+#: templates/admin/draws/physical_results.html
+msgid "Accueil"
+msgstr "Accueil"
+
+#: apps/prizes/models.py
+msgid "Annulé (non réclamé)"
+msgstr "Annulé (non réclamé)"
+
+#: apps/prizes/services.py
+msgid "Banque et numéro de chèque obligatoires."
+msgstr "Banque et numéro de chèque obligatoires."
+
+#: apps/prizes/services.py
+msgid "Ce chèque n'est plus à remettre."
+msgstr "Ce chèque n'est plus à remettre."
+
+#: apps/prizes/services.py
+msgid "Ce numéro de chèque est déjà utilisé."
+msgstr "Ce numéro de chèque est déjà utilisé."
+
+#: apps/draws/physical.py
+msgid "Ce tirage n'est pas un tirage physique."
+msgstr "Ce tirage n'est pas un tirage physique."
+
+#: apps/draws/physical.py
+msgid "Ces résultats ont été remplacés par une saisie plus récente."
+msgstr "Ces résultats ont été remplacés par une saisie plus récente."
+
+#: templates/admin/draws/physical_results.html
+msgid "Chiffres à tirer"
+msgstr "Chiffres à tirer"
+
+#: apps/wallet/models.py
+msgid "Chèque de gain"
+msgstr "Chèque de gain"
+
+#: templates/admin/draws/physical_results.html
+msgid "Dernière saisie"
+msgstr "Dernière saisie"
+
+#: templates/admin/draws/physical_results.html
+msgid "Enregistrer et demander la validation"
+msgstr "Enregistrer et demander la validation"
+
+#: templates/admin/draws/physical_results.html
+msgid "Fichier vidéo (facultatif)"
+msgstr "Fichier vidéo (facultatif)"
+
+#: apps/prizes/services.py
+msgid "La pièce d'identité présentée par le gagnant est obligatoire."
+msgstr "La pièce d'identité présentée par le gagnant est obligatoire."
+
+#: apps/accounting/models.py
+msgid "La somme des taux doit être égale à 100 (actuellement %(total)s)."
+msgstr "La somme des taux doit être égale à 100 (actuellement %(total)s)."
+
+#: apps/draws/physical.py
+msgid "Le procès-verbal signé est obligatoire."
+msgstr "Le procès-verbal signé est obligatoire."
+
+#: apps/draws/physical.py
+msgid "Le tirage n'a pas encore eu lieu."
+msgstr "Le tirage n'a pas encore eu lieu."
+
+#: templates/admin/draws/physical_results.html
+msgid "Lien de la vidéo"
+msgstr "Lien de la vidéo"
+
+#: templates/admin/draws/physical_results.html
+msgid "Méthode"
+msgstr "Méthode"
+
+#: apps/draws/physical.py
+msgid "National"
+msgstr "National"
+
+#: apps/prizes/admin.py
+msgid "Numéro de la pièce"
+msgstr "Numéro de la pièce"
+
+#: templates/admin/draws/physical_results.html
+msgid "Numéros tirés, dans l'ordre"
+msgstr "Numéros tirés, dans l'ordre"
+
+#: templates/draws/detail.html
+msgid "Numéros tirés, dans l'ordre (barrés : écartés)"
+msgstr "Numéros tirés, dans l'ordre (barrés : écartés)"
+
+#: templates/admin/draws/physical_results.html
+msgid "Observations"
+msgstr "Observations"
+
+#: apps/draws/models.py
+msgid "Par pool : liste ordonnée de {number, accepted, reason}."
+msgstr "Par pool : liste ordonnée de {number, accepted, reason}."
+
+#: apps/prizes/models.py
+msgid "Permis de conduire"
+msgstr "Permis de conduire"
+
+#: templates/draws/detail.html
+msgid "Procès-verbal signé"
+msgstr "Procès-verbal signé"
+
+#: templates/admin/draws/physical_results.html
+msgid "Procès-verbal signé (PDF ou photo)"
+msgstr "Procès-verbal signé (PDF ou photo)"
+
+#: apps/prizes/models.py
+msgid "Remis au gagnant"
+msgstr "Remis au gagnant"
+
+#: apps/draws/admin.py templates/admin/draws/physical_results.html
+msgid "Résultats du tirage physique"
+msgstr "Résultats du tirage physique"
+
+#: apps/draws/physical.py
+msgid "Résultats du tirage physique saisis."
+msgstr "Résultats du tirage physique saisis."
+
+#: apps/draws/admin.py
+msgid ""
+"Saisie enregistrée : un second administrateur doit maintenant la valider."
+msgstr ""
+"Saisie enregistrée : un second administrateur doit maintenant la valider."
+
+#: apps/draws/admin.py
+msgid "Saisir les numéros tirés"
+msgstr "Saisir les numéros tirés"
+
+#: apps/draws/physical.py
+msgid "Saisissez uniquement des numéros séparés par des virgules."
+msgstr "Saisissez uniquement des numéros séparés par des virgules."
+
+#: templates/admin/draws/physical_results.html
+msgid ""
+"Saisissez, pour chaque pool, <strong>tous</strong> les numéros tirés dans "
+"l'ordre, y compris ceux qui ont été écartés. Un second administrateur devra "
+"valider la saisie avant publication."
+msgstr ""
+"Saisissez, pour chaque pool, <strong>tous</strong> les numéros tirés dans "
+"l'ordre, y compris ceux qui ont été écartés. Un second administrateur devra "
+"valider la saisie avant publication."
+
+#: templates/draws/detail.html
+msgid "Tirage en direct"
+msgstr "Tirage en direct"
+
+#: templates/admin/draws/physical_results.html
+msgid "Témoins"
+msgstr "Témoins"
+
+#: templates/admin/draws/physical_results.html
+msgid ""
+"Une saisie attend la validation d'un second administrateur (menu « "
+"Validations à deux »)."
+msgstr ""
+"Une saisie attend la validation d'un second administrateur (menu « "
+"Validations à deux »)."
+
+#: templates/draws/detail.html
+msgid "Vidéo du tirage"
+msgstr "Vidéo du tirage"
+
+#: templates/draws/detail.html
+msgid "Vidéo du tirage (fichier)"
+msgstr "Vidéo du tirage (fichier)"
+
+#: apps/draws/physical.py
+msgid "au-delà du nombre de gagnants"
+msgstr "au-delà du nombre de gagnants"
+
+#: apps/prizes/models.py
+msgid "banque"
+msgstr "banque"
+
+#: apps/prizes/models.py
+msgid "chèque de gain"
+msgstr "chèque de gain"
+
+#: apps/prizes/models.py
+msgid "chèques de gains"
+msgstr "chèques de gains"
+
+#: apps/draws/physical.py
+msgid "déjà sorti"
+msgstr "déjà sorti"
+
+#: apps/draws/models.py
+msgid "fichier vidéo"
+msgstr "fichier vidéo"
+
+#: apps/draws/physical.py
+msgid "joueur déjà gagnant"
+msgstr "joueur déjà gagnant"
+
+#: apps/draws/models.py
+msgid "lien de la vidéo"
+msgstr "lien de la vidéo"
+
+#: apps/draws/physical.py
+msgid "numéro 0"
+msgstr "numéro 0"
+
+#: apps/prizes/models.py
+msgid "numéro du chèque"
+msgstr "numéro du chèque"
+
+#: apps/draws/models.py
+msgid "numéros gagnants retenus"
+msgstr "numéros gagnants retenus"
+
+#: apps/draws/models.py
+msgid "numéros tirés"
+msgstr "numéros tirés"
+
+#: apps/draws/models.py
+msgid "observations"
+msgstr "observations"
+
+#: apps/prizes/models.py
+msgid "photo ou signature de remise"
+msgstr "photo ou signature de remise"
+
+#: apps/prizes/models.py
+msgid "pièce présentée"
+msgstr "pièce présentée"
+
+#: apps/draws/models.py
+msgid "procès-verbal publié"
+msgstr "procès-verbal publié"
+
+#: apps/draws/models.py
+msgid "procès-verbal signé"
+msgstr "procès-verbal signé"
+
+#: apps/prizes/models.py
+msgid "remis le"
+msgstr "remis le"
+
+#: apps/prizes/models.py
+msgid "remis par"
+msgstr "remis par"
+
+#: apps/draws/models.py
+msgid "saisi le"
+msgstr "saisi le"
+
+#: apps/draws/models.py
+msgid "saisi par"
+msgstr "saisi par"
+
+#: apps/draws/models.py
+msgid "saisie de tirage physique"
+msgstr "saisie de tirage physique"
+
+#: apps/draws/models.py
+msgid "saisies de tirages physiques"
+msgstr "saisies de tirages physiques"
+
+#: apps/draws/physical.py
+msgid "supérieur au nombre de billets"
+msgstr "supérieur au nombre de billets"
+
+#: apps/draws/models.py
+msgid "validé le"
+msgstr "validé le"
+
+#: apps/prizes/models.py
+msgid "Émis, à remettre"
+msgstr "Émis, à remettre"
+
+#: apps/prizes/models.py
+msgid "émis le"
+msgstr "émis le"
+
+#: apps/prizes/models.py
+msgid "émis par"
+msgstr "émis par"
+
+#: apps/prizes/admin.py
+msgid ""
+"Je confirme avoir vérifié la pièce d'identité du gagnant et lui avoir remis "
+"le chèque."
+msgstr ""
+"Je confirme avoir vérifié la pièce d'identité du gagnant et lui avoir remis "
+"le chèque."
+
+#: apps/prizes/services.py
+msgid "Seul un gain déclaré, non encore payé, peut recevoir un chèque."
+msgstr "Seul un gain déclaré, non encore payé, peut recevoir un chèque."
+
+#: apps/draws/physical.py
+msgid "Une saisie attend déjà la validation d'un second administrateur."
+msgstr "Une saisie attend déjà la validation d'un second administrateur."

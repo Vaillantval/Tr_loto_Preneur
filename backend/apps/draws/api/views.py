@@ -102,6 +102,10 @@ class DrawProofView(APIView):
     @extend_schema(responses={200: dict})
     def get(self, request, public_id):
         draw = _public_draw(public_id)
+        if draw.status == Draw.Status.PUBLISHED and hasattr(draw, "physical_record"):
+            from apps.draws.physical import physical_proof
+
+            return Response(physical_proof(draw, request))
         if (
             draw.status == Draw.Status.PUBLISHED
             and hasattr(draw, "result")

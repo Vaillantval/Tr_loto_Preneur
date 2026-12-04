@@ -1,8 +1,14 @@
 # Lot 5 — Fonds LotoPreneur, sponsors et impact
 
 ## Contexte
-Lots 0–4 livrés (le compte `fund` du registre est alimenté par la ventilation, les gains expirés
-et les restes d'arrondi ; `FundTopUp` et `Approval` existent). Référence : cahier des charges §7.
+Lots 0–4 livrés. Le Fonds est déjà alimenté dans le registre, par sous-compte
+`fund:<code département>` ou `fund:national` (`apps.accounting.services.fund_account`) : part
+des ventes, restes d'arrondi des gains, gains expirés. Double validation générique :
+`apps.audit.approvals` (`@register`, `request_approval`, `approve`). Retraits PlopPlop : le
+modèle `Withdrawal` a un champ `purpose` (« fund » pour les décaissements) et passe par la file
+`withdrawals` ; créer un service dédié qui débite le sous-compte du Fonds au lieu d'un wallet
+joueur. `FundTopUp` n'existe pas encore : à créer dans `apps/accounting` (le compte
+`operator_contributions` sert déjà de contrepartie aux compléments de provision). Référence : cahier des charges §7.
 
 ## Objectif
 Le Fonds est piloté de bout en bout : appels à projets ouverts à tous, éligibilité configurable,
