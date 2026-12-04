@@ -1,0 +1,20 @@
+{% load i18n %}{% get_current_language as LANGUAGE_CODE %}
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="{% url 'core:home' %}">
+      {% if site.logo %}<img src="{{ site.logo.url }}" alt="{{ site.name }}" height="40">{% else %}{{ site.name }}{% endif %}
+    </a>
+    <nav class="menu">
+      {% for link in header_links %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}
+    </nav>
+    <form class="lang" action="{% url 'set_language' %}" method="post">{% csrf_token %}
+      <input name="next" type="hidden" value="{{ request.path }}">
+      <select name="language" onchange="this.form.submit()" aria-label="{% translate 'Langue' %}">
+        {% for code, name in site_languages %}
+          <option value="{{ code }}"{% if code == LANGUAGE_CODE %} selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+      </select>
+    </form>
+  </div>
+  {% if site.header_text %}<div class="header-text">{{ site.header_text }}</div>{% endif %}
+</header>

@@ -1,0 +1,18 @@
+{% load static i18n %}<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site.name }}{% endblock %}</title>
+  {% if site.favicon %}<link rel="icon" href="{{ site.favicon.url }}">{% endif %}
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <style>:root { --primary: {{ site.primary_color }}; --secondary: {{ site.secondary_color }}; }</style>
+</head>
+<body>
+  {% if is_demo %}{% include "partials/demo_banner.html" %}{% endif %}
+  {% include "partials/header.html" %}
+  <main class="container">{% block content %}{% endblock %}</main>
+  {% include "partials/footer.html" %}
+</body>
+</html>

@@ -1,0 +1,22 @@
+{% load i18n %}
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <strong>{{ site.name }}</strong>
+      {% if site.tagline %}<p>{{ site.tagline }}</p>{% endif %}
+      {% if site.footer_text %}<p>{{ site.footer_text|linebreaksbr }}</p>{% endif %}
+    </div>
+    <div>
+      {% if site.address %}<p>{{ site.address }}</p>{% endif %}
+      {% if site.phone %}<p>{{ site.phone }}</p>{% endif %}
+      {% if site.email %}<p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>{% endif %}
+    </div>
+    <nav>
+      {% for link in footer_links %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}
+    </nav>
+  </div>
+  <div class="container legal">
+    <span>{% translate "Réservé aux 18 ans et plus. Jouez de façon responsable." %}</span>
+    {% if site.legal_entity %}<span>© {% now "Y" %} {{ site.legal_entity }}{% if site.license_number %} · {% translate "Licence" %} {{ site.license_number }}{% endif %}</span>{% endif %}
+  </div>
+</footer>

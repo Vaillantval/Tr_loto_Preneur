@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Django
+backend/.env
+backend/staticfiles/
+backend/media/
+backend/private_media/
+celerybeat-schedule*
+
+# Flutter (mobile/)
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins*
+mobile/android/key.properties
+*.jks
+*.keystore
+
+# Divers
+.DS_Store
+.idea/
+.vscode/
+*.log

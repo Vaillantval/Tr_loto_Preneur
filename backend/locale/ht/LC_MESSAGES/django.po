@@ -1,0 +1,30 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: LotoPreneur\n"
+"Language: ht\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "DÉMO — argent fictif, aucun paiement réel"
+msgstr "DEMO — lajan fiktif, pa gen okenn vrè peman"
+
+msgid "Langue"
+msgstr "Lang"
+
+msgid "Réservé aux 18 ans et plus. Jouez de façon responsable."
+msgstr "Se pou moun 18 an oswa plis sèlman. Jwe ak responsablite."
+
+msgid "Licence"
+msgstr "Lisans"
+
+msgid "Les prochains tirages apparaîtront ici."
+msgstr "Pwochen tiraj yo ap parèt la a."
+
+msgid "Version"
+msgstr "Vèsyon"
+
+msgid "Numéro de téléphone haïtien invalide (format 509XXXXXXXX)."
+msgstr "Nimewo telefòn ayisyen an pa bon (fòma 509XXXXXXXX)."
