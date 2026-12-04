@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load i18n lotopreneur %}
+{% block title %}{{ page.title }} · {{ site.name }}{% endblock %}
+{% block content %}
+<article class="page">
+  <h1>{{ page.title }}</h1>
+  {% if page.is_versioned and page.current_version %}<p class="muted">{% translate "Version" %} {{ page.current_version }}</p>{% endif %}
+  {{ page.body|markdown }}
+</article>
+{% endblock %}

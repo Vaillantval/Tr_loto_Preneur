@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<section class="hero">
+  <h1>{{ site.name }}</h1>
+  {% if site.tagline %}<p class="lead">{{ site.tagline }}</p>{% endif %}
+  <p>{% translate "Les prochains tirages apparaîtront ici." %}</p>
+</section>
+{% endblock %}
