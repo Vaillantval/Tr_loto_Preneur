@@ -8,4 +8,5 @@ urlpatterns = [
     path("", include("apps.kyc.api.urls")),
     path("", include("apps.wallet.api.urls")),
     path("", include("apps.payments.api.urls")),
+    path("", include("apps.draws.api.urls")),
 ]

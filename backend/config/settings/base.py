@@ -43,6 +43,9 @@ INSTALLED_APPS = [
     "apps.kyc",
     "apps.wallet",
     "apps.payments",
+    "apps.accounting",
+    "apps.draws",
+    "apps.prizes",
 ]
 
 MIDDLEWARE = [
@@ -142,6 +145,15 @@ DEPOSIT_EXPIRY_HOURS = 24
 # PlopPlop impose 120 s entre deux retraits depuis la même IP : marge de 5 s
 WITHDRAWAL_COOLDOWN_SECONDS = env.int("WITHDRAWAL_COOLDOWN_SECONDS", default=125)
 WITHDRAWAL_MAX_ATTEMPTS = 5
+
+# Aléa public drand, réseau quicknet (https://drand.love)
+DRAND_URLS = env.list(
+    "DRAND_URLS", default=["https://api.drand.sh", "https://drand.cloudflare.com"]
+)
+DRAND_CHAIN_HASH = "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971"
+DRAND_GENESIS_TIME = 1692803367
+DRAND_PERIOD = 3
+DRAND_ALERT_AFTER_MINUTES = 15
 
 # Âge minimum pour jouer
 MINIMUM_AGE = 18
@@ -263,6 +275,14 @@ SPECTACULAR_SETTINGS = {
     "ENUM_NAME_OVERRIDES": {
         "DepositMethodEnum": "apps.payments.models.Deposit.Method",
         "WithdrawalMethodEnum": "apps.payments.models.WITHDRAWAL_METHOD_CHOICES",
+        "DepositStatusEnum": "apps.payments.models.Deposit.Status",
+        "WithdrawalStatusEnum": "apps.payments.models.Withdrawal.Status",
+        "DrawStatusEnum": "apps.draws.models.Draw.Status",
+        "PoolStatusEnum": "apps.draws.models.DrawPool.Status",
+        "OrderStatusEnum": "apps.draws.models.Order.Status",
+        "TicketStatusEnum": "apps.draws.models.Ticket.Status",
+        "PrizeStatusEnum": "apps.prizes.models.Prize.Status",
+        "KycStatusEnum": "apps.kyc.models.KYCProfile.Status",
     },
 }
 
@@ -286,6 +306,9 @@ CELERY_BEAT_SCHEDULE = {
         "schedule": 300.0,
     },
     "merchant-balance": {"task": "apps.payments.tasks.check_merchant_balance", "schedule": 3600.0},
+    "draws-tick": {"task": "apps.draws.tasks.draws_tick", "schedule": 60.0},
+    "draws-generate": {"task": "apps.draws.tasks.generate_upcoming_draws", "schedule": 3600.0},
+    "prizes-expire": {"task": "apps.prizes.tasks.expire_unclaimed_prizes", "schedule": 24 * 3600.0},
     "purge-idempotency": {"task": "apps.core.tasks.purge_idempotency_keys", "schedule": 6 * 3600.0},
 }
 # Les retraits passent par une file dédiée, consommée par un worker à concurrence 1.

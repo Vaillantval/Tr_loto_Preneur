@@ -42,7 +42,12 @@ def health(request):
 
 
 def home(request):
-    return render(request, "core/home.html")
+    from apps.draws.models import Draw
+
+    upcoming = Draw.objects.filter(status__in=[Draw.Status.SCHEDULED, Draw.Status.OPEN]).order_by(
+        "draw_at"
+    )[:5]
+    return render(request, "core/home.html", {"upcoming": upcoming})
 
 
 def page_detail(request, slug):

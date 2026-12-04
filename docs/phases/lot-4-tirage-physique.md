@@ -1,7 +1,13 @@
 # Lot 4 — Tirage physique en direct et paiement par chèque
 
 ## Contexte
-Lot 3 livré (tirages en ligne, clôture commune, snapshots, `Approval`, gains). Référence : cahier
+Lot 3 livré. Déjà en place : champs du tirage physique sur `Draw` (`location`,
+`broadcast_url`, `witnesses`, `physical_method`), clôture commune (`close_sales` : numéros
+d'ordre, `DrawSnapshot` CSV + SHA-256 + PDF), statut `pending_validation`, double validation
+générique (`apps.audit.approvals` : `@register("…")`, `request_approval`, `approve`),
+`prizes.services.award_pool(draw, pool, tickets, total, credit=False)` qui crée des gains
+« déclarés », et `expire_unclaimed()` (gains déclarés expirés → Fonds du département).
+Un tirage physique clôturé reste à l'état `closed` : rien ne le tire automatiquement. Référence : cahier
 des charges §5.3 et §4 (`PhysicalDrawRecord`, `PrizeCheque`).
 
 ## Objectif

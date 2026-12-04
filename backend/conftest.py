@@ -52,15 +52,14 @@ def make_player(db):
 
     def factory(phone=None, password="Secret-pass-2026", **extra):
         phone = phone or f"509{next(_phones)}"
-        user = User.objects.create_user(
-            phone,
-            password,
-            first_name="Jean",
-            last_name="Baptiste",
-            date_of_birth=date(1990, 5, 17),
-            department=Department.objects.get(code="OUE"),
-            **extra,
-        )
+        values = {
+            "first_name": "Jean",
+            "last_name": "Baptiste",
+            "date_of_birth": date(1990, 5, 17),
+            "department": Department.objects.get(code="OUE"),
+        }
+        values.update(extra)
+        user = User.objects.create_user(phone, password, **values)
         user.groups.add(Group.objects.get(name="player"))
         get_or_create_wallet(user)
         return user

@@ -88,6 +88,22 @@ Toute modification est journalisée avec l'ancienne et la nouvelle valeur.
 
 En mode départemental, une même personne ne peut gagner que dans un seul département par tirage.
 
+Choix d'implémentation (lot 3), modifiables par tirage :
+
+- **Département du billet** (`department_choice`) : département de résidence du joueur (par
+  défaut, limite la concentration des joueurs sur les départements à faible participation) ou
+  libre choix.
+- **Un seul gain par joueur et par tirage** (`one_prize_per_player`, activé par défaut) : appliqué
+  aussi au sein d'un même pool.
+- **Regroupement national** : le pool national créé reprend la somme des gagnants et des gains
+  fixes des pools regroupés.
+- **Report** : les billets passent au prochain tirage *ouvert* du même modèle ; s'il n'y en a
+  pas, la décision est refusée.
+- **Gain fixe garanti** : si la provision pour gains ne suffit pas, l'écart est complété par une
+  écriture « apports de l'opérateur ».
+- **Gain en pourcentage** : la part « prix » de la ventilation est égale au pourcentage du tirage ;
+  les autres postes se partagent le reste au prorata de la règle de répartition.
+
 ## 4. Modèle de données
 
 13 apps Django ; montants en `Decimal(14,2)` HTG, identifiants publics en UUID, `created_at` / `updated_at` sur chaque table métier.

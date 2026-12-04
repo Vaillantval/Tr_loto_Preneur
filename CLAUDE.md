@@ -63,6 +63,12 @@ celery -A config worker -B -l info -Q default,withdrawals  # worker + beat en lo
     125 s minimum) ; un retrait au résultat incertain n'est jamais renvoyé sans vérification.
     Les endpoints qui créent de l'argent ou des billets utilisent `@idempotent`
     (`apps/core/api/idempotency.py`).
+13. **Tirages** : transitions uniquement via `apps.draws.services` (jamais en changeant
+    `status` à la main). `apps/draws/engine.py` ne dépend que de la bibliothèque standard et
+    son vecteur de test figé (`test_frozen_vector`) ne doit jamais changer : un tirage publié
+    doit rester vérifiable par `scripts/verify_draw.py`.
+14. **Double validation** : `apps.audit.approvals` (`@register`, `request_approval`,
+    `approve`, `reject`) ; le valideur doit être un autre administrateur.
 
 ## Conventions
 

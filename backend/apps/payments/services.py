@@ -133,6 +133,10 @@ def confirm_deposit(deposit: Deposit) -> Deposit:
                 deposit.provider_reference = status.provider_reference
                 fields += ["ledger_entry", "status", "confirmed_at", "provider_reference"]
         deposit.save(update_fields=fields)
+    if deposit.status == Deposit.Status.CONFIRMED and deposit.order_id:
+        from apps.draws.services import on_deposit_confirmed
+
+        on_deposit_confirmed(deposit)
     return deposit
 
 

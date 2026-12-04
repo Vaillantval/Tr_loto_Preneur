@@ -84,3 +84,16 @@ d'authentification. En démo, `SMS_PROVIDER` est forcé sur `console` : le code 
 Les frais de retrait estimés se règlent dans le back-office (« Règles de frais de retrait ») ;
 les frais réels renvoyés par PlopPlop remplacent l'estimation au règlement. En démo, un retrait
 vers un numéro qui se termine par `0000` échoue volontairement.
+
+## Vérifier un tirage en ligne
+
+Chaque tirage publié expose sa preuve sur `/api/v1/draws/<id>/proof/`. Le script autonome
+`backend/scripts/verify_draw.py` (bibliothèque standard Python uniquement) refait tout le calcul :
+
+```bash
+python backend/scripts/verify_draw.py https://<domaine>/api/v1/draws/<id>/proof/ --drand
+```
+
+La répartition des recettes livrée par défaut (50 % prix, 25 % Fonds, 10 % taxes,
+10 % exploitation, 5 % réserve) est **provisoire** : créez la règle définitive dans le
+back-office (« Règles de répartition des recettes ») avant la mise en production.
