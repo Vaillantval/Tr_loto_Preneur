@@ -98,3 +98,50 @@ class AuditLog(models.Model):
 
     def delete(self, *args, **kwargs):
         raise AppendOnlyError("Le journal d'audit ne peut pas être supprimé.")
+
+
+class Approval(models.Model):
+    """Action sensible soumise à double validation : demandée par un admin, approuvée par un
+    autre. L'action est exécutée par le gestionnaire enregistré pour `action`
+    (voir `apps.audit.approvals`)."""
+
+    class Status(models.TextChoices):
+        PENDING = "pending", _("En attente de validation")
+        APPROVED = "approved", _("Approuvée et exécutée")
+        REJECTED = "rejected", _("Rejetée")
+        FAILED = "failed", _("Échec à l'exécution")
+
+    action = models.CharField(_("action"), max_length=100, db_index=True)
+    object_type = models.CharField(_("type d'objet"), max_length=100)
+    object_id = models.CharField(_("identifiant"), max_length=64)
+    object_repr = models.CharField(_("objet"), max_length=255, blank=True)
+    payload = models.JSONField(_("paramètres"), default=dict, blank=True)
+    reason = models.TextField(_("motif"))
+    status = models.CharField(
+        _("statut"), max_length=10, choices=Status.choices, default=Status.PENDING, db_index=True
+    )
+    requested_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="+",
+        verbose_name=_("demandé par"),
+    )
+    decided_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("décidé par"),
+    )
+    decision_note = models.TextField(_("note de décision"), blank=True)
+    requested_at = models.DateTimeField(auto_now_add=True)
+    decided_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-requested_at"]
+        verbose_name = _("validation à deux")
+        verbose_name_plural = _("validations à deux")
+
+    def __str__(self):
+        return f"{self.action} — {self.object_repr} ({self.get_status_display()})"

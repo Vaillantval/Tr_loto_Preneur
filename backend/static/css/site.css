@@ -22,3 +22,8 @@ main.container { padding-top: 32px; padding-bottom: 48px; min-height: 60vh; }
 .footer-grid nav { display: flex; flex-direction: column; gap: 6px; }
 .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
          border-top: 1px solid #3a4045; margin-top: 24px; padding-top: 12px; font-size: .85rem; }
+.card { background: #fff; padding: 16px 20px; border-radius: 8px; margin-bottom: 12px; }
+.card h2 { margin: 0 0 6px; font-size: 1.2rem; }
+.mono code, code { font-size: .8rem; word-break: break-all; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid #ddd; padding: 6px 8px; text-align: left; }

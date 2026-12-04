@@ -47,7 +47,7 @@ msgstr "Ticket purchase"
 
 #: apps/wallet/models.py
 msgid "Actif"
-msgstr ""
+msgstr "Active"
 
 #: apps/wallet/models.py
 msgid "Ajustement"
@@ -1332,3 +1332,839 @@ msgstr "%(amount)s HTG were added to your LotoWallet."
 #: templates/payments/demo_checkout.html
 msgid "Montant : %(amount)s HTG"
 msgstr "Amount: %(amount)s HTG"
+
+#: apps/draws/services.py
+msgid "Acceptez la dernière version des conditions et du règlement."
+msgstr "Accept the latest terms and game rules."
+
+#: apps/audit/approvals.py
+msgid "Action réservée aux administrateurs."
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Annuler et rembourser"
+msgstr "Cancel and refund"
+
+#: apps/draws/admin.py
+msgid "Appliquer les décisions de seuil (colonne « décision »)"
+msgstr ""
+
+#: apps/audit/admin.py
+msgid "Approuver (vous devez être un autre administrateur)"
+msgstr ""
+
+#: apps/audit/models.py
+msgid "Approuvée et exécutée"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Au choix du joueur"
+msgstr "Player's choice"
+
+#: templates/draws/list.html
+msgid "Aucun résultat publié."
+msgstr "No results published."
+
+#: templates/draws/list.html
+msgid "Aucun tirage programmé pour le moment."
+msgstr "No draw scheduled for now."
+
+#: apps/draws/services.py
+msgid "Aucun tirage suivant ouvert pour reporter les billets."
+msgstr ""
+
+#: apps/draws/services.py
+msgid "Aucune décision n'est attendue."
+msgstr ""
+
+#: apps/accounting/models.py
+msgid "Aucune règle de répartition des recettes en vigueur."
+msgstr ""
+
+#: templates/draws/detail.html templates/draws/list.html
+msgid "Billet"
+msgstr "Ticket"
+
+#: apps/draws/admin.py
+msgid "Billets"
+msgstr ""
+
+#: apps/draws/admin.py
+msgid "Billets et gains"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Brouillon"
+msgstr "Draft"
+
+#: apps/draws/admin.py
+msgid "Calendrier"
+msgstr ""
+
+#: apps/draws/admin.py
+msgid "Calendrier (heure de Port-au-Prince)"
+msgstr ""
+
+#: apps/draws/services.py
+msgid "Ce département ne participe pas à ce tirage."
+msgstr "This department is not part of this draw."
+
+#: apps/draws/services.py
+msgid "Ce tirage ne peut pas être tiré maintenant."
+msgstr ""
+
+#: apps/draws/services.py
+msgid "Ce tirage ne peut plus être annulé."
+msgstr ""
+
+#: apps/audit/approvals.py
+msgid "Cette demande a déjà été traitée."
+msgstr ""
+
+#: apps/draws/services.py
+msgid "Choisissez un département."
+msgstr "Choose a department."
+
+#: apps/prizes/models.py
+msgid "Chèque remis"
+msgstr "Cheque handed over"
+
+#: apps/prizes/models.py
+msgid "Chèque émis"
+msgstr "Cheque issued"
+
+#: templates/draws/detail.html
+msgid "Clôture des ventes"
+msgstr "Sales close"
+
+#: apps/draws/models.py
+msgid "Configuration figée : %(fields)s ne peut plus être modifié."
+msgstr ""
+
+#: apps/prizes/models.py
+msgid "Crédité au LotoWallet"
+msgstr "Credited to LotoWallet"
+
+#: templates/draws/detail.html
+msgid "Diffusion en direct"
+msgstr "Live broadcast"
+
+#: apps/draws/models.py
+msgid "Dimanche"
+msgstr ""
+
+#: apps/draws/services.py
+msgid "Décision invalide."
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Décision requise (seuil)"
+msgstr "Decision required (threshold)"
+
+#: apps/prizes/models.py
+msgid "Déclaré"
+msgstr "Declared"
+
+#: apps/draws/models.py
+msgid "Département de résidence du joueur"
+msgstr "Player's home department"
+
+#: apps/draws/models.py
+msgid "Départemental (un sous-tirage par département)"
+msgstr "Departmental (one draw per department)"
+
+#: templates/draws/detail.html
+msgid "Empreinte des règles"
+msgstr "Rules fingerprint"
+
+#: apps/audit/models.py
+msgid "En attente de validation"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "En ligne, automatique et vérifiable"
+msgstr "Online, automatic and verifiable"
+
+#: templates/draws/detail.html
+msgid "Engagement sur la graine"
+msgstr "Seed commitment"
+
+#: apps/prizes/models.py
+msgid "Expiré (versé au Fonds)"
+msgstr "Expired (paid into the Fund)"
+
+#: apps/accounting/models.py
+msgid "Fonds LotoPreneur (%)"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Gagnant"
+msgstr "Winner"
+
+#: templates/draws/detail.html
+msgid "Gagnants"
+msgstr "Winners"
+
+#: apps/draws/models.py
+msgid "Indiquez le lieu du tirage physique."
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Indiquez le montant du gain fixe."
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Indiquez le pourcentage des ventes."
+msgstr ""
+
+#: apps/draws/services.py
+msgid "Indiquez votre département de résidence dans votre profil."
+msgstr "Set your home department in your profile."
+
+#: apps/draws/models.py
+msgid "Jeudi"
+msgstr ""
+
+#: apps/audit/approvals.py
+msgid "La validation doit être faite par un autre administrateur."
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Le regroupement national n'a de sens qu'en mode départemental."
+msgstr ""
+
+#: apps/draws/services.py
+msgid "Le tirage n'est pas programmé."
+msgstr ""
+
+#: apps/draws/api/views.py
+msgid "Les résultats ne sont pas encore publiés."
+msgstr "Results are not published yet."
+
+#: apps/draws/services.py
+msgid "Les ventes de ce tirage sont fermées."
+msgstr "Sales for this draw are closed."
+
+#: apps/draws/services.py
+msgid "Les ventes ne sont pas ouvertes."
+msgstr ""
+
+#: templates/draws/detail.html
+msgid "Lieu"
+msgstr "Location"
+
+#: apps/draws/services.py
+msgid "Limite de %(max)s billets par joueur atteinte."
+msgstr "Limit of %(max)s tickets per player reached."
+
+#: apps/draws/models.py
+msgid "Lundi"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Maintenir le tirage"
+msgstr "Keep the draw"
+
+#: apps/draws/models.py
+msgid "Mardi"
+msgstr ""
+
+#: apps/payments/admin.py
+msgid "Marquer échoué après vérification chez PlopPlop (fonds débloqués)"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Mercredi"
+msgstr ""
+
+#: apps/draws/admin.py
+msgid "Mode"
+msgstr ""
+
+#: apps/draws/services.py
+msgid "Mode d'annulation invalide."
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Montant fixe"
+msgstr "Fixed amount"
+
+#: apps/draws/admin.py
+msgid "Motif"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "National (lieu du joueur ignoré)"
+msgstr "National"
+
+#: apps/draws/models.py
+msgid "Non gagnant"
+msgstr "Not a winner"
+
+#: apps/draws/models.py
+msgid "Ordre attendu : ouverture < clôture ≤ tirage."
+msgstr ""
+
+#: templates/draws/detail.html
+msgid "Ouverture des ventes"
+msgstr "Sales open"
+
+#: apps/draws/admin.py
+msgid "Ouvrir les ventes maintenant"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Par département en mode départemental, total en mode national."
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Payée"
+msgstr "Paid"
+
+#: apps/draws/models.py
+msgid "Physique, en direct"
+msgstr "Physical, live"
+
+#: templates/draws/detail.html
+msgid "Pool"
+msgstr "Pool"
+
+#: apps/draws/models.py
+msgid "Pourcentage des ventes"
+msgstr "Percentage of sales"
+
+#: templates/draws/detail.html
+msgid "Prix du billet"
+msgstr "Ticket price"
+
+#: templates/draws/list.html
+msgid "Prochains tirages"
+msgstr "Upcoming draws"
+
+#: apps/draws/admin.py
+msgid "Programmer (brouillon → programmé)"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Programmé"
+msgstr "Scheduled"
+
+#: apps/draws/services.py
+msgid "Quantité invalide."
+msgstr "Invalid quantity."
+
+#: apps/draws/models.py
+msgid "Regrouper dans un pool national"
+msgstr "Merge into a national pool"
+
+#: apps/draws/models.py
+msgid "Regroupé"
+msgstr "Merged"
+
+#: apps/audit/admin.py
+msgid "Rejeter"
+msgstr ""
+
+#: apps/audit/admin.py
+msgid "Rejeté depuis l'admin."
+msgstr ""
+
+#: apps/audit/models.py
+msgid "Rejetée"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Remboursement au LotoWallet"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Remboursé"
+msgstr "Refunded"
+
+#: apps/draws/models.py
+msgid "Remboursée"
+msgstr "Refunded"
+
+#: apps/draws/models.py
+msgid "Report au tirage suivant"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Reporter les billets au tirage suivant"
+msgstr "Carry tickets over to the next draw"
+
+#: apps/draws/models.py
+msgid "Reporté"
+msgstr "Carried over"
+
+#: templates/draws/detail.html
+msgid "Round drand annoncé"
+msgstr "Announced drand round"
+
+#: templates/draws/list.html
+msgid "Résultats"
+msgstr "Results"
+
+#: apps/draws/models.py
+msgid "Résultats en attente de validation"
+msgstr "Results awaiting validation"
+
+#: apps/draws/models.py
+msgid "Résultats publiés"
+msgstr "Results published"
+
+#: apps/draws/models.py
+msgid "Samedi"
+msgstr ""
+
+#: apps/draws/admin.py
+msgid "Seuil minimum"
+msgstr ""
+
+#: apps/draws/services.py
+msgid "Seul un brouillon peut être programmé."
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Sous le seuil"
+msgstr "Below threshold"
+
+#: templates/draws/detail.html
+msgid "Tirage"
+msgstr "Draw"
+
+#: apps/draws/models.py
+msgid "Tirage en cours"
+msgstr "Draw in progress"
+
+#: templates/draws/list.html
+msgid "Tirage le"
+msgstr "Draw on"
+
+#: apps/draws/admin.py
+msgid "Tirage physique"
+msgstr ""
+
+#: templates/draws/list.html
+msgid "Tirages"
+msgstr "Draws"
+
+#: apps/draws/models.py
+msgid "Tiré"
+msgstr "Drawn"
+
+#: templates/core/home.html
+msgid "Tous les tirages et résultats"
+msgstr "All draws and results"
+
+#: apps/draws/admin.py templates/draws/detail.html
+msgid "Transparence"
+msgstr "Transparency"
+
+#: apps/audit/approvals.py
+msgid "Un motif est obligatoire."
+msgstr ""
+
+#: apps/audit/approvals.py
+msgid "Une demande identique attend déjà une validation."
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Valide"
+msgstr "Valid"
+
+#: apps/draws/models.py
+msgid "Vendredi"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Ventes clôturées"
+msgstr "Sales closed"
+
+#: apps/draws/models.py
+msgid "Ventes ouvertes"
+msgstr "Sales open"
+
+#: templates/draws/detail.html
+msgid "Vérifiez le tirage vous-même avec la preuve publiée"
+msgstr "Check the draw yourself with the published proof"
+
+#: apps/draws/models.py
+msgid "action par défaut si seuil non atteint"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "annulation de tirage"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "annulations de tirage"
+msgstr ""
+
+#: apps/accounting/admin.py
+msgid "annulée"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "billet"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "billets"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "billets max par joueur"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "choix du département"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "clé"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "clôture des ventes"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "clôture des ventes (minutes avant le tirage)"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "commande de billets"
+msgstr ""
+
+#: apps/payments/models.py
+msgid "commande liée"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "commandes de billets"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "configuration figée"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "date et heure du tirage"
+msgstr ""
+
+#: apps/prizes/models.py
+msgid "date limite de réclamation"
+msgstr ""
+
+#: apps/draws/admin.py
+msgid "demande d'annulation envoyée pour validation"
+msgstr ""
+
+#: apps/audit/models.py
+msgid "demandé par"
+msgstr ""
+
+#: apps/audit/models.py
+msgid "décidé par"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "décision (seuil)"
+msgstr ""
+
+#: apps/draws/admin.py
+msgid "décisions appliquées"
+msgstr ""
+
+#: apps/accounting/models.py
+msgid "détail"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "empreinte SHA-256"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "empreinte combinée des listes"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "empreinte de la configuration"
+msgstr ""
+
+#: apps/accounting/models.py
+msgid "en vigueur à partir du"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "engagement SHA-256(S)"
+msgstr ""
+
+#: apps/accounting/models.py
+msgid "exploitation (%)"
+msgstr ""
+
+#: apps/prizes/models.py
+msgid "gain"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "gain en % des ventes du pool"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "gain fixe"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "gain fixe par pool (HTG)"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "graine finale"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "graine secrète S"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "heure du tirage (Port-au-Prince)"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "huissier ou témoins"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "jour du tirage"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "lien de diffusion"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "lieu (tirage physique)"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "liste PDF"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "liste canonique (CSV)"
+msgstr ""
+
+#: apps/draws/models.py templates/draws/detail.html
+msgid "liste figée"
+msgstr "frozen list"
+
+#: apps/draws/models.py
+msgid "listes figées"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "mode de tirage"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "mode géographique"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "modèle de tirage"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "modèles de tirage"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "montant"
+msgstr ""
+
+#: apps/accounting/models.py
+msgid "montant ventilé"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "méthode du tirage physique"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "national"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "nombre de gagnants"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "nombre de gagnants par pool"
+msgstr ""
+
+#: apps/audit/models.py
+msgid "note de décision"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "numéro d'ordre"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "numéros gagnants par pool"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "ordre de traitement des pools"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "ouverture des ventes"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "ouverture des ventes (jours avant le tirage)"
+msgstr ""
+
+#: apps/audit/models.py
+msgid "paramètres"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "payé le"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "pool"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "pools"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "prix"
+msgstr ""
+
+#: apps/accounting/models.py
+msgid "prix (%)"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "prix du billet (HTG)"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "prix unitaire"
+msgstr ""
+
+#: apps/draws/admin.py
+msgid "programmé"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "publié le"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "quantité"
+msgstr ""
+
+#: apps/prizes/models.py
+msgid "rang du tirage"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "reporté depuis"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "round drand annoncé"
+msgstr ""
+
+#: apps/accounting/models.py
+msgid "règle de répartition des recettes"
+msgstr ""
+
+#: apps/accounting/models.py
+msgid "règles de répartition des recettes"
+msgstr ""
+
+#: apps/accounting/models.py
+msgid "réserve (%)"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "résultat de tirage"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "résultats de tirage"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "seuil minimum de billets par pool"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "signature drand"
+msgstr ""
+
+#: apps/accounting/models.py
+msgid "taxes (%)"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "tirage"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "tirages"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "type de gain"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "un seul gain par joueur et par tirage"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "valeur drand"
+msgstr ""
+
+#: apps/audit/models.py
+msgid "validation à deux"
+msgstr ""
+
+#: apps/audit/models.py
+msgid "validations à deux"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "ventes"
+msgstr ""
+
+#: apps/draws/admin.py
+msgid "ventes ouvertes"
+msgstr ""
+
+#: apps/accounting/models.py
+msgid "ventilation de vente"
+msgstr ""
+
+#: apps/accounting/models.py
+msgid "ventilations de ventes"
+msgstr ""
+
+#: apps/audit/models.py
+msgid "Échec à l'exécution"
+msgstr ""
+
+#: apps/draws/models.py
+msgid "Échouée"
+msgstr "Failed"

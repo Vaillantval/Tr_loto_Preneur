@@ -46,6 +46,14 @@ class Deposit(models.Model):
     ledger_entry = models.OneToOneField(
         LedgerEntry, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
     )
+    order = models.ForeignKey(
+        "draws.Order",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="deposits",
+        verbose_name=_("commande liée"),
+    )
     metadata = models.JSONField(default=dict, blank=True)
     last_checked_at = models.DateTimeField(_("dernière vérification"), null=True, blank=True)
     confirmed_at = models.DateTimeField(_("confirmé le"), null=True, blank=True)
