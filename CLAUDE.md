@@ -94,6 +94,12 @@ celery -A config worker -B -l info -Q default,withdrawals  # worker + beat en lo
 - Tests pytest à côté du code (fixtures `player`, `make_player`, `auth_client`, `superuser` dans
   `conftest.py`) ; tests transactionnels avec `serialized_rollback=True` ; couverture ≥ 85 % (CI) et ≥ 95 % visée sur wallet, payments,
   draws, prizes, accounting. Les appels HTTP externes sont simulés dans les tests.
+- Fichiers déposés : toujours un validateur de `apps.core.uploads` (`validate_document`,
+  `validate_image`, `validate_video` : extension **et** signature du contenu), y compris dans les
+  serializers DRF (le validateur du modèle n'y est pas appelé) ; documents sensibles dans le
+  stockage `private` (bucket `R2_PRIVATE_BUCKET_NAME`, jamais public).
+- Recette, charge et mise en production : `docs/recette.md`, `backend/loadtest/`,
+  `docs/mise-en-production.md`, `docs/guide-administrateur.md`.
 - Ruff (ligne 100). Noms de code en anglais, textes utilisateur et commentaires en français.
 - Une migration de données pour tout référentiel ; jamais de modification d'une migration publiée.
 - Commits et PR en français, petits et thématiques ; une branche par lot (`lot-N-<sujet>`),
