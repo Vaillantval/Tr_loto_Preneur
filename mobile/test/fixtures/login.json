@@ -1,0 +1,27 @@
+{
+ "status": 200,
+ "body": {
+  "user": {
+   "id": "f41f7139-a432-4335-8ab5-237af28a402c",
+   "phone_number": "50937123456",
+   "first_name": "Wilda",
+   "last_name": "Jeanty",
+   "email": "",
+   "date_of_birth": "1995-04-12",
+   "department": "OUE",
+   "preferred_language": "fr",
+   "phone_verified": false,
+   "terms_up_to_date": true,
+   "roles": [
+    "player"
+   ],
+   "kyc_level": 0,
+   "self_excluded_until": null,
+   "date_joined": "2026-12-04T19:05:22.472415-05:00"
+  },
+  "tokens": {
+   "access": "jwt-test-token",
+   "refresh": "jwt-test-token"
+  }
+ }
+}

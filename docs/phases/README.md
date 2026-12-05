@@ -11,7 +11,7 @@ lancer un lot, vérifier que le précédent est fusionné dans `develop` et que 
 | 3 | [lot-3-tirages-en-ligne.md](lot-3-tirages-en-ligne.md) | fait |
 | 4 | [lot-4-tirage-physique.md](lot-4-tirage-physique.md) | fait |
 | 5 | [lot-5-fonds-sponsors-impact.md](lot-5-fonds-sponsors-impact.md) | fait |
-| 6 | [lot-6-app-flutter.md](lot-6-app-flutter.md) | à faire (peut démarrer après le lot 3) |
+| 6 | [lot-6-app-flutter.md](lot-6-app-flutter.md) | fait |
 | 7 | [lot-7-notifications-exploitation.md](lot-7-notifications-exploitation.md) | à faire |
 | 8 | [lot-8-recette-pilote.md](lot-8-recette-pilote.md) | à faire |
 

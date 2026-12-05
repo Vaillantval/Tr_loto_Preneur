@@ -7,7 +7,7 @@ vérité fonctionnelle. Les prompts de chaque lot sont dans `docs/phases/`.
 ## Structure
 
 - `backend/` — Django 5.2 + DRF (portail web, back-office `/gestion/`, API `/api/v1/`), Celery.
-- `mobile/` — application Flutter (créée au lot 6).
+- `mobile/` — application Flutter (lot 6) ; commandes et architecture dans `mobile/README.md`.
 - `docs/` — cahier des charges et prompts par lot.
 
 ## Commandes (depuis `backend/`)
@@ -75,6 +75,10 @@ celery -A config worker -B -l info -Q default,withdrawals  # worker + beat en lo
     validation « fund.disburse » ; les contributions de sponsors passent par
     `apps.sponsors.services.record_contribution` (banque → Fonds) ; l'impact public ne contient
     que des agrégats, jamais de donnée personnelle.
+
+16. **App mobile** : Material via `package:material_ui/material_ui.dart` (Flutter ≥ 3.47) ;
+    montants avec `Money` (centimes entiers) ; textes dans `lib/l10n/app_{fr,ht,en}.arb` puis
+    `flutter gen-l10n` ; une `Idempotency-Key` par intention du joueur.
 
 ## Conventions
 

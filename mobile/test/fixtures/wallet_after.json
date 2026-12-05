@@ -1,0 +1,11 @@
+{
+ "status": 200,
+ "body": {
+  "currency": "HTG",
+  "total": "250.00",
+  "available": "0.00",
+  "winnings": "250.00",
+  "locked": "0.00",
+  "withdrawable": "250.00"
+ }
+}

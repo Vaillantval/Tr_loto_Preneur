@@ -1,0 +1,47 @@
+{
+ "status": 200,
+ "body": {
+  "next": null,
+  "previous": null,
+  "results": [
+   {
+    "id": "51935e0b-4c3d-4cb1-ac74-f87268e0fdb3",
+    "name": "Grand tirage physique",
+    "status": "open",
+    "status_label": "Ventes ouvertes",
+    "geo_mode": "departmental",
+    "geo_mode_label": "Départemental (un sous-tirage par département)",
+    "draw_mode": "physical",
+    "draw_mode_label": "Physique, en direct",
+    "ticket_price": "25.00",
+    "prize_type": "percent",
+    "prize_amount": null,
+    "prize_percent": "50.00",
+    "winners_count": 1,
+    "sales_open_at": "2026-12-04T18:05:22.596568-05:00",
+    "sales_close_at": "2026-12-04T20:05:22.596568-05:00",
+    "draw_at": "2026-12-04T21:05:22.596568-05:00",
+    "published_at": null
+   },
+   {
+    "id": "0ec8452f-a0db-4f09-8204-81eef6f9357a",
+    "name": "Tirage du dimanche",
+    "status": "open",
+    "status_label": "Ventes ouvertes",
+    "geo_mode": "departmental",
+    "geo_mode_label": "Départemental (un sous-tirage par département)",
+    "draw_mode": "online",
+    "draw_mode_label": "En ligne, automatique et vérifiable",
+    "ticket_price": "25.00",
+    "prize_type": "percent",
+    "prize_amount": null,
+    "prize_percent": "50.00",
+    "winners_count": 1,
+    "sales_open_at": "2026-12-04T18:05:22.580765-05:00",
+    "sales_close_at": "2026-12-04T20:05:22.580765-05:00",
+    "draw_at": "2026-12-04T21:05:22.580765-05:00",
+    "published_at": null
+   }
+  ]
+ }
+}

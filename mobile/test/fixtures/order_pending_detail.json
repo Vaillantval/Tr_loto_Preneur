@@ -1,0 +1,37 @@
+{
+ "status": 200,
+ "body": {
+  "id": "0f6e598c-db88-4146-b7c1-320e0fc3857b",
+  "reference": "ORD-935AEC9F408A99AA8E64",
+  "draw": "0ec8452f-a0db-4f09-8204-81eef6f9357a",
+  "pool": "OUE",
+  "quantity": 17,
+  "unit_price": "25.00",
+  "amount": "425.00",
+  "status": "paid",
+  "status_label": "Payée",
+  "failure_reason": "",
+  "tickets": [
+   "LP-2026W49-OUE-PDRFS4",
+   "LP-2026W49-OUE-Y52HXW",
+   "LP-2026W49-OUE-M6HJA4",
+   "LP-2026W49-OUE-46P4PR",
+   "LP-2026W49-OUE-BHPRJE",
+   "LP-2026W49-OUE-BV6ZKX",
+   "LP-2026W49-OUE-97HJPS",
+   "LP-2026W49-OUE-34T2YP",
+   "LP-2026W49-OUE-SM16WV",
+   "LP-2026W49-OUE-CNJVGM",
+   "LP-2026W49-OUE-AY43JG",
+   "LP-2026W49-OUE-ZVMHGA",
+   "LP-2026W49-OUE-ZPS234",
+   "LP-2026W49-OUE-DQZYKK",
+   "LP-2026W49-OUE-W4QKCV",
+   "LP-2026W49-OUE-3CGEGK",
+   "LP-2026W49-OUE-FY2ECC"
+  ],
+  "payment": null,
+  "created_at": "2026-12-04T19:05:22.789691-05:00",
+  "paid_at": "2026-12-04T19:05:22.814535-05:00"
+ }
+}

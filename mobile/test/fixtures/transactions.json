@@ -1,0 +1,49 @@
+{
+ "status": 200,
+ "body": {
+  "next": null,
+  "previous": null,
+  "results": [
+   {
+    "id": "6dadd88c-0f62-43bd-938a-f41d9d5600fa",
+    "reference": "PRZ-LP-2026W49-OUE-W4QKCV",
+    "kind": "prize",
+    "kind_label": "Gain",
+    "description": "Gain",
+    "bucket": "winnings",
+    "amount": "250.00",
+    "created_at": "2026-12-04T19:05:23.074887-05:00"
+   },
+   {
+    "id": "b5d628ae-aae9-4219-8b5e-c3c475b7cb46",
+    "reference": "ORD-935AEC9F408A99AA8E64",
+    "kind": "purchase",
+    "kind_label": "Achat de billets",
+    "description": "Achat de billets",
+    "bucket": "available",
+    "amount": "-425.00",
+    "created_at": "2026-12-04T19:05:22.811611-05:00"
+   },
+   {
+    "id": "1250e4a7-287f-43b9-84c9-8ce68063bded",
+    "reference": "ORD-457AF0ED8AAD69BC0D57",
+    "kind": "purchase",
+    "kind_label": "Achat de billets",
+    "description": "Achat de billets",
+    "bucket": "available",
+    "amount": "-75.00",
+    "created_at": "2026-12-04T19:05:22.745920-05:00"
+   },
+   {
+    "id": "2cce9520-2513-4035-9c31-c3eb19d8928a",
+    "reference": "DEP-BA6C56BC8F4F4075B77B",
+    "kind": "deposit",
+    "kind_label": "Dépôt",
+    "description": "Dépôt",
+    "bucket": "available",
+    "amount": "500.00",
+    "created_at": "2026-12-04T19:05:22.691933-05:00"
+   }
+  ]
+ }
+}

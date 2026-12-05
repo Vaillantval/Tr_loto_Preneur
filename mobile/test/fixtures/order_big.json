@@ -1,0 +1,8 @@
+{
+ "status": 400,
+ "body": {
+  "code": "ticket_limit",
+  "message": "Limite de 20 billets par joueur atteinte.",
+  "details": null
+ }
+}
