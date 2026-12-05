@@ -3646,3 +3646,243 @@ msgstr "Kalifye"
 #: apps/fund/models.py
 msgid "Énergie"
 msgstr "Enèji"
+
+#: apps/ops/admin.py
+msgid "%(n)s alerte(s) résolue(s)."
+msgstr "%(n)s alèt rezoud."
+
+#: apps/ops/models.py
+msgid "Avertissement"
+msgstr "Avètisman"
+
+#: apps/ops/models.py
+msgid "Critique"
+msgstr "Kritik"
+
+#: apps/notifications/models.py
+msgid "Dans l'application"
+msgstr "Nan aplikasyon an"
+
+#: apps/notifications/models.py
+msgid "Email"
+msgstr "Imèl"
+
+#: apps/notifications/models.py
+msgid "Envoyée"
+msgstr "Voye"
+
+#: apps/ops/admin.py
+msgid "Marquer comme résolues"
+msgstr "Make yo rezoud"
+
+#: apps/notifications/models.py
+msgid "Non envoyée"
+msgstr "Pa voye"
+
+#: apps/notifications/models.py
+msgid "Notification push"
+msgstr "Notifikasyon push"
+
+#: apps/ops/models.py
+msgid "Réussie"
+msgstr "Reyisi"
+
+#: apps/notifications/models.py
+msgid "SMS"
+msgstr "SMS"
+
+#: apps/ops/models.py
+msgid "Supprimée (rétention)"
+msgstr "Efase (dire konsèvasyon)"
+
+#: apps/ops/models.py
+msgid "administrateurs prévenus"
+msgstr "administratè yo avèti"
+
+#: apps/ops/models.py
+msgid "alerte d'exploitation"
+msgstr "alèt eksplwatasyon"
+
+#: apps/ops/models.py
+msgid "alertes d'exploitation"
+msgstr "alèt eksplwatasyon"
+
+#: apps/notifications/models.py
+msgid "appareil (push)"
+msgstr "aparèy (push)"
+
+#: apps/notifications/models.py
+msgid "appareils (push)"
+msgstr "aparèy (push)"
+
+#: apps/notifications/models.py
+msgid "canal"
+msgstr "kanal"
+
+#: apps/ops/models.py
+msgid "contexte"
+msgstr "kontèks"
+
+#: apps/notifications/models.py
+msgid "données"
+msgstr "done"
+
+#: apps/ops/models.py
+msgid "durée (s)"
+msgstr "dire (s)"
+
+#: apps/notifications/models.py
+msgid "emails"
+msgstr "imèl"
+
+#: apps/notifications/models.py
+msgid "envoyée le"
+msgstr "voye le"
+
+#: apps/notifications/models.py
+msgid "gabarit de notification"
+msgstr "modèl notifikasyon"
+
+#: apps/notifications/models.py
+msgid "gabarits de notification"
+msgstr "modèl notifikasyon"
+
+#: apps/notifications/models.py
+msgid "identifiant FCM"
+msgstr "idantifyan FCM"
+
+#: apps/notifications/models.py
+msgid "lue le"
+msgstr "li le"
+
+#: apps/ops/models.py
+msgid "niveau"
+msgstr "nivo"
+
+#: apps/notifications/models.py
+msgid "notification"
+msgstr "notifikasyon"
+
+#: apps/notifications/models.py
+msgid "notifications"
+msgstr "notifikasyon"
+
+#: apps/notifications/models.py
+msgid "notifications push"
+msgstr "notifikasyon push"
+
+#: apps/notifications/models.py
+msgid "préférences de notification"
+msgstr "preferans notifikasyon"
+
+#: apps/ops/models.py
+msgid "résolue le"
+msgstr "rezoud le"
+
+#: apps/ops/models.py
+msgid "sauvegarde de la base"
+msgstr "sovgad baz done"
+
+#: apps/ops/models.py
+msgid "sauvegardes de la base"
+msgstr "sovgad baz done"
+
+#: apps/ops/models.py
+msgid "taille (octets)"
+msgstr "gwosè (okte)"
+
+#: apps/notifications/models.py
+msgid "titre / objet"
+msgstr "tit / sijè"
+
+#: apps/fund/services.py
+msgid ""
+"Certaines conditions ne sont pas remplies : consultez le détail dans "
+"l'application."
+msgstr "Gen kèk kondisyon ki pa ranpli : gade detay yo nan aplikasyon an."
+
+#: apps/draws/admin.py
+msgid ""
+"Demander l'annulation (motif et billets ci-dessus ; validation par un second"
+" administrateur)"
+msgstr ""
+"Mande anilasyon (rezon ak tikè anwo a ; yon dezyèm administratè dwe valide)"
+
+#: apps/fund/services.py
+msgid ""
+"Dossier incomplet : description (%(min)s caractères minimum), budget, "
+"utilisation des fonds et pièces demandées."
+msgstr ""
+"Dosye a pa konplè : deskripsyon (%(min)s karaktè minimòm), bidjè, kijan w ap"
+" itilize lajan an ak dokiman yo mande."
+
+#: apps/fund/admin.py
+msgid ""
+"Déclarez tout lien personnel, familial ou professionnel avec le candidat "
+"avant de noter."
+msgstr ""
+"Deklare tout lyen pèsonèl, fanmi oswa travay ou genyen ak kandida a anvan w "
+"bay nòt."
+
+#: apps/fund/services.py
+msgid "Elle est éligible et passe à l'évaluation."
+msgstr "Li kalifye epi l pase nan evalyasyon."
+
+#: apps/prizes/services.py
+msgid "Le gain est déjà dans votre LotoWallet."
+msgstr "Lajan an deja nan LotoWallet ou."
+
+#: apps/fund/services.py
+msgid ""
+"Le projet doit être dans votre département de résidence, couvert par "
+"l'appel."
+msgstr ""
+"Pwojè a dwe nan depatman kote w abite a, epi apèl la dwe kouvri depatman sa "
+"a."
+
+#: apps/draws/physical.py
+msgid ""
+"Les ventes doivent être clôturées et les décisions de seuil prises avant la "
+"saisie."
+msgstr ""
+"Fòk lavant yo fèmen epi desizyon sou kantite minimòm yo pran anvan ou antre "
+"rezilta yo."
+
+#: apps/draws/physical.py
+msgid ""
+"Pool %(pool)s : %(got)s gagnant(s) valide(s) sur %(want)s. Continuez le "
+"tirage et saisissez les numéros suivants."
+msgstr ""
+"Pool %(pool)s : %(got)s moun ki genyen valab sou %(want)s. Kontinye tiraj la"
+" epi antre nimewo ki vin apre yo."
+
+#: apps/prizes/services.py
+msgid ""
+"Un chèque sera établi à votre nom : à retirer avant le %(date)s avec votre "
+"pièce d'identité."
+msgstr ""
+"Y ap fè yon chèk sou non w : vin pran l anvan %(date)s ak pyès idantite ou."
+
+#: apps/notifications/tasks.py
+msgid "billets regroupés dans le tirage national"
+msgstr "tikè yo mete ansanm nan tiraj nasyonal la"
+
+#: apps/notifications/tasks.py
+msgid "billets remboursés dans votre LotoWallet"
+msgstr "tikè yo ranbouse nan LotoWallet ou"
+
+#: apps/notifications/tasks.py
+msgid "billets reportés au tirage suivant"
+msgstr "tikè yo transfere nan tiraj apre a"
+
+#: apps/notifications/tasks.py
+msgid "remboursés dans votre LotoWallet"
+msgstr "ranbouse nan LotoWallet ou"
+
+#: apps/notifications/tasks.py
+msgid "reportés au tirage suivant"
+msgstr "transfere nan tiraj apre a"
+
+#: apps/notifications/tasks.py
+msgid "tirage maintenu"
+msgstr "tiraj la kenbe"
