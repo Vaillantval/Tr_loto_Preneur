@@ -4,6 +4,7 @@ import '../core/api/api_client.dart';
 import '../data/models/commerce.dart';
 import '../data/models/draw.dart';
 import '../data/models/fund.dart';
+import '../data/models/notification.dart';
 import '../data/models/user.dart';
 import 'providers.dart';
 
@@ -79,4 +80,14 @@ final pageProvider = FutureProvider.autoDispose.family<PageContent, String>(
 
 final kycProvider = FutureProvider.autoDispose<KycStatus>(
   (ref) => ref.watch(profileRepositoryProvider).kyc(),
+);
+
+/// Nombre de notifications non lues (pastille de la cloche).
+final unreadCountProvider = FutureProvider.autoDispose<int>((ref) async {
+  if (!ref.watch(isLoggedInProvider)) return 0;
+  return (await ref.watch(notificationRepositoryProvider).list()).unread;
+});
+
+final notificationPreferencesProvider = FutureProvider.autoDispose<NotificationPreferences>(
+  (ref) => ref.watch(notificationRepositoryProvider).preferences(),
 );

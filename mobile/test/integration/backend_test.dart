@@ -16,6 +16,7 @@ import 'package:lotopreneur/core/money.dart';
 import 'package:lotopreneur/data/repositories/auth_repository.dart';
 import 'package:lotopreneur/data/repositories/content_repository.dart';
 import 'package:lotopreneur/data/repositories/draw_repository.dart';
+import 'package:lotopreneur/data/repositories/notification_repository.dart';
 import 'package:lotopreneur/data/repositories/profile_repository.dart';
 import 'package:lotopreneur/data/repositories/wallet_repository.dart';
 import 'package:lotopreneur/ui/screens/payment/payment_webview_screen.dart';
@@ -81,7 +82,7 @@ void main() {
     await auth.logout();
     await auth.login(phone, password);
     expect((await profile.me()).department, 'OUE');
-    await profile.registerPushToken('fid-test', 'android'); // 404 toléré avant le lot 7
+    await profile.registerPushToken('fid-$phone', 'android');
 
     final deposit = await wallet.deposit(
       amount: Money.parse('200'),
@@ -112,6 +113,13 @@ void main() {
       idempotencyKey: ApiClient.newIdempotencyKey(),
     );
     expect(withdrawal.isPending, isTrue);
+
+    final inbox = await NotificationRepository(api).list();
+    final events = inbox.items.map((n) => n.event).toList();
+    expect(events, containsAll(['deposit.confirmed', 'order.paid']));
+    expect(inbox.unread, inbox.items.length);
+    final receipt = inbox.items.firstWhere((n) => n.event == 'order.paid');
+    expect(receipt.title, startsWith('Tikè ou yo'), reason: 'joueur inscrit en kreyòl');
     stdout.writeln('LOTO_PHONE=$phone LOTO_PASSWORD=$password DRAW=${open.id}');
   }, skip: baseUrl == null || env['LOTO_PHASE'] == 'results' ? 'backend non configuré' : null);
 

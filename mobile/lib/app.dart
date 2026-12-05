@@ -11,6 +11,9 @@ import 'ui/screens/update_screen.dart';
 import 'ui/theme.dart';
 import 'ui/widgets/common.dart';
 
+/// Messages globaux (push reçu app ouverte) hors de tout écran.
+final scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
+
 /// Version installée, fournie au démarrage (package_info_plus).
 final installedVersionProvider = Provider<String>((ref) => '0.0.0');
 
@@ -80,6 +83,7 @@ class LotoPreneurApp extends ConsumerWidget {
       supportedLocales: supportedLocales,
       localizationsDelegates: localizationsDelegates,
       routerConfig: ref.watch(routerProvider),
+      scaffoldMessengerKey: scaffoldMessengerKey,
       debugShowCheckedModeBanner: false,
     );
   }

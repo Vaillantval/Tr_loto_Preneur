@@ -20,13 +20,22 @@ class ProfileRepository {
 
   Future<KycStatus> kyc() async => KycStatus.fromJson(await _api.get<Json>('me/kyc/'));
 
-  /// Jeton Firebase pour les notifications push. L'endpoint arrive au lot 7 :
-  /// un 404 est ignoré pour que l'app fonctionne déjà avec le backend actuel.
+  /// Identifiant Firebase de l'appareil (FID) : le serveur l'utilise pour l'envoi direct.
+  /// Un 404 (backend antérieur au lot 7) est ignoré.
   Future<void> registerPushToken(String token, String platform) async {
     try {
       await _api.post<Object?>('me/push-token/', data: {'token': token, 'platform': platform});
     } on ApiException catch (error) {
       if (error.statusCode != 404 && error.statusCode != 405) rethrow;
+    }
+  }
+
+  /// À la déconnexion : l'appareil ne reçoit plus les notifications de ce compte.
+  Future<void> unregisterPushToken(String token) async {
+    try {
+      await _api.dio.delete<Object?>('me/push-token/', data: {'token': token});
+    } catch (_) {
+      // Best effort : le serveur réattribue l'appareil au prochain compte connecté.
     }
   }
 }
