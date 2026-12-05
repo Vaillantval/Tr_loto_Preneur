@@ -8,6 +8,7 @@ from rest_framework.views import APIView
 
 from apps.core.markdown import render_markdown
 from apps.core.models import Department
+from apps.core.uploads import validate_document
 from apps.fund import services
 from apps.fund.models import (
     Application,
@@ -195,6 +196,7 @@ class ApplicationDocumentView(APIView):
         def validate_file(self, value):
             if value.size > MAX_FILE_SIZE:
                 raise serializers.ValidationError("10 Mo maximum.")
+            validate_document(value)
             return value
 
     @extend_schema(request=DocumentInput, responses={201: dict})

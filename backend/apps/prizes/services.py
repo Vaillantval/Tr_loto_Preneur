@@ -3,6 +3,7 @@
 from datetime import timedelta
 from decimal import ROUND_DOWN, Decimal
 
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import IntegrityError, transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -12,6 +13,7 @@ from apps.accounting.services import fund_account
 from apps.audit.services import record
 from apps.core.exceptions import BusinessError
 from apps.core.models import PlatformSettings
+from apps.core.uploads import validate_document
 from apps.notifications.services import Text, htg, notify
 from apps.wallet.models import LedgerAccount, LedgerEntry
 from apps.wallet.services import Line, credit_prize, post_entry, system_account
@@ -158,6 +160,11 @@ def hand_over_cheque(
     cheque: PrizeCheque, user, *, id_type: str, id_number: str, proof=None
 ) -> PrizeCheque:
     """Remise du chèque au gagnant, après vérification de sa pièce d'identité en personne."""
+    if proof:
+        try:
+            validate_document(proof)
+        except DjangoValidationError as exc:
+            raise BusinessError("invalid_file", exc.messages[0]) from exc
     if id_type not in dict(PrizeCheque.ID_TYPES) or len(id_number.strip()) < 4:
         raise BusinessError(
             "id_required", _("La pièce d'identité présentée par le gagnant est obligatoire.")

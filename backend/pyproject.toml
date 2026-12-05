@@ -16,6 +16,7 @@ ignore = ["S101", "DJ012"]  # assert autorisé ; ordre des méthodes libre
 "*/tests/*" = ["S105", "S106", "S107"]
 "conftest.py" = ["S105", "S106", "S107"]
 "config/settings/*" = ["F405", "F403"]
+"loadtest/*" = ["S311"]  # aléa de simulation, pas de cryptographie
 
 [tool.ruff.lint.isort]
 known-first-party = ["apps", "config"]

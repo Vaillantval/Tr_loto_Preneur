@@ -13,7 +13,7 @@ lancer un lot, vérifier que le précédent est fusionné dans `develop` et que 
 | 5 | [lot-5-fonds-sponsors-impact.md](lot-5-fonds-sponsors-impact.md) | fait |
 | 6 | [lot-6-app-flutter.md](lot-6-app-flutter.md) | fait |
 | 7 | [lot-7-notifications-exploitation.md](lot-7-notifications-exploitation.md) | fait |
-| 8 | [lot-8-recette-pilote.md](lot-8-recette-pilote.md) | à faire |
+| 8 | [lot-8-recette-pilote.md](lot-8-recette-pilote.md) | recette faite ([rapport](../recette.md)) ; bascule production à faire |
 
 La numérotation diffère légèrement du plan du cahier des charges : les notifications et
 l'exploitation ont leur propre lot (7) et le Fonds passe avant l'app.

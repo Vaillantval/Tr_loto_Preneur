@@ -5,9 +5,10 @@ import uuid
 
 from django.conf import settings
 from django.core.files.storage import storages
-from django.core.validators import FileExtensionValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+
+from apps.core.uploads import validate_document
 
 
 def private_storage():
@@ -66,7 +67,7 @@ class KYCDocument(models.Model):
         _("fichier"),
         upload_to=kyc_upload_to,
         storage=private_storage,
-        validators=[FileExtensionValidator(["jpg", "jpeg", "png", "pdf"])],
+        validators=[validate_document],
     )
     uploaded_at = models.DateTimeField(auto_now_add=True)
 

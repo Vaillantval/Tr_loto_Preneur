@@ -3892,3 +3892,11 @@ msgstr "reportés au tirage suivant"
 #: apps/notifications/tasks.py
 msgid "tirage maintenu"
 msgstr "tirage maintenu"
+
+#: apps/core/uploads.py
+msgid "Le contenu du fichier ne correspond pas à son extension."
+msgstr "Le contenu du fichier ne correspond pas à son extension."
+
+#: apps/core/uploads.py
+msgid "Type de fichier non autorisé. Formats acceptés : %(formats)s."
+msgstr "Type de fichier non autorisé. Formats acceptés : %(formats)s."

@@ -1,6 +1,7 @@
 """Tirage physique en direct : saisie des numéros tirés, contrôle, validation par un second
 administrateur, publication. Les gains sont « déclarés » et payés par chèque."""
 
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.core.files.base import ContentFile
 from django.db import transaction
 from django.utils import timezone
@@ -10,6 +11,7 @@ from apps.audit.approvals import register, request_approval
 from apps.audit.models import Approval
 from apps.audit.services import record
 from apps.core.exceptions import BusinessError
+from apps.core.uploads import validate_document, validate_video
 
 from . import engine
 from .models import Draw, DrawMode, PhysicalDrawRecord
@@ -125,6 +127,9 @@ def submit_results(
         raise BusinessError("too_early", _("Le tirage n'a pas encore eu lieu."))
     if not pv_file:
         raise BusinessError("pv_required", _("Le procès-verbal signé est obligatoire."))
+    _check_file(pv_file, validate_document)
+    if video_file:
+        _check_file(video_file, validate_video)
     if Approval.objects.filter(
         action=ACTION, object_id=str(draw.pk), status=Approval.Status.PENDING
     ).exists():
@@ -173,6 +178,13 @@ def submit_results(
         after={"drawn": details, "winners": winners},
     )
     return record_obj
+
+
+def _check_file(file, validator):
+    try:
+        validator(file)
+    except DjangoValidationError as exc:
+        raise BusinessError("invalid_file", exc.messages[0]) from exc
 
 
 def _extension(file) -> str:

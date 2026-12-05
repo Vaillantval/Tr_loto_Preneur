@@ -180,7 +180,7 @@ def test_rejected_results_can_be_entered_again(physical_draw, admins):
     )
     approvals.reject(first.approval, admins[1], "Le PV ne correspond pas à la vidéo")
     second = physical.submit_results(
-        physical_draw, admins[0], {"OUE": [5, 1], "NRD": [2]}, pv_file=pv("pv2.jpg")
+        physical_draw, admins[0], {"OUE": [5, 1], "NRD": [2]}, pv_file=pv("pv2.pdf")
     )
     assert PhysicalDrawRecord.objects.count() == 1 and second.winners["OUE"] == [5, 1]
     # L'ancienne demande ne peut plus publier de résultats périmés
@@ -221,7 +221,7 @@ def test_cheque_cycle(physical_draw, admins):
 
     with pytest.raises(BusinessError):
         prizes.hand_over_cheque(cheque, admins[1], id_type="cin", id_number="12")
-    proof = SimpleUploadedFile("signature.jpg", b"img", content_type="image/jpeg")
+    proof = SimpleUploadedFile("signature.jpg", b"\xff\xd8\xff\xe0 img", content_type="image/jpeg")
     prizes.hand_over_cheque(cheque, admins[1], id_type="cin", id_number="001-234-5678", proof=proof)
     cheque.refresh_from_db()
     prize.refresh_from_db()

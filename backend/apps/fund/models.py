@@ -10,6 +10,8 @@ from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from apps.core.uploads import validate_document
+
 MONEY = {"max_digits": 14, "decimal_places": 2}
 
 
@@ -229,7 +231,12 @@ class Application(models.Model):
 class ApplicationDocument(models.Model):
     application = models.ForeignKey(Application, on_delete=models.CASCADE, related_name="documents")
     kind = models.CharField(_("type"), max_length=20, choices=DocumentKind.choices)
-    file = models.FileField(_("fichier"), upload_to="fund/applications/", storage=_private_storage)
+    file = models.FileField(
+        _("fichier"),
+        upload_to="fund/applications/",
+        storage=_private_storage,
+        validators=[validate_document],
+    )
     uploaded_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -389,6 +396,7 @@ class Story(models.Model):
         _("consentement écrit signé"),
         upload_to="fund/consents/",
         storage=_private_storage,
+        validators=[validate_document],
         blank=True,
     )
     consent_date = models.DateField(_("date du consentement"), null=True, blank=True)

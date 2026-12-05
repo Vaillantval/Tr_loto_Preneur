@@ -29,3 +29,7 @@ mobile/android/key.properties
 .idea/
 .vscode/
 *.log
+
+# Test de charge (jetons JWT et résultats locaux)
+backend/loadtest/run.json
+backend/loadtest/results/

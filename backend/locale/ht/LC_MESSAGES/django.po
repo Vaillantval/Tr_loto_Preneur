@@ -3886,3 +3886,11 @@ msgstr "transfere nan tiraj apre a"
 #: apps/notifications/tasks.py
 msgid "tirage maintenu"
 msgstr "tiraj la kenbe"
+
+#: apps/core/uploads.py
+msgid "Le contenu du fichier ne correspond pas à son extension."
+msgstr "Kontni fichye a pa koresponn ak ekstansyon li."
+
+#: apps/core/uploads.py
+msgid "Type de fichier non autorisé. Formats acceptés : %(formats)s."
+msgstr "Kalite fichye sa a pa otorize. Fòma ki aksepte : %(formats)s."
