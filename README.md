@@ -11,8 +11,18 @@ projets entrepreneuriaux en Haïti via le Fonds LotoPreneur.
 
 ```
 backend/   Django 5.2 + DRF : portail web, back-office (/gestion/), API (/api/v1/), Celery
-mobile/    Application Flutter (lot 6)
+mobile/    Application Flutter joueur (Android, APK par opérateur)
 docs/      Cahier des charges et prompts par lot
+```
+
+## Application mobile
+
+Voir [`mobile/README.md`](mobile/README.md) : build par flavor, signature, test de bout en bout.
+
+```bash
+cd mobile
+flutter pub get && flutter test
+flutter run --flavor lotopreneur --dart-define=API_BASE_URL=http://10.0.2.2:8000
 ```
 
 ## Démarrer le backend en local
