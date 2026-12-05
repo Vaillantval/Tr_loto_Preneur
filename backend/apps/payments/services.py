@@ -26,6 +26,7 @@ from apps.audit.services import record
 from apps.core.exceptions import BusinessError
 from apps.core.models import PlatformSettings
 from apps.kyc.services import can_withdraw
+from apps.notifications.services import htg, notify
 from apps.wallet import services as wallet
 
 from .gateway import GatewayError, get_gateway, verify_webhook_signature
@@ -132,6 +133,12 @@ def confirm_deposit(deposit: Deposit) -> Deposit:
                 deposit.confirmed_at = timezone.now()
                 deposit.provider_reference = status.provider_reference
                 fields += ["ledger_entry", "status", "confirmed_at", "provider_reference"]
+                notify(
+                    "deposit.confirmed",
+                    deposit.user,
+                    {"amount": htg(deposit.amount)},
+                    data={"route": "/wallet"},
+                )
         deposit.save(update_fields=fields)
     if deposit.status == Deposit.Status.CONFIRMED and deposit.order_id:
         from apps.draws.services import on_deposit_confirmed
@@ -380,7 +387,18 @@ def _complete_success(withdrawal: Withdrawal, total, transaction_id=""):
         withdrawal.completed_at = timezone.now()
         withdrawal.save()
         _notify_purpose(withdrawal)
+        if withdrawal.purpose == "player":
+            notify(
+                "withdrawal.succeeded",
+                withdrawal.user,
+                {"amount": htg(withdrawal.amount), "recipient": _masked(withdrawal.recipient)},
+                data={"route": "/wallet/history?tab=withdrawals"},
+            )
     return withdrawal
+
+
+def _masked(phone: str) -> str:
+    return f"••••{phone[-4:]}" if phone else ""
 
 
 def _notify_purpose(withdrawal: Withdrawal):
@@ -402,9 +420,20 @@ def _complete_failure(withdrawal: Withdrawal, reason: str, *, actor=None):
         withdrawal.completed_at = timezone.now()
         withdrawal.save()
         _notify_purpose(withdrawal)
+        _notify_failure(withdrawal)
     if actor is not None:
         record("withdrawal.marked_failed", obj=withdrawal, actor=actor, reason=reason)
     return withdrawal
+
+
+def _notify_failure(withdrawal: Withdrawal):
+    if withdrawal.purpose == "player":
+        notify(
+            "withdrawal.failed",
+            withdrawal.user,
+            {"amount": htg(withdrawal.amount), "reason": withdrawal.failure_reason},
+            data={"route": "/wallet/history?tab=withdrawals"},
+        )
 
 
 def _cooldown_remaining() -> float:
@@ -550,6 +579,7 @@ def cancel_withdrawal(withdrawal: Withdrawal, actor, reason: str) -> Withdrawal:
         withdrawal.completed_at = timezone.now()
         withdrawal.save()
         _notify_purpose(withdrawal)
+        _notify_failure(withdrawal)
     record("withdrawal.cancelled", obj=withdrawal, actor=actor, reason=reason)
     return withdrawal
 
@@ -570,6 +600,15 @@ def check_merchant_balance() -> Decimal | None:
         record(
             "payments.merchant_balance_low",
             after={"balance": str(balance), "pending": str(pending)},
+        )
+        from apps.ops.alerts import raise_alert
+
+        raise_alert(
+            "merchant_balance_low",
+            "Solde marchand PlopPlop insuffisant",
+            f"Solde disponible {balance} HTG pour {pending} HTG de retraits en file : "
+            "la file des retraits est suspendue jusqu'au réapprovisionnement.",
+            context={"balance": str(balance), "pending": str(pending)},
         )
     else:
         cache.delete(LOW_BALANCE_KEY)
