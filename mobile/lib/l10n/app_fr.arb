@@ -1,0 +1,483 @@
+{
+  "@@locale": "fr",
+  "acceptTerms": "J'accepte les conditions générales et le règlement du jeu.",
+  "addFile": "Ajouter un fichier",
+  "addPhotos": "Ajouter des photos ({count}/5)",
+  "@addPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ageMinimum": "Il faut avoir au moins {age} ans.",
+  "@ageMinimum": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "allDepartments": "Tous",
+  "allSectors": "Tous les secteurs",
+  "amount": "Montant",
+  "amountGranted": "Montant accordé",
+  "amountHtg": "Montant",
+  "amountInvalid": "Montant invalide.",
+  "amountRequested": "Montant demandé",
+  "apply": "Candidater",
+  "backHome": "Retour à l'accueil",
+  "birthDate": "Date de naissance",
+  "budgetTotal": "Budget total du projet",
+  "buyFor": "Acheter pour {amount}",
+  "@buyFor": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "buyTickets": "Acheter des billets",
+  "cancel": "Annuler",
+  "capPerProject": "Jusqu'à {amount} par projet",
+  "@capPerProject": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "capPerProjectLabel": "Plafond par projet",
+  "cardUsdNote": "Le paiement par carte est converti en dollars américains par PlopPlop.",
+  "checkAgain": "Vérifier à nouveau",
+  "chequeInfo": "Chèque {bank} : {status}",
+  "@chequeInfo": {
+    "placeholders": {
+      "bank": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "claimBefore": "À réclamer avant le {date}",
+  "@claimBefore": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "close": "Fermer",
+  "closed": "Fermé",
+  "conditions": "Conditions d'éligibilité",
+  "configHash": "Empreinte des règles",
+  "confirmWithdrawal": "Confirmer le retrait",
+  "contact": "Contact",
+  "continueToPayment": "Continuer vers le paiement",
+  "copied": "Copié.",
+  "copy": "Copier",
+  "copyProof": "Copier toute la preuve (JSON)",
+  "countdownDays": "{days} j {time}",
+  "@countdownDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "countdownDone": "Terminé",
+  "createAccount": "Créer un compte",
+  "days": "{count} jours",
+  "@days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "demoBanner": "DÉMO — aucun argent réel n'est utilisé.",
+  "department": "Département de résidence",
+  "departmentHelp": "Il détermine le tirage départemental auquel vous participez.",
+  "departments": "Départements",
+  "deposit": "Déposer",
+  "depositMinimum": "Dépôt minimum : {amount}.",
+  "@depositMinimum": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "disbursements": "Versements",
+  "docBudget": "Budget détaillé",
+  "docBusinessPlan": "Plan d'affaires",
+  "docId": "Pièce d'identité",
+  "docOther": "Autre pièce",
+  "docPhoto": "Photo du projet",
+  "documentUploaded": "Pièce ajoutée.",
+  "documents": "Pièces du dossier",
+  "draftSaved": "Brouillon enregistré.",
+  "drandRandomness": "Aléa drand",
+  "drandRound": "Round drand",
+  "drawAt": "Tirage le {date}",
+  "@drawAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "drawDate": "Date du tirage",
+  "drawMethod": "Méthode",
+  "drawTitle": "Tirage",
+  "edit": "Modifier",
+  "editApplication": "Modifier la candidature",
+  "eligibilityIssues": "Conditions non remplies",
+  "emailOptional": "Email (facultatif)",
+  "envelope": "Enveloppe",
+  "errorGeneric": "Une erreur est survenue. Réessayez.",
+  "errorNetwork": "Pas de connexion. Vérifiez votre réseau.",
+  "fees": "Frais",
+  "feesValue": "Frais : {amount}",
+  "@feesValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldRequired": "Champ obligatoire.",
+  "fileTooLarge": "Fichier trop lourd (10 Mo maximum).",
+  "finalSeed": "Graine finale",
+  "firstName": "Prénom",
+  "forgotPassword": "Mot de passe oublié",
+  "fundCall": "Appel à projets",
+  "fundCalls": "Appels",
+  "fundIntro": "Une part de chaque billet finance des projets d'entrepreneurs. Tout le monde peut candidater.",
+  "fundTitle": "Fonds LotoPreneur",
+  "geoMode": "Portée",
+  "haveAccount": "J'ai déjà un compte",
+  "history": "Historique",
+  "homeNoDraw": "Aucun tirage ouvert pour le moment.",
+  "homeResults": "Derniers résultats",
+  "homeUpcoming": "Prochains tirages",
+  "impactDisbursed": "versés aux projets",
+  "impactFund": "collectés pour le Fonds",
+  "impactJobs": "emplois déclarés",
+  "impactPrizes": "de gains payés",
+  "impactProjects": "projets financés",
+  "impactTickets": "billets vendus",
+  "impactTitle": "Impact du Fonds",
+  "insufficientBalance": "Solde retirable insuffisant.",
+  "jobsCreated": "Emplois créés (cumul)",
+  "jobsExpected": "Emplois prévus",
+  "kycLevel": "Niveau de vérification",
+  "kycLevelValue": "Niveau {level}",
+  "@kycLevelValue": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "language": "Langue",
+  "lastName": "Nom",
+  "less": "Moins",
+  "listsHash": "Empreinte des listes",
+  "location": "Lieu",
+  "login": "Se connecter",
+  "loginRequired": "Connectez-vous pour accéder à cette partie.",
+  "logout": "Se déconnecter",
+  "maxTickets": "Billets max par joueur",
+  "minutes": "Procès-verbal",
+  "missingAmount": "Solde insuffisant : {amount} seront payés maintenant.",
+  "@missingAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "more": "Plus",
+  "myApplication": "Ma candidature",
+  "myApplications": "Mes candidatures",
+  "myPrizes": "Mes gains",
+  "myTickets": "Mes billets",
+  "myWithdrawals": "Mes retraits",
+  "navFund": "Fonds",
+  "navHome": "Accueil",
+  "navProfile": "Profil",
+  "navTickets": "Billets",
+  "navWallet": "Wallet",
+  "newApplication": "Nouvelle candidature",
+  "newPassword": "Nouveau mot de passe",
+  "noAccount": "Pas encore de compte ? S'inscrire",
+  "noApplications": "Aucune candidature.",
+  "noCalls": "Aucun appel à projets pour le moment.",
+  "noPrizes": "Aucun gain pour l'instant.",
+  "noStories": "Pas encore d'histoire publiée.",
+  "noTickets": "Aucun billet. Choisissez un tirage sur l'accueil.",
+  "noTicketsSold": "Aucun billet vendu.",
+  "noTransactions": "Aucune opération.",
+  "noWithdrawals": "Aucun retrait.",
+  "open": "Ouvert",
+  "orderNumber": "N° {number}",
+  "@orderNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "orderPaidBody": "{count} billet(s) acheté(s) :\n{codes}",
+  "@orderPaidBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "codes": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPaidTitle": "Bonne chance !",
+  "otpBody": "Saisissez le code reçu par SMS au +{phone}.",
+  "@otpBody": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "otpCode": "Code à 6 chiffres",
+  "otpResend": "Renvoyer le code",
+  "otpResendIn": "Renvoyer dans {seconds} s",
+  "@otpResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "otpSent": "Code envoyé.",
+  "otpTitle": "Vérification du numéro",
+  "password": "Mot de passe",
+  "passwordChanged": "Mot de passe modifié. Connectez-vous.",
+  "passwordHelp": "8 caractères minimum.",
+  "passwordTooShort": "8 caractères minimum.",
+  "payAndBuy": "Payer et acheter",
+  "paymentChecking": "Vérification du paiement…",
+  "paymentConfirmed": "Paiement de {amount} confirmé.",
+  "@paymentConfirmed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentFailed": "Paiement non abouti : {status}.",
+  "@paymentFailed": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentMethod": "Moyen de paiement",
+  "paymentPending": "Le paiement n'est pas encore confirmé. S'il a été fait, il sera crédité automatiquement.",
+  "paymentTitle": "Paiement",
+  "period": "Période",
+  "phone": "Téléphone",
+  "phoneHelp": "Numéro haïtien à 8 chiffres.",
+  "phoneInvalid": "Numéro invalide (8 chiffres).",
+  "playDepartment": "Département joué",
+  "playsInResidence": "Vous jouez dans votre département : {department}.",
+  "@playsInResidence": {
+    "placeholders": {
+      "department": {
+        "type": "String"
+      }
+    }
+  },
+  "poolLists": "Listes figées des billets",
+  "pools": "Départements",
+  "prize": "Gain",
+  "prizeFixed": "Gain : {amount}",
+  "@prizeFixed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "prizePercent": "Gain : {percent} % des ventes",
+  "@prizePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "prizeTotal": "Gains distribués",
+  "projectDepartment": "Département du projet",
+  "projectDescription": "Description du projet",
+  "projectDescriptionHelp": "Au moins 200 caractères : activité, clients, besoins.",
+  "projectName": "Nom du projet",
+  "proofOnlineIntro": "Ces valeurs permettent à n'importe qui de refaire le tirage et d'obtenir les mêmes gagnants.",
+  "proofPhysicalIntro": "Tirage physique en direct : listes figées, procès-verbal signé et vidéo.",
+  "proofTitle": "Preuve du tirage",
+  "publishedOn": "Publié le {date}",
+  "@publishedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "quantity": "Nombre de billets",
+  "quarterRevenue": "Chiffre d'affaires du trimestre",
+  "queuePosition": "Position dans la file : {position}",
+  "@queuePosition": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "recipientNumber": "Numéro qui reçoit l'argent",
+  "reportSent": "Rapport envoyé. Merci !",
+  "reportText": "Où en est le projet ?",
+  "requiredDocument": "Pièce demandée",
+  "requiredDocuments": "Pièces demandées",
+  "resetCodeSent": "Un code a été envoyé par SMS. Saisissez-le avec votre nouveau mot de passe.",
+  "resetIntro": "Saisissez votre numéro : vous recevrez un code par SMS.",
+  "resetPassword": "Changer le mot de passe",
+  "resultsTitle": "Résultats",
+  "retry": "Réessayer",
+  "rules": "Règlement du jeu",
+  "salesClose": "Clôture des ventes",
+  "salesCloseIn": "Clôture dans",
+  "saveDraft": "Enregistrer le brouillon",
+  "scoringGrid": "Grille de notation",
+  "sector": "Secteur",
+  "sectorAgriculture": "Agriculture et élevage",
+  "sectorAgrifood": "Transformation agroalimentaire",
+  "sectorCrafts": "Artisanat",
+  "sectorEducation": "Éducation et formation",
+  "sectorEnergy": "Énergie",
+  "sectorOther": "Autre",
+  "sectorServices": "Services",
+  "sectorTech": "Technologie et numérique",
+  "sectorTourism": "Tourisme et restauration",
+  "sectorTrade": "Commerce",
+  "sectorsLabel": "Secteurs",
+  "seeFees": "Voir les frais",
+  "seeMyApplication": "Voir ma candidature",
+  "seeResults": "Voir les résultats",
+  "seedCommitment": "Engagement de la graine",
+  "seedSecret": "Graine secrète révélée",
+  "selfExcludedBlocked": "Vous êtes en auto-exclusion : l'achat de billets est bloqué.",
+  "selfExcludedUntil": "Auto-exclusion jusqu'au {date}",
+  "@selfExcludedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "selfExclusion": "Faire une pause (auto-exclusion)",
+  "selfExclusionDone": "Auto-exclusion activée.",
+  "selfExclusionHelp": "Bloque l'achat de billets pendant la durée choisie.",
+  "selfExclusionWarning": "Cette décision ne peut pas être annulée avant la fin de la période.",
+  "send": "Envoyer",
+  "sendCode": "Recevoir un code",
+  "sendReport": "Envoyer un rapport d'étape",
+  "showPassword": "Afficher le mot de passe",
+  "stories": "Histoires",
+  "submit": "Soumettre",
+  "submitApplication": "Soumettre la candidature",
+  "submitWarning": "Après la soumission, la candidature ne peut plus être modifiée. Son éligibilité est vérifiée tout de suite.",
+  "submittedOn": "Soumise le",
+  "terms": "Conditions générales",
+  "termsRequired": "Acceptez les conditions pour continuer.",
+  "ticketPrice": "Billet : {amount}",
+  "@ticketPrice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ticketPriceLabel": "Prix du billet",
+  "tickets": "Billets",
+  "ticketsSold": "Billets vendus",
+  "total": "Total",
+  "totalDebited": "Total débité",
+  "transactions": "Opérations",
+  "transparency": "Transparence",
+  "transparencyBody": "Les règles sont figées et publiées dès l'ouverture des ventes ; elles ne peuvent plus changer.",
+  "updateBody": "Une nouvelle version ({version}) est obligatoire pour continuer.",
+  "@updateBody": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateContact": "Contactez l'opérateur pour obtenir la nouvelle version.",
+  "updateDownload": "Télécharger et installer",
+  "updateTitle": "Mise à jour nécessaire",
+  "useOfFunds": "Utilisation des fonds",
+  "verify": "Vérifier",
+  "video": "Vidéo",
+  "walletAvailable": "Dépôts",
+  "walletBalance": "Solde utilisable",
+  "walletLocked": "Bloqué (retraits en cours)",
+  "walletTitle": "LotoWallet",
+  "walletTotal": "Solde total",
+  "walletWinnings": "Gains",
+  "walletWithdrawable": "Retirable",
+  "watchLive": "Suivre le direct",
+  "winnerLine": "N° d'ordre {number} · joueur {player}",
+  "@winnerLine": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "winners": "Nombre de gagnants",
+  "withdraw": "Retirer",
+  "withdrawLimits": "Entre {min} et {max}.",
+  "@withdrawLimits": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawQueueNote": "Les retraits sont envoyés un par un ; vous serez prévenu dès que l'argent est parti.",
+  "withdrawQueued": "Retrait de {amount} vers {recipient} en file d'attente.",
+  "@withdrawQueued": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "recipient": {
+        "type": "String"
+      }
+    }
+  },
+  "witnesses": "Témoins"
+}
