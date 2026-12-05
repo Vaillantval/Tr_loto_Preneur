@@ -80,6 +80,15 @@ class AppLocalizationsHt extends AppLocalizations {
   String get cardUsdNote => 'PlopPlop konvèti peman ak kat an dola ameriken.';
 
   @override
+  String get channelEmail => 'Imèl';
+
+  @override
+  String get channelPush => 'Notifikasyon push';
+
+  @override
+  String get channelSms => 'SMS';
+
+  @override
   String get checkAgain => 'Verifye ankò';
 
   @override
@@ -132,6 +141,10 @@ class AppLocalizationsHt extends AppLocalizations {
 
   @override
   String get createAccount => 'Kreye yon kont';
+
+  @override
+  String get criticalAlwaysSent =>
+      'N ap toujou avèti w pou genyen, tiraj ki anile ak retrè ki pa pase, kèlkeswa jan w regle sa yo.';
 
   @override
   String days(int count) {
@@ -343,6 +356,9 @@ class AppLocalizationsHt extends AppLocalizations {
   String get logout => 'Dekonekte';
 
   @override
+  String get markAllRead => 'Make tout kòm li';
+
+  @override
   String get maxTickets => 'Kantite tikè maksimòm pa jwè';
 
   @override
@@ -402,6 +418,9 @@ class AppLocalizationsHt extends AppLocalizations {
   String get noCalls => 'Pa gen apèl pou pwojè kounye a.';
 
   @override
+  String get noNotifications => 'Poko gen notifikasyon.';
+
+  @override
   String get noPrizes => 'Ou poko genyen anyen.';
 
   @override
@@ -418,6 +437,12 @@ class AppLocalizationsHt extends AppLocalizations {
 
   @override
   String get noWithdrawals => 'Pa gen retrè.';
+
+  @override
+  String get notificationSettingsHelp => 'Chwazi kanal yo : push, imèl, SMS';
+
+  @override
+  String get notifications => 'Notifikasyon';
 
   @override
   String get open => 'Louvri';

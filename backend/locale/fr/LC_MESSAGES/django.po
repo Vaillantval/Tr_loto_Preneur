@@ -3648,3 +3648,247 @@ msgstr "Éligible"
 #: apps/fund/models.py
 msgid "Énergie"
 msgstr "Énergie"
+
+#: apps/ops/admin.py
+msgid "%(n)s alerte(s) résolue(s)."
+msgstr "%(n)s alerte(s) résolue(s)."
+
+#: apps/ops/models.py
+msgid "Avertissement"
+msgstr "Avertissement"
+
+#: apps/ops/models.py
+msgid "Critique"
+msgstr "Critique"
+
+#: apps/notifications/models.py
+msgid "Dans l'application"
+msgstr "Dans l'application"
+
+#: apps/notifications/models.py
+msgid "Email"
+msgstr "Email"
+
+#: apps/notifications/models.py
+msgid "Envoyée"
+msgstr "Envoyée"
+
+#: apps/ops/admin.py
+msgid "Marquer comme résolues"
+msgstr "Marquer comme résolues"
+
+#: apps/notifications/models.py
+msgid "Non envoyée"
+msgstr "Non envoyée"
+
+#: apps/notifications/models.py
+msgid "Notification push"
+msgstr "Notification push"
+
+#: apps/ops/models.py
+msgid "Réussie"
+msgstr "Réussie"
+
+#: apps/notifications/models.py
+msgid "SMS"
+msgstr "SMS"
+
+#: apps/ops/models.py
+msgid "Supprimée (rétention)"
+msgstr "Supprimée (rétention)"
+
+#: apps/ops/models.py
+msgid "administrateurs prévenus"
+msgstr "administrateurs prévenus"
+
+#: apps/ops/models.py
+msgid "alerte d'exploitation"
+msgstr "alerte d'exploitation"
+
+#: apps/ops/models.py
+msgid "alertes d'exploitation"
+msgstr "alertes d'exploitation"
+
+#: apps/notifications/models.py
+msgid "appareil (push)"
+msgstr "appareil (push)"
+
+#: apps/notifications/models.py
+msgid "appareils (push)"
+msgstr "appareils (push)"
+
+#: apps/notifications/models.py
+msgid "canal"
+msgstr "canal"
+
+#: apps/ops/models.py
+msgid "contexte"
+msgstr "contexte"
+
+#: apps/notifications/models.py
+msgid "données"
+msgstr "données"
+
+#: apps/ops/models.py
+msgid "durée (s)"
+msgstr "durée (s)"
+
+#: apps/notifications/models.py
+msgid "emails"
+msgstr "emails"
+
+#: apps/notifications/models.py
+msgid "envoyée le"
+msgstr "envoyée le"
+
+#: apps/notifications/models.py
+msgid "gabarit de notification"
+msgstr "gabarit de notification"
+
+#: apps/notifications/models.py
+msgid "gabarits de notification"
+msgstr "gabarits de notification"
+
+#: apps/notifications/models.py
+msgid "identifiant FCM"
+msgstr "identifiant FCM"
+
+#: apps/notifications/models.py
+msgid "lue le"
+msgstr "lue le"
+
+#: apps/ops/models.py
+msgid "niveau"
+msgstr "niveau"
+
+#: apps/notifications/models.py
+msgid "notification"
+msgstr "notification"
+
+#: apps/notifications/models.py
+msgid "notifications"
+msgstr "notifications"
+
+#: apps/notifications/models.py
+msgid "notifications push"
+msgstr "notifications push"
+
+#: apps/notifications/models.py
+msgid "préférences de notification"
+msgstr "préférences de notification"
+
+#: apps/ops/models.py
+msgid "résolue le"
+msgstr "résolue le"
+
+#: apps/ops/models.py
+msgid "sauvegarde de la base"
+msgstr "sauvegarde de la base"
+
+#: apps/ops/models.py
+msgid "sauvegardes de la base"
+msgstr "sauvegardes de la base"
+
+#: apps/ops/models.py
+msgid "taille (octets)"
+msgstr "taille (octets)"
+
+#: apps/notifications/models.py
+msgid "titre / objet"
+msgstr "titre / objet"
+
+#: apps/fund/services.py
+msgid ""
+"Certaines conditions ne sont pas remplies : consultez le détail dans "
+"l'application."
+msgstr ""
+"Certaines conditions ne sont pas remplies : consultez le détail dans "
+"l'application."
+
+#: apps/draws/admin.py
+msgid ""
+"Demander l'annulation (motif et billets ci-dessus ; validation par un second"
+" administrateur)"
+msgstr ""
+"Demander l'annulation (motif et billets ci-dessus ; validation par un second"
+" administrateur)"
+
+#: apps/fund/services.py
+msgid ""
+"Dossier incomplet : description (%(min)s caractères minimum), budget, "
+"utilisation des fonds et pièces demandées."
+msgstr ""
+"Dossier incomplet : description (%(min)s caractères minimum), budget, "
+"utilisation des fonds et pièces demandées."
+
+#: apps/fund/admin.py
+msgid ""
+"Déclarez tout lien personnel, familial ou professionnel avec le candidat "
+"avant de noter."
+msgstr ""
+"Déclarez tout lien personnel, familial ou professionnel avec le candidat "
+"avant de noter."
+
+#: apps/fund/services.py
+msgid "Elle est éligible et passe à l'évaluation."
+msgstr "Elle est éligible et passe à l'évaluation."
+
+#: apps/prizes/services.py
+msgid "Le gain est déjà dans votre LotoWallet."
+msgstr "Le gain est déjà dans votre LotoWallet."
+
+#: apps/fund/services.py
+msgid ""
+"Le projet doit être dans votre département de résidence, couvert par "
+"l'appel."
+msgstr ""
+"Le projet doit être dans votre département de résidence, couvert par "
+"l'appel."
+
+#: apps/draws/physical.py
+msgid ""
+"Les ventes doivent être clôturées et les décisions de seuil prises avant la "
+"saisie."
+msgstr ""
+"Les ventes doivent être clôturées et les décisions de seuil prises avant la "
+"saisie."
+
+#: apps/draws/physical.py
+msgid ""
+"Pool %(pool)s : %(got)s gagnant(s) valide(s) sur %(want)s. Continuez le "
+"tirage et saisissez les numéros suivants."
+msgstr ""
+"Pool %(pool)s : %(got)s gagnant(s) valide(s) sur %(want)s. Continuez le "
+"tirage et saisissez les numéros suivants."
+
+#: apps/prizes/services.py
+msgid ""
+"Un chèque sera établi à votre nom : à retirer avant le %(date)s avec votre "
+"pièce d'identité."
+msgstr ""
+"Un chèque sera établi à votre nom : à retirer avant le %(date)s avec votre "
+"pièce d'identité."
+
+#: apps/notifications/tasks.py
+msgid "billets regroupés dans le tirage national"
+msgstr "billets regroupés dans le tirage national"
+
+#: apps/notifications/tasks.py
+msgid "billets remboursés dans votre LotoWallet"
+msgstr "billets remboursés dans votre LotoWallet"
+
+#: apps/notifications/tasks.py
+msgid "billets reportés au tirage suivant"
+msgstr "billets reportés au tirage suivant"
+
+#: apps/notifications/tasks.py
+msgid "remboursés dans votre LotoWallet"
+msgstr "remboursés dans votre LotoWallet"
+
+#: apps/notifications/tasks.py
+msgid "reportés au tirage suivant"
+msgstr "reportés au tirage suivant"
+
+#: apps/notifications/tasks.py
+msgid "tirage maintenu"
+msgstr "tirage maintenu"

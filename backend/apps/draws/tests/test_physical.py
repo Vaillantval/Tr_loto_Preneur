@@ -316,3 +316,15 @@ def test_prizes_api_shows_cheque(physical_draw, admins):
     data = client.get("/api/v1/prizes/").json()["results"]
     assert data[0]["draw_mode"] == "physical"
     assert data[0]["cheque"]["bank"] == "Unibank" and data[0]["status"] == "cheque_issued"
+
+
+def test_physical_prize_and_cheque_notifications(physical_draw, admins, send_now):
+    from apps.notifications.models import Notification
+
+    prize = _publish(physical_draw, admins).first()
+    won = Notification.objects.get(user=prize.user, event="prize.won", channel="in_app")
+    assert "chèque" in won.body and "pièce d'identité" in won.body
+    assert Notification.objects.filter(event="draw.results", channel="in_app").exists()
+    prizes.issue_cheque(prize, admins[0], bank="Unibank", cheque_number="000999")
+    ready = Notification.objects.get(user=prize.user, event="prize.cheque_ready", channel="in_app")
+    assert "Unibank" in ready.body and "10 000 HTG" in ready.body

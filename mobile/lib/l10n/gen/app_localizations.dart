@@ -220,6 +220,24 @@ abstract class AppLocalizations {
   /// **'Le paiement par carte est converti en dollars américains par PlopPlop.'**
   String get cardUsdNote;
 
+  /// No description provided for @channelEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Emails'**
+  String get channelEmail;
+
+  /// No description provided for @channelPush.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications push'**
+  String get channelPush;
+
+  /// No description provided for @channelSms.
+  ///
+  /// In fr, this message translates to:
+  /// **'SMS'**
+  String get channelSms;
+
   /// No description provided for @checkAgain.
   ///
   /// In fr, this message translates to:
@@ -315,6 +333,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Créer un compte'**
   String get createAccount;
+
+  /// No description provided for @criticalAlwaysSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les gains, annulations de tirage et retraits échoués vous sont toujours signalés, quels que soient ces réglages.'**
+  String get criticalAlwaysSent;
 
   /// No description provided for @days.
   ///
@@ -712,6 +736,12 @@ abstract class AppLocalizations {
   /// **'Se déconnecter'**
   String get logout;
 
+  /// No description provided for @markAllRead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout marquer comme lu'**
+  String get markAllRead;
+
   /// No description provided for @maxTickets.
   ///
   /// In fr, this message translates to:
@@ -826,6 +856,12 @@ abstract class AppLocalizations {
   /// **'Aucun appel à projets pour le moment.'**
   String get noCalls;
 
+  /// No description provided for @noNotifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune notification pour le moment.'**
+  String get noNotifications;
+
   /// No description provided for @noPrizes.
   ///
   /// In fr, this message translates to:
@@ -861,6 +897,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Aucun retrait.'**
   String get noWithdrawals;
+
+  /// No description provided for @notificationSettingsHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir les canaux : push, email, SMS'**
+  String get notificationSettingsHelp;
+
+  /// No description provided for @notifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
 
   /// No description provided for @open.
   ///

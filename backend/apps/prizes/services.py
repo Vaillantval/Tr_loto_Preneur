@@ -6,11 +6,13 @@ from decimal import ROUND_DOWN, Decimal
 from django.db import IntegrityError, transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_noop
 
 from apps.accounting.services import fund_account
 from apps.audit.services import record
 from apps.core.exceptions import BusinessError
 from apps.core.models import PlatformSettings
+from apps.notifications.services import Text, htg, notify
 from apps.wallet.models import LedgerAccount, LedgerEntry
 from apps.wallet.services import Line, credit_prize, post_entry, system_account
 
@@ -77,6 +79,21 @@ def award_pool(draw, pool, winning_tickets, total: Decimal, *, credit: bool):
             prize.status = Prize.Status.CREDITED
             prize.settled_at = timezone.now()
             prize.save(update_fields=["ledger_entry", "status", "settled_at"])
+            claim = Text(gettext_noop("Le gain est déjà dans votre LotoWallet."))
+        else:
+            claim = Text(
+                gettext_noop(
+                    "Un chèque sera établi à votre nom : à retirer avant le %(date)s "
+                    "avec votre pièce d'identité."
+                ),
+                date=f"{timezone.localtime(deadline):%d/%m/%Y}",
+            )
+        notify(
+            "prize.won",
+            ticket.user,
+            {"amount": htg(share), "draw": draw.name, "ticket": ticket.code, "claim": claim},
+            data={"route": f"/draws/{draw.public_id}/results", "draw": str(draw.public_id)},
+        )
         awarded.append(prize)
     return awarded
 
@@ -122,6 +139,12 @@ def issue_cheque(prize: Prize, user, *, bank: str, cheque_number: str) -> PrizeC
             ) from exc
         prize.status = Prize.Status.CHEQUE_ISSUED
         prize.save(update_fields=["status"])
+        notify(
+            "prize.cheque_ready",
+            prize.user,
+            {"amount": htg(cheque.amount), "bank": cheque.bank},
+            data={"route": "/tickets"},
+        )
     record(
         "prize.cheque_issued",
         obj=prize,

@@ -5,7 +5,8 @@ Elle consomme l'API `/api/v1/` du backend Django (voir `docs/cahier-des-charges.
 
 ## Prérequis
 
-- Flutter 3.50 (Dart 3.14), JDK 21, SDK Android (plateforme 36).
+- Flutter 3.50 (Dart 3.14), JDK 21, SDK Android (plateforme 36) ; Android 7.0 minimum (API 24,
+  exigé par Firebase).
 - Material vient du paquet `material_ui` (Flutter ≥ 3.47) : importer
   `package:material_ui/material_ui.dart`, jamais `package:flutter/material.dart`.
 
@@ -86,7 +87,8 @@ dans le back-office, sans nouvelle version de l'app).
 
 ## Limites connues
 
-- Notifications : l'app enregistre l'appareil auprès de Firebase et envoie l'identifiant à
-  `POST me/push-token/` ; cet endpoint arrive au lot 7 (un 404 est ignoré d'ici là).
+- Notifications : l'app enregistre l'appareil auprès de Firebase (FID, envoi direct) et l'envoie
+  à `POST me/push-token/` à chaque connexion ; il est retiré à la déconnexion. Sans
+  `google-services.json`, seules les notifications dans l'app fonctionnent.
 - iOS : le code est commun, mais ni la signature ni Firebase ne sont configurés (APK Android
   uniquement au lancement).

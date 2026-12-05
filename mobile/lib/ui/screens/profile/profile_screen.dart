@@ -6,6 +6,7 @@ import '../../../state/data_providers.dart';
 import '../../../state/providers.dart';
 import '../../format.dart';
 import '../../widgets/common.dart';
+import '../notifications/notifications_screen.dart';
 import '../shell.dart';
 
 const selfExclusionDays = [7, 30, 90, 180, 365];
@@ -119,6 +120,15 @@ class ProfileScreen extends ConsumerWidget {
             ),
           if (user != null) ...[
             const Divider(),
+            ListTile(
+              leading: const Icon(Icons.notifications_outlined),
+              title: Text(l.notifications),
+              subtitle: Text(l.notificationSettingsHelp),
+              onTap: () => showModalBottomSheet<void>(
+                context: context,
+                builder: (_) => const NotificationPreferencesSheet(),
+              ),
+            ),
             ListTile(
               leading: const Icon(Icons.self_improvement),
               title: Text(l.selfExclusion),

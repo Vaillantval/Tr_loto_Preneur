@@ -79,6 +79,11 @@ celery -A config worker -B -l info -Q default,withdrawals  # worker + beat en lo
 16. **App mobile** : Material via `package:material_ui/material_ui.dart` (Flutter ≥ 3.47) ;
     montants avec `Money` (centimes entiers) ; textes dans `lib/l10n/app_{fr,ht,en}.arb` puis
     `flutter gen-l10n` ; une `Idempotency-Key` par intention du joueur.
+17. **Notifications** : un service métier signale un événement avec
+    `apps.notifications.services.notify(event, user, context)` (événements dans
+    `notifications/events.py`, gabarits ht/fr/en en base) ; textes calculés passés en
+    `Text(gettext_noop("…"))` pour être rendus dans la langue du joueur ; annonces de masse via
+    `after_commit` + tâche Celery. Incidents d'exploitation : `apps.ops.alerts.raise_alert`.
 
 ## Conventions
 

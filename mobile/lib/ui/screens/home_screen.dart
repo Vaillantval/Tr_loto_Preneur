@@ -7,6 +7,7 @@ import '../../state/data_providers.dart';
 import '../../state/providers.dart';
 import '../format.dart';
 import '../widgets/common.dart';
+import 'notifications/notifications_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -28,6 +29,7 @@ class HomeScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(config?.name ?? 'LotoPreneur'),
         actions: [
+          if (loggedIn) const NotificationBell(),
           if (!loggedIn) TextButton(onPressed: () => context.push('/login'), child: Text(l.login)),
         ],
       ),

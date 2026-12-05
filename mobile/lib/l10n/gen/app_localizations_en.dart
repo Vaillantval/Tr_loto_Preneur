@@ -80,6 +80,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardUsdNote => 'Card payments are converted to US dollars by PlopPlop.';
 
   @override
+  String get channelEmail => 'Emails';
+
+  @override
+  String get channelPush => 'Push notifications';
+
+  @override
+  String get channelSms => 'SMS';
+
+  @override
   String get checkAgain => 'Check again';
 
   @override
@@ -132,6 +141,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get createAccount => 'Create an account';
+
+  @override
+  String get criticalAlwaysSent =>
+      'Prizes, cancelled draws and failed withdrawals are always notified, whatever these settings.';
 
   @override
   String days(int count) {
@@ -343,6 +356,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logout => 'Sign out';
 
   @override
+  String get markAllRead => 'Mark all as read';
+
+  @override
   String get maxTickets => 'Max tickets per player';
 
   @override
@@ -402,6 +418,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noCalls => 'No calls for projects at the moment.';
 
   @override
+  String get noNotifications => 'No notifications yet.';
+
+  @override
   String get noPrizes => 'No prizes yet.';
 
   @override
@@ -418,6 +437,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noWithdrawals => 'No withdrawals.';
+
+  @override
+  String get notificationSettingsHelp => 'Choose channels: push, email, SMS';
+
+  @override
+  String get notifications => 'Notifications';
 
   @override
   String get open => 'Open';

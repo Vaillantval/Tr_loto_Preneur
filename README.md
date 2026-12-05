@@ -80,6 +80,39 @@ le shell Railway du service web, `python manage.py createsuperuser` puis
 `python manage.py setup_totp 509XXXXXXXX` et scanner le QR code avec une application
 d'authentification. En démo, `SMS_PROVIDER` est forcé sur `console` : le code OTP est `000000`.
 
+## Notifications et exploitation
+
+**Canaux** (gabarits ht/fr/en modifiables dans « Gabarits de notification ») :
+
+| Variable | Rôle |
+| --- | --- |
+| `FIREBASE_CREDENTIALS_JSON` | compte de service Firebase (JSON complet) ; envoi direct aux appareils (FID) |
+| `RESEND_API_KEY`, `DEFAULT_FROM_EMAIL` | emails via Resend (domaine d'envoi vérifié chez Resend) |
+| `TWILIO_MESSAGING_SERVICE_SID` | SMS transactionnels (gain, annulation, retrait échoué), en plus des variables OTP |
+| `ALERT_EMAILS` | destinataires supplémentaires des alertes (liste séparée par des virgules) |
+
+En démo, push et SMS sont simulés et les emails s'affichent dans les journaux. Les gains, les
+annulations, les retraits échoués et les versements du Fonds sont envoyés sur tous leurs canaux,
+quelles que soient les préférences du joueur ; les autres événements respectent ses choix.
+
+**Alertes aux administrateurs** (email + push + in-app, au plus une par heure et par type,
+journal dans « Alertes d'exploitation ») : écart du registre (`check_ledger`), chaîne d'audit
+rompue (contrôle à 3 h 15), tirage non publié à l'heure, solde PlopPlop insuffisant (file des
+retraits suspendue), sauvegarde échouée, et Celery muet. Ce dernier cas est détecté par
+`/health/`, qui envoie l'email sans passer par Celery : configurer une sonde externe
+(UptimeRobot, Better Stack…) qui appelle `/health/` toutes les 5 minutes.
+
+**Sauvegardes** : `pg_dump` chaque nuit à 2 h 30 vers R2 (préfixe `db/backups/…`, bucket
+`R2_BACKUP_BUCKET_NAME`, par défaut celui des médias), rétention `BACKUP_RETENTION_DAYS` (30).
+Le service **worker** a besoin du client PostgreSQL : variable Railway
+`RAILPACK_DEPLOY_APT_PACKAGES=postgresql-client` (version ≥ celle du serveur). Sauvegarde
+manuelle : `python manage.py backup_db`. Restauration (testée) :
+
+```bash
+pg_restore --no-owner --clean --if-exists -d "$DATABASE_URL" lotopreneur-AAAAMMJJ-HHMMSS.dump
+python manage.py check_ledger      # puis vérifier le registre
+```
+
 ## PlopPlop
 
 À configurer dans l'espace marchand PlopPlop pour chaque déploiement :

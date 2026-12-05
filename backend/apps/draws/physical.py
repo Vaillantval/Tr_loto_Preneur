@@ -13,7 +13,7 @@ from apps.core.exceptions import BusinessError
 
 from . import engine
 from .models import Draw, DrawMode, PhysicalDrawRecord
-from .services import _award, _lock, drawable_pools
+from .services import _award, _lock, announce_results, drawable_pools
 
 ACTION = "draw.validate_physical"
 
@@ -209,6 +209,7 @@ def _validate(approval, draw):
     draw.status = Draw.Status.PUBLISHED
     draw.published_at = record_obj.validated_at
     draw.save(update_fields=["status", "published_at", "updated_at"])
+    announce_results(draw)
 
 
 def physical_proof(draw, request=None) -> dict:

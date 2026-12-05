@@ -33,7 +33,12 @@ FakeBackend defaultBackend() {
     ..on('GET', 'wallet/', FakeResponse.fixture('wallet_after'))
     ..on('GET', 'fund/calls/', const FakeResponse(200, []))
     ..on('GET', 'fund/applications/', const FakeResponse(200, []))
-    ..on('GET', 'fund/stories/', const FakeResponse(200, []));
+    ..on('GET', 'fund/stories/', const FakeResponse(200, []))
+    ..on(
+      'GET',
+      'notifications/',
+      const FakeResponse(200, {'next': null, 'previous': null, 'unread': 0, 'results': []}),
+    );
   final draw = openDraw();
   backend.on('GET', 'draws/${draw['id']}/', FakeResponse(200, draw));
   return backend;

@@ -9,6 +9,7 @@ import '../data/repositories/auth_repository.dart';
 import '../data/repositories/content_repository.dart';
 import '../data/repositories/draw_repository.dart';
 import '../data/repositories/fund_repository.dart';
+import '../data/repositories/notification_repository.dart';
 import '../data/repositories/profile_repository.dart';
 import '../data/repositories/wallet_repository.dart';
 
@@ -68,6 +69,12 @@ final profileRepositoryProvider = Provider(
   (ref) => ProfileRepository(ref.watch(apiClientProvider)),
 );
 final fundRepositoryProvider = Provider((ref) => FundRepository(ref.watch(apiClientProvider)));
+final notificationRepositoryProvider = Provider(
+  (ref) => NotificationRepository(ref.watch(apiClientProvider)),
+);
+
+/// Clé de préférence où l'app garde l'identifiant push enregistré sur le serveur.
+const pushTokenKey = 'push_token';
 
 /// Configuration de l'opérateur (thème, langues, méthodes de paiement, bandeau démo).
 final configProvider = FutureProvider<SiteConfig>((ref) async {
@@ -121,6 +128,10 @@ class SessionNotifier extends AsyncNotifier<User?> {
   void setUser(User user) => state = AsyncData(user);
 
   Future<void> logout() async {
+    final pushToken = ref.read(sharedPreferencesProvider).getString(pushTokenKey);
+    if (pushToken != null) {
+      await ref.read(profileRepositoryProvider).unregisterPushToken(pushToken);
+    }
     await ref.read(authRepositoryProvider).logout();
     state = const AsyncData(null);
   }

@@ -49,6 +49,9 @@
   },
   "capPerProjectLabel": "Plafond par projet",
   "cardUsdNote": "Le paiement par carte est converti en dollars américains par PlopPlop.",
+  "channelEmail": "Emails",
+  "channelPush": "Notifications push",
+  "channelSms": "SMS",
   "checkAgain": "Vérifier à nouveau",
   "chequeInfo": "Chèque {bank} : {status}",
   "@chequeInfo": {
@@ -92,6 +95,7 @@
   },
   "countdownDone": "Terminé",
   "createAccount": "Créer un compte",
+  "criticalAlwaysSent": "Les gains, annulations de tirage et retraits échoués vous sont toujours signalés, quels que soient ces réglages.",
   "days": "{count} jours",
   "@days": {
     "placeholders": {
@@ -193,6 +197,7 @@
   "login": "Se connecter",
   "loginRequired": "Connectez-vous pour accéder à cette partie.",
   "logout": "Se déconnecter",
+  "markAllRead": "Tout marquer comme lu",
   "maxTickets": "Billets max par joueur",
   "minutes": "Procès-verbal",
   "missingAmount": "Solde insuffisant : {amount} seront payés maintenant.",
@@ -219,12 +224,15 @@
   "noAccount": "Pas encore de compte ? S'inscrire",
   "noApplications": "Aucune candidature.",
   "noCalls": "Aucun appel à projets pour le moment.",
+  "noNotifications": "Aucune notification pour le moment.",
   "noPrizes": "Aucun gain pour l'instant.",
   "noStories": "Pas encore d'histoire publiée.",
   "noTickets": "Aucun billet. Choisissez un tirage sur l'accueil.",
   "noTicketsSold": "Aucun billet vendu.",
   "noTransactions": "Aucune opération.",
   "noWithdrawals": "Aucun retrait.",
+  "notificationSettingsHelp": "Choisir les canaux : push, email, SMS",
+  "notifications": "Notifications",
   "open": "Ouvert",
   "orderNumber": "N° {number}",
   "@orderNumber": {

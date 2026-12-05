@@ -81,6 +81,15 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le paiement par carte est converti en dollars américains par PlopPlop.';
 
   @override
+  String get channelEmail => 'Emails';
+
+  @override
+  String get channelPush => 'Notifications push';
+
+  @override
+  String get channelSms => 'SMS';
+
+  @override
   String get checkAgain => 'Vérifier à nouveau';
 
   @override
@@ -133,6 +142,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get createAccount => 'Créer un compte';
+
+  @override
+  String get criticalAlwaysSent =>
+      'Les gains, annulations de tirage et retraits échoués vous sont toujours signalés, quels que soient ces réglages.';
 
   @override
   String days(int count) {
@@ -344,6 +357,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get logout => 'Se déconnecter';
 
   @override
+  String get markAllRead => 'Tout marquer comme lu';
+
+  @override
   String get maxTickets => 'Billets max par joueur';
 
   @override
@@ -403,6 +419,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noCalls => 'Aucun appel à projets pour le moment.';
 
   @override
+  String get noNotifications => 'Aucune notification pour le moment.';
+
+  @override
   String get noPrizes => 'Aucun gain pour l\'instant.';
 
   @override
@@ -419,6 +438,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noWithdrawals => 'Aucun retrait.';
+
+  @override
+  String get notificationSettingsHelp => 'Choisir les canaux : push, email, SMS';
+
+  @override
+  String get notifications => 'Notifications';
 
   @override
   String get open => 'Ouvert';

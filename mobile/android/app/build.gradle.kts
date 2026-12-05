@@ -28,7 +28,8 @@ android {
     }
 
     defaultConfig {
-        minSdk = maxOf(flutter.minSdkVersion, 23)
+        // Firebase (BoM 35, firebase_messaging 17) exige Android 7.0 (API 24).
+        minSdk = maxOf(flutter.minSdkVersion, 24)
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName

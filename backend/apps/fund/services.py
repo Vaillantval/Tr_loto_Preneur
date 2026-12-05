@@ -8,11 +8,13 @@ from django.db import transaction
 from django.db.models import Sum
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_noop
 
 from apps.accounting.services import fund_account
 from apps.audit.approvals import register, request_approval
 from apps.audit.services import record
 from apps.core.exceptions import BusinessError
+from apps.notifications.services import Text, htg, notify
 
 from .models import (
     Application,
@@ -197,6 +199,22 @@ def submit(application: Application) -> Application:
         actor=application.applicant,
         after={"eligible": not failures, "failures": [f["rule"] for f in failures]},
     )
+    result = (
+        Text(
+            gettext_noop(
+                "Certaines conditions ne sont pas remplies : consultez le détail "
+                "dans l'application."
+            )
+        )
+        if failures
+        else Text(gettext_noop("Elle est éligible et passe à l'évaluation."))
+    )
+    notify(
+        "fund.application_submitted",
+        application.applicant,
+        {"project": application.project_name, "result": result},
+        data={"route": f"/fund/applications/{application.public_id}"},
+    )
     return application
 
 
@@ -344,6 +362,12 @@ def _execute_selection(approval, application):
     application.status = Application.Status.SELECTED
     application.decided_at = timezone.now()
     application.save(update_fields=["status", "decided_at", "updated_at"])
+    notify(
+        "fund.application_selected",
+        application.applicant,
+        {"project": application.project_name, "amount": htg(application.amount_granted)},
+        data={"route": f"/fund/applications/{application.public_id}"},
+    )
 
 
 def reject_application(application: Application, user, reason: str):
@@ -357,6 +381,12 @@ def reject_application(application: Application, user, reason: str):
     application.decided_at = timezone.now()
     application.save(update_fields=["status", "decided_at", "updated_at"])
     record("fund.application_rejected", obj=application, actor=user, reason=reason)
+    notify(
+        "fund.application_rejected",
+        application.applicant,
+        {"project": application.project_name},
+        data={"route": f"/fund/applications/{application.public_id}"},
+    )
     return application
 
 
@@ -431,6 +461,16 @@ def on_payout_completed(withdrawal):
         if application.status == Application.Status.SELECTED:
             application.status = Application.Status.FUNDED
             application.save(update_fields=["status", "updated_at"])
+        notify(
+            "fund.disbursement_paid",
+            application.applicant,
+            {
+                "project": application.project_name,
+                "amount": htg(disbursement.amount),
+                "tranche": disbursement.tranche,
+            },
+            data={"route": f"/fund/applications/{application.public_id}"},
+        )
     else:
         disbursement.status = Disbursement.Status.FAILED
         disbursement.withdrawal = None

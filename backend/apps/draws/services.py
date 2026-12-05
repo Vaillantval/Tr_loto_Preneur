@@ -20,6 +20,8 @@ from apps.audit.approvals import register, request_approval
 from apps.audit.services import record
 from apps.core.exceptions import BusinessError
 from apps.core.models import Department
+from apps.notifications import services as notifier
+from apps.notifications.services import htg, notify
 from apps.prizes import services as prizes
 from apps.wallet import services as wallet
 
@@ -285,6 +287,17 @@ def pay_order(order) -> Order:
         order.status = Order.Status.PAID
         order.paid_at = now
         order.save()
+        notify(
+            "order.paid",
+            order.user,
+            {
+                "quantity": order.quantity,
+                "draw": draw.name,
+                "amount": htg(order.amount),
+                "codes": "\n".join(order.tickets.values_list("code", flat=True)),
+            },
+            data={"route": "/tickets", "draw": str(draw.public_id)},
+        )
     return order
 
 
@@ -419,12 +432,14 @@ def apply_threshold_decisions(draw, decisions: dict, user) -> Draw:
             raise BusinessError("no_decision_required", _("Aucune décision n'est attendue."))
         pools = list(draw.pools.filter(status=DrawPool.Status.BELOW_THRESHOLD))
         applied = {}
+        pool_users = {}
         merged = []
         for pool in pools:
             action = decisions.get(pool.key) or pool.decision
             if action not in ThresholdAction.values:
                 raise BusinessError("invalid_decision", _("Décision invalide."))
             tickets = list(pool.tickets.filter(status=Ticket.Status.VALID).select_related("pool"))
+            pool_users[pool.key] = sorted({t.user_id for t in tickets})
             if action == ThresholdAction.MAINTAIN:
                 pool.status = DrawPool.Status.ACTIVE
             elif action == ThresholdAction.CANCEL_REFUND:
@@ -466,6 +481,9 @@ def apply_threshold_decisions(draw, decisions: dict, user) -> Draw:
         draw.status = Draw.Status.CLOSED
         draw.save(update_fields=["status", "pool_order", "updated_at"])
     record("draw.threshold_decided", obj=draw, actor=user, after=applied)
+    from apps.notifications.tasks import notify_threshold_decisions
+
+    notifier.after_commit(lambda: notify_threshold_decisions.delay(draw.pk, applied, pool_users))
     return draw
 
 
@@ -538,7 +556,15 @@ def run_online_draw(draw, now=None) -> Draw:
         draw.published_at = now
         draw.save(update_fields=["status", "published_at", "updated_at"])
     record("draw.published", obj=draw, after={"final_seed": result.final_seed, "winners": winners})
+    announce_results(draw)
     return draw
+
+
+def announce_results(draw):
+    """Après publication : les participants non gagnants sont prévenus (tâche Celery)."""
+    from apps.notifications.tasks import notify_draw_results
+
+    notifier.after_commit(lambda: notify_draw_results.delay(draw.pk))
 
 
 def _award(draw, pools, winners: dict, *, credit: bool):
@@ -579,6 +605,9 @@ def _execute_cancellation(approval, draw):
     if draw.status in {Draw.Status.PUBLISHED, Draw.Status.CANCELLED}:
         raise BusinessError("not_cancellable", _("Ce tirage ne peut plus être annulé."))
     mode = approval.payload.get("mode", DrawCancellation.Mode.REFUND)
+    players = sorted(
+        set(draw.orders.filter(status=Order.Status.PAID).values_list("user_id", flat=True))
+    )
     draw.orders.filter(status=Order.Status.PENDING_PAYMENT).update(
         status=Order.Status.FAILED, failure_reason="Tirage annulé."
     )
@@ -600,6 +629,11 @@ def _execute_cancellation(approval, draw):
     draw.status = Draw.Status.CANCELLED
     draw.save(update_fields=["status", "updated_at"])
     DrawCancellation.objects.create(draw=draw, reason=approval.reason, mode=mode, approval=approval)
+    from apps.notifications.tasks import notify_draw_cancelled
+
+    notifier.after_commit(
+        lambda: notify_draw_cancelled.delay(draw.pk, players, mode, approval.reason)
+    )
 
 
 # --- Tâche périodique -------------------------------------------------------------------------

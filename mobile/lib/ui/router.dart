@@ -16,6 +16,7 @@ import 'screens/fund/fund_screen.dart';
 import 'screens/fund/impact_screen.dart';
 import 'screens/fund/story_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/notifications/notifications_screen.dart';
 import 'screens/payment/deposit_status_screen.dart';
 import 'screens/payment/payment_webview_screen.dart';
 import 'screens/profile/page_screen.dart';
@@ -36,6 +37,19 @@ const _guestOnly = {'/login', '/register', '/forgot-password'};
 
 class _SessionListenable extends ChangeNotifier {
   void notify() => notifyListeners();
+}
+
+/// Racines des onglets : on y va (`go`) au lieu d'empiler un second exemplaire.
+const tabRoots = {'/', '/tickets', '/wallet', '/fund', '/profile'};
+
+/// Ouvre une route reçue du serveur (notification, push) ; ignore ce qui n'est pas un chemin.
+void openRoute(GoRouter router, String? route) {
+  if (route == null || !route.startsWith('/')) return;
+  if (tabRoots.contains(Uri.parse(route).path)) {
+    router.go(route);
+  } else {
+    router.push(route);
+  }
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -139,6 +153,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => StoryScreen(story: state.extra! as Story),
       ),
       GoRoute(path: '/impact', builder: (_, _) => const ImpactScreen()),
+      GoRoute(path: '/notifications', builder: (_, _) => const NotificationsScreen()),
       GoRoute(
         path: '/pages/:slug',
         builder: (_, state) => PageScreen(slug: state.pathParameters['slug']!),
