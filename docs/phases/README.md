@@ -12,7 +12,7 @@ lancer un lot, vérifier que le précédent est fusionné dans `develop` et que 
 | 4 | [lot-4-tirage-physique.md](lot-4-tirage-physique.md) | fait |
 | 5 | [lot-5-fonds-sponsors-impact.md](lot-5-fonds-sponsors-impact.md) | fait |
 | 6 | [lot-6-app-flutter.md](lot-6-app-flutter.md) | fait |
-| 7 | [lot-7-notifications-exploitation.md](lot-7-notifications-exploitation.md) | à faire |
+| 7 | [lot-7-notifications-exploitation.md](lot-7-notifications-exploitation.md) | fait |
 | 8 | [lot-8-recette-pilote.md](lot-8-recette-pilote.md) | à faire |
 
 La numérotation diffère légèrement du plan du cahier des charges : les notifications et
