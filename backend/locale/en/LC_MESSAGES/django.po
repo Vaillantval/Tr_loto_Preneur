@@ -3882,3 +3882,11 @@ msgstr "carried over to the next draw"
 #: apps/notifications/tasks.py
 msgid "tirage maintenu"
 msgstr "draw maintained"
+
+#: apps/core/uploads.py
+msgid "Le contenu du fichier ne correspond pas à son extension."
+msgstr "The file content does not match its extension."
+
+#: apps/core/uploads.py
+msgid "Type de fichier non autorisé. Formats acceptés : %(formats)s."
+msgstr "File type not allowed. Accepted formats: %(formats)s."

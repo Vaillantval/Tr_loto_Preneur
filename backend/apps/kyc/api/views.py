@@ -5,6 +5,7 @@ from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.core.uploads import validate_document, validate_image
 from apps.kyc import services
 from apps.kyc.models import KYCDocument, KYCProfile
 
@@ -39,9 +40,9 @@ class KYCSubmitSerializer(serializers.Serializer):
     level = serializers.ChoiceField(choices=[1, 2])
     id_type = serializers.ChoiceField(choices=["cin", "nif", "passport"])
     id_number = serializers.CharField(min_length=4, max_length=30)
-    id_front = serializers.FileField(required=False)
-    id_back = serializers.FileField(required=False)
-    selfie = serializers.FileField(required=False)
+    id_front = serializers.FileField(required=False, validators=[validate_document])
+    id_back = serializers.FileField(required=False, validators=[validate_document])
+    selfie = serializers.FileField(required=False, validators=[validate_image])
 
     def validate(self, attrs):
         for kind in KYCDocument.Kind.values:
