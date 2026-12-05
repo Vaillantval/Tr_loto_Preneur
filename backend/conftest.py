@@ -77,3 +77,15 @@ def auth_client(player):
     client = APIClient()
     client.force_authenticate(player)
     return client
+
+
+@pytest.fixture
+def send_now(monkeypatch):
+    """Exécute immédiatement les envois programmés après validation (`on_commit`)."""
+    from apps.accounts.sms import ConsoleSmsProvider
+    from apps.notifications.channels import ConsolePushSender
+
+    monkeypatch.setattr("apps.notifications.services.after_commit", lambda fn: fn())
+    ConsolePushSender.outbox.clear()
+    ConsoleSmsProvider.sent.clear()
+    return {"push": ConsolePushSender.outbox, "sms": ConsoleSmsProvider.sent}

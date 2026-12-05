@@ -5,6 +5,7 @@ from pathlib import Path
 
 import django.conf.locale
 import environ
+from celery.schedules import crontab
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
@@ -49,6 +50,8 @@ INSTALLED_APPS = [
     "apps.sponsors",
     "apps.fund",
     "apps.impact",
+    "apps.notifications",
+    "apps.ops",
 ]
 
 MIDDLEWARE = [
@@ -136,6 +139,25 @@ SMS_PROVIDER = env("SMS_PROVIDER", default="console")
 TWILIO_ACCOUNT_SID = env("TWILIO_ACCOUNT_SID", default="")
 TWILIO_AUTH_TOKEN = env("TWILIO_AUTH_TOKEN", default="")
 TWILIO_VERIFY_SERVICE_SID = env("TWILIO_VERIFY_SERVICE_SID", default="")
+# SMS transactionnels (gain, annulation, retrait échoué) : service de messagerie Twilio
+TWILIO_MESSAGING_SERVICE_SID = env("TWILIO_MESSAGING_SERVICE_SID", default="")
+
+# Notifications (lot 7)
+# Push : compte de service Firebase (JSON complet) ; vide ou démo = push simulé.
+FIREBASE_CREDENTIALS_JSON = env("FIREBASE_CREDENTIALS_JSON", default="")
+# Email : Resend en production ; console en démo / sans clé.
+RESEND_API_KEY = env("RESEND_API_KEY", default="")
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="LotoPreneur <noreply@lotopreneur.ht>")
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
+EMAIL_BACKEND = (
+    "apps.notifications.channels.ResendEmailBackend"
+    if RESEND_API_KEY and APP_ENVIRONMENT == "production"
+    else "django.core.mail.backends.console.EmailBackend"
+)
+
+# Exploitation : destinataires supplémentaires des alertes, rétention des sauvegardes
+ALERT_EMAILS = env.list("ALERT_EMAILS", default=[])
+BACKUP_RETENTION_DAYS = env.int("BACKUP_RETENTION_DAYS", default=30)
 OTP_TTL_MINUTES = 10
 OTP_MAX_ATTEMPTS = 5
 
@@ -222,6 +244,17 @@ if R2_BUCKET_NAME:
                 "querystring_expire": 300,
             },
         },
+        # Sauvegardes PostgreSQL quotidiennes (rétention BACKUP_RETENTION_DAYS)
+        "backups": {
+            "BACKEND": "storages.backends.s3.S3Storage",
+            "OPTIONS": {
+                **_r2_options,
+                "bucket_name": env("R2_BACKUP_BUCKET_NAME", default=R2_BUCKET_NAME),
+                "location": "db",
+                "querystring_auth": True,
+                "querystring_expire": 300,
+            },
+        },
         "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
     }
 else:
@@ -230,6 +263,10 @@ else:
         "private": {
             "BACKEND": "django.core.files.storage.FileSystemStorage",
             "OPTIONS": {"location": BASE_DIR / "private_media", "base_url": "/private/"},
+        },
+        "backups": {
+            "BACKEND": "django.core.files.storage.FileSystemStorage",
+            "OPTIONS": {"location": BASE_DIR / "backups"},
         },
         "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
     }
@@ -323,6 +360,12 @@ CELERY_BEAT_SCHEDULE = {
     },
     "impact-snapshot": {"task": "apps.impact.tasks.compute_snapshot", "schedule": 24 * 3600.0},
     "purge-idempotency": {"task": "apps.core.tasks.purge_idempotency_keys", "schedule": 6 * 3600.0},
+    "draws-overdue": {"task": "apps.ops.tasks.check_overdue_draws", "schedule": 600.0},
+    "audit-chain": {
+        "task": "apps.ops.tasks.verify_audit_chain",
+        "schedule": crontab(hour=3, minute=15),
+    },
+    "db-backup": {"task": "apps.ops.tasks.nightly_backup", "schedule": crontab(hour=2, minute=30)},
 }
 # Les retraits passent par une file dédiée, consommée par un worker à concurrence 1.
 CELERY_TASK_ROUTES = {

@@ -30,6 +30,10 @@ class SmsProvider:
     def check(self, phone_number: str, code: str, provider_ref: str = "") -> bool:
         raise NotImplementedError
 
+    def send_text(self, phone_number: str, body: str) -> str:
+        """SMS transactionnel (gain, annulation, retrait échoué) ; retourne une référence."""
+        raise NotImplementedError
+
 
 class ConsoleSmsProvider(SmsProvider):
     name = "console"
@@ -43,6 +47,13 @@ class ConsoleSmsProvider(SmsProvider):
     def check(self, phone_number, code, provider_ref=""):
         return code == DEMO_CODE
 
+    sent: list[dict] = []
+
+    def send_text(self, phone_number, body):
+        ConsoleSmsProvider.sent.append({"to": phone_number, "body": body})
+        logger.info("SMS simulé pour %s••••%s : %s", phone_number[:5], phone_number[-2:], body)
+        return "console"
+
 
 class TwilioVerifyProvider(SmsProvider):
     name = "twilio"
@@ -55,6 +66,27 @@ class TwilioVerifyProvider(SmsProvider):
         self.service = settings.TWILIO_VERIFY_SERVICE_SID
         if not (self.sid and self.token and self.service):
             raise SmsProviderError("Configuration Twilio incomplète.")
+
+    def send_text(self, phone_number, body):
+        """API Messages de Twilio (service de messagerie configuré)."""
+        if not settings.TWILIO_MESSAGING_SERVICE_SID:
+            raise SmsProviderError("TWILIO_MESSAGING_SERVICE_SID manquant.")
+        try:
+            response = requests.post(
+                f"https://api.twilio.com/2010-04-01/Accounts/{self.sid}/Messages.json",
+                data={
+                    "To": f"+{phone_number}",
+                    "MessagingServiceSid": settings.TWILIO_MESSAGING_SERVICE_SID,
+                    "Body": body,
+                },
+                auth=(self.sid, self.token),
+                timeout=self.timeout,
+            )
+        except requests.RequestException as exc:
+            raise SmsProviderError("Twilio injoignable.") from exc
+        if response.status_code >= 400:
+            raise SmsProviderError(f"Envoi SMS refusé par Twilio ({response.status_code}).")
+        return response.json().get("sid", "")
 
     def _post(self, path, data):
         try:

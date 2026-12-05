@@ -18,3 +18,9 @@ STORAGES = {
 ADMIN_REQUIRE_OTP = False
 THROTTLING_ENABLED = False
 SMS_PROVIDER = "console"
+EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
+FIREBASE_CREDENTIALS_JSON = ""
+STORAGES = {
+    **STORAGES,
+    "backups": {"BACKEND": "django.core.files.storage.InMemoryStorage"},
+}

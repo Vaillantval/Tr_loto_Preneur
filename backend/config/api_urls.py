@@ -12,6 +12,7 @@ urlpatterns = [
     path("", include("apps.payments.api.urls")),
     path("", include("apps.draws.api.urls")),
     path("", include("apps.fund.api.urls")),
+    path("", include("apps.notifications.api.urls")),
     path("impact/", ImpactView.as_view(), name="api-impact"),
     path("sponsors/", SponsorListView.as_view(), name="api-sponsors"),
 ]
