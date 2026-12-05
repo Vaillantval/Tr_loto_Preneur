@@ -1,0 +1,23 @@
+{
+ "status": 200,
+ "body": {
+  "next": null,
+  "previous": null,
+  "results": [
+   {
+    "id": "4075791b-8af4-4275-a044-87daf18bcf95",
+    "reference": "WD-E7F11547E8C1493EAE60",
+    "amount": "100.00",
+    "fee": "2.50",
+    "method": "moncash",
+    "recipient": "50937••••56",
+    "status": "queued",
+    "status_label": "En file d'attente",
+    "queue_position": 1,
+    "failure_reason": "",
+    "created_at": "2026-12-04T19:05:23.198030-05:00",
+    "completed_at": null
+   }
+  ]
+ }
+}

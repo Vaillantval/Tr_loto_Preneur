@@ -1,0 +1,129 @@
+{
+ "status": 200,
+ "body": {
+  "draw": "0ec8452f-a0db-4f09-8204-81eef6f9357a",
+  "published_at": "2026-12-05T02:05:32.580765Z",
+  "winners": [
+   {
+    "pool": "OUE",
+    "rank": 1,
+    "order_number": 17,
+    "ticket": "LP-2026W49-OUE-W4QKCV",
+    "player": "5c3060f15597",
+    "amount": "250.00"
+   }
+  ],
+  "pools": [
+   {
+    "key": "ART",
+    "department": "ART",
+    "department_name": "Artibonite",
+    "status": "drawn",
+    "status_label": "Tiré",
+    "winners_count": 1,
+    "prize_amount": null,
+    "tickets_sold": 0,
+    "prize_total": "0.00"
+   },
+   {
+    "key": "CEN",
+    "department": "CEN",
+    "department_name": "Centre",
+    "status": "drawn",
+    "status_label": "Tiré",
+    "winners_count": 1,
+    "prize_amount": null,
+    "tickets_sold": 0,
+    "prize_total": "0.00"
+   },
+   {
+    "key": "GRA",
+    "department": "GRA",
+    "department_name": "Grand'Anse",
+    "status": "drawn",
+    "status_label": "Tiré",
+    "winners_count": 1,
+    "prize_amount": null,
+    "tickets_sold": 0,
+    "prize_total": "0.00"
+   },
+   {
+    "key": "NIP",
+    "department": "NIP",
+    "department_name": "Nippes",
+    "status": "drawn",
+    "status_label": "Tiré",
+    "winners_count": 1,
+    "prize_amount": null,
+    "tickets_sold": 0,
+    "prize_total": "0.00"
+   },
+   {
+    "key": "NRD",
+    "department": "NRD",
+    "department_name": "Nord",
+    "status": "drawn",
+    "status_label": "Tiré",
+    "winners_count": 1,
+    "prize_amount": null,
+    "tickets_sold": 0,
+    "prize_total": "0.00"
+   },
+   {
+    "key": "NRE",
+    "department": "NRE",
+    "department_name": "Nord-Est",
+    "status": "drawn",
+    "status_label": "Tiré",
+    "winners_count": 1,
+    "prize_amount": null,
+    "tickets_sold": 0,
+    "prize_total": "0.00"
+   },
+   {
+    "key": "NRO",
+    "department": "NRO",
+    "department_name": "Nord-Ouest",
+    "status": "drawn",
+    "status_label": "Tiré",
+    "winners_count": 1,
+    "prize_amount": null,
+    "tickets_sold": 0,
+    "prize_total": "0.00"
+   },
+   {
+    "key": "OUE",
+    "department": "OUE",
+    "department_name": "Ouest",
+    "status": "drawn",
+    "status_label": "Tiré",
+    "winners_count": 1,
+    "prize_amount": null,
+    "tickets_sold": 20,
+    "prize_total": "250.00"
+   },
+   {
+    "key": "SDE",
+    "department": "SDE",
+    "department_name": "Sud-Est",
+    "status": "drawn",
+    "status_label": "Tiré",
+    "winners_count": 1,
+    "prize_amount": null,
+    "tickets_sold": 0,
+    "prize_total": "0.00"
+   },
+   {
+    "key": "SUD",
+    "department": "SUD",
+    "department_name": "Sud",
+    "status": "drawn",
+    "status_label": "Tiré",
+    "winners_count": 1,
+    "prize_amount": null,
+    "tickets_sold": 0,
+    "prize_total": "0.00"
+   }
+  ]
+ }
+}

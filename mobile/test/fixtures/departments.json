@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "body": [
+  {
+   "code": "ART",
+   "name": "Artibonite"
+  },
+  {
+   "code": "CEN",
+   "name": "Centre"
+  },
+  {
+   "code": "GRA",
+   "name": "Grand'Anse"
+  },
+  {
+   "code": "NIP",
+   "name": "Nippes"
+  },
+  {
+   "code": "NRD",
+   "name": "Nord"
+  },
+  {
+   "code": "NRE",
+   "name": "Nord-Est"
+  },
+  {
+   "code": "NRO",
+   "name": "Nord-Ouest"
+  },
+  {
+   "code": "OUE",
+   "name": "Ouest"
+  },
+  {
+   "code": "SUD",
+   "name": "Sud"
+  },
+  {
+   "code": "SDE",
+   "name": "Sud-Est"
+  }
+ ]
+}

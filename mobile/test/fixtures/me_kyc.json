@@ -1,0 +1,12 @@
+{
+ "status": 200,
+ "body": {
+  "level": 0,
+  "requested_level": 0,
+  "status": "none",
+  "id_type": "",
+  "submitted_at": null,
+  "documents": [],
+  "last_rejection_reason": null
+ }
+}
