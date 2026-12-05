@@ -32,11 +32,22 @@ def health(request):
     except Exception:  # noqa: BLE001
         checks["cache"] = "error"
     beat = cache.get(HEARTBEAT_KEY) if checks.get("cache") == "ok" else None
+    age = None
     if beat:
         age = (timezone.now() - datetime.fromisoformat(beat)).total_seconds()
         checks["celery"] = "ok" if age <= HEARTBEAT_MAX_AGE_SECONDS else "stale"
     else:
         checks["celery"] = "unknown"
+    if checks["celery"] == "stale" and status == 200:
+        from apps.ops.services import check_celery_heartbeat
+
+        check_celery_heartbeat(age)
+    # Solde PlopPlop : relevé chaque heure par Celery, jamais interrogé ici.
+    if checks.get("cache") == "ok":
+        balance_seen = cache.get("payments:merchant-balance") is not None
+        checks["plopplop"] = "ok" if balance_seen else "unknown"
+        if cache.get("payments:merchant-balance-low"):
+            checks["plopplop"] = "low_balance"
     checks["status"] = "ok" if status == 200 else "error"
     return JsonResponse(checks, status=status)
 

@@ -16,4 +16,12 @@ def check_ledger_task():
     if problems:
         logger.error("Anomalies du registre : %s", problems)
         record("ledger.check_failed", after={"problems": problems[:50]})
+        from apps.ops.alerts import raise_alert
+
+        raise_alert(
+            "ledger_mismatch",
+            "Écart dans le registre comptable",
+            f"{len(problems)} anomalie(s) détectée(s) par check_ledger :\n"
+            + "\n".join(str(p) for p in problems[:20]),
+        )
     return len(problems)
