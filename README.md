@@ -71,7 +71,10 @@ la CI GitHub Actions.
 
 Variables à définir (voir `backend/.env.example`) : `DJANGO_SETTINGS_MODULE=config.settings.prod`,
 `SECRET_KEY`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DATABASE_URL` et `REDIS_URL`
-(références Railway), `APP_ENVIRONMENT` (`demo` ou `production`), variables R2, `SENTRY_DSN`.
+(références Railway), `APP_ENVIRONMENT` (`demo` ou `production`), variables R2 (deux buckets :
+`R2_BUCKET_NAME` pour les médias publics, `R2_PRIVATE_BUCKET_NAME` jamais public pour les
+documents et les sauvegardes ; le déploiement est bloqué s'ils sont confondus alors que
+`R2_PUBLIC_DOMAIN` est défini), `SENTRY_DSN`. Procédure complète : `docs/mise-en-production.md`.
 Les migrations s'exécutent en pre-deploy, `collectstatic` au build, et `/health/` sert de
 healthcheck.
 
@@ -103,7 +106,7 @@ retraits suspendue), sauvegarde échouée, et Celery muet. Ce dernier cas est d�
 (UptimeRobot, Better Stack…) qui appelle `/health/` toutes les 5 minutes.
 
 **Sauvegardes** : `pg_dump` chaque nuit à 2 h 30 vers R2 (préfixe `db/backups/…`, bucket
-`R2_BACKUP_BUCKET_NAME`, par défaut celui des médias), rétention `BACKUP_RETENTION_DAYS` (30).
+`R2_BACKUP_BUCKET_NAME`, par défaut le bucket privé `R2_PRIVATE_BUCKET_NAME`), rétention `BACKUP_RETENTION_DAYS` (30).
 Le service **worker** a besoin du client PostgreSQL : variable Railway
 `RAILPACK_DEPLOY_APT_PACKAGES=postgresql-client` (version ≥ celle du serveur). Sauvegarde
 manuelle : `python manage.py backup_db`. Restauration (testée) :

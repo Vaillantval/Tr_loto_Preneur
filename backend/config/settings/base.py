@@ -214,6 +214,11 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 R2_BUCKET_NAME = env("R2_BUCKET_NAME", default="")
+# Documents privés et sauvegardes : bucket distinct, jamais exposé publiquement (contrôle
+# `core.E001` si le bucket public est servi par un domaine et partagé avec eux).
+R2_PRIVATE_BUCKET_NAME = env("R2_PRIVATE_BUCKET_NAME", default=R2_BUCKET_NAME)
+R2_BACKUP_BUCKET_NAME = env("R2_BACKUP_BUCKET_NAME", default=R2_PRIVATE_BUCKET_NAME)
+R2_PUBLIC_DOMAIN = env("R2_PUBLIC_DOMAIN", default="")
 if R2_BUCKET_NAME:
     _r2_options = {
         "access_key": env("R2_ACCESS_KEY_ID"),
@@ -224,7 +229,7 @@ if R2_BUCKET_NAME:
         "signature_version": "s3v4",
         "file_overwrite": False,
     }
-    _public_domain = env("R2_PUBLIC_DOMAIN", default="")
+    _public_domain = R2_PUBLIC_DOMAIN
     STORAGES = {
         # Médias publics (logos, images de pages)
         "default": {
@@ -241,6 +246,7 @@ if R2_BUCKET_NAME:
             "BACKEND": "storages.backends.s3.S3Storage",
             "OPTIONS": {
                 **_r2_options,
+                "bucket_name": R2_PRIVATE_BUCKET_NAME,
                 "location": "private",
                 "querystring_auth": True,
                 "querystring_expire": 300,
@@ -251,7 +257,7 @@ if R2_BUCKET_NAME:
             "BACKEND": "storages.backends.s3.S3Storage",
             "OPTIONS": {
                 **_r2_options,
-                "bucket_name": env("R2_BACKUP_BUCKET_NAME", default=R2_BUCKET_NAME),
+                "bucket_name": R2_BACKUP_BUCKET_NAME,
                 "location": "db",
                 "querystring_auth": True,
                 "querystring_expire": 300,

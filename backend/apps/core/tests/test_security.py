@@ -420,3 +420,20 @@ def test_no_secret_in_repository():
 def test_url_routes_do_not_expose_private_media():
     routes = [str(p.pattern) for p in get_resolver().url_patterns]
     assert not any(r.startswith("private") for r in routes)
+
+
+def test_private_documents_never_share_the_public_bucket(settings):
+    from apps.core.checks import private_storage_not_public
+
+    settings.R2_BUCKET_NAME = "lotopreneur-media"
+    settings.R2_PUBLIC_DOMAIN = "media.lotopreneur.ht"
+    settings.R2_PRIVATE_BUCKET_NAME = "lotopreneur-media"
+    settings.R2_BACKUP_BUCKET_NAME = "lotopreneur-private"
+    errors = private_storage_not_public(None)
+    assert [e.id for e in errors] == ["core.E001"]
+    assert "R2_PRIVATE_BUCKET_NAME" in errors[0].msg
+    settings.R2_PRIVATE_BUCKET_NAME = "lotopreneur-private"
+    assert private_storage_not_public(None) == []
+    settings.R2_PUBLIC_DOMAIN = ""
+    settings.R2_PRIVATE_BUCKET_NAME = "lotopreneur-media"
+    assert private_storage_not_public(None) == []
