@@ -140,7 +140,33 @@ tranches, suivi, récits, abondement mensuel, sponsors) est décrit dans le `REA
 - un récit ne se publie qu'avec le consentement écrit signé ;
 - le tableau d'impact public ne montre que des agrégats.
 
-## 9. Contrôles quotidiens
+## 9. Application mobile
+
+**Lien à communiquer : `https://<domaine>/app/`** (toujours le même). Il envoie un téléphone
+Android vers l'APK, un iPhone vers la version iOS si elle existe, et un ordinateur vers la page
+`/telecharger/` (instructions d'installation et QR code à imprimer sur les affiches).
+
+**Publier une nouvelle version** : « Versions de l'application » → ajouter.
+
+1. Plateforme, numéro de version (ex. `1.0.1`) et numéro de build (toujours plus grand que le
+   précédent).
+2. Android : déposer l'APK signé **ou** coller le lien de la release GitHub. iOS : lien App Store
+   ou TestFlight.
+3. Système minimum (« Android 7.0 ») et nouveautés dans les trois langues.
+4. Cocher « publiée » et enregistrer. La version publiée la plus récente devient celle du lien ;
+   la taille et l'empreinte SHA-256 de l'APK déposé sont calculées et affichées aux joueurs, et le
+   nombre de téléchargements est compté.
+
+Pour retirer une version défectueuse, décocher « publiée » : le lien revient à la version
+publiée précédente (ou à la dernière release GitHub). Pour obliger les joueurs à mettre à jour,
+relever la version minimale dans « Paramètres de la plateforme » (superadmin). N'utiliser que
+des APK signés avec la clé de l'opérateur.
+
+**Bannière du site** : « Identité du site » → Application mobile. Activée par défaut, elle
+invite les visiteurs à installer l'app ; le texte peut être remplacé (trois langues). Chaque
+visiteur peut la masquer 30 jours (« Plus tard »).
+
+## 10. Contrôles quotidiens
 
 - **Alertes d'exploitation** : écart du registre, chaîne d'audit rompue, tirage non publié,
   solde marchand bas, sauvegarde échouée, Celery muet. Chaque alerte arrive aussi par email.
@@ -181,6 +207,11 @@ epi konfime remiz la. Gen ki pa reklame nan delè a ale nan Fon depatman an.
 **Retrè** : yo pati youn apre lòt. Yon retrè « Envoyé, en attente de confirmation » pa janm
 voye ankò : sèvi ak « Vérifier l'issue auprès de PlopPlop ». Si alèt « solde marchand
 insuffisant » parèt, mete lajan sou kont machann PlopPlop la; fil la ap reprann poukont li.
+
+**Aplikasyon mobil** : lyen pou pataje a toujou menm nan : `https://<domèn>/app/`. Pou mete
+yon nouvo vèsyon, ale nan « Versions de l'application », mete nimewo vèsyon an, APK ki siyen an
+oswa lyen GitHub la, sa ki nouvo yo, epi koche « publiée ». Banyè sou sit la jere nan « Identité
+du site ».
 
 **Chak jou** : gade « Alertes d'exploitation », « Sauvegardes de la base » ak « Validations à
 deux ».

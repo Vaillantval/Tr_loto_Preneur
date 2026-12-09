@@ -80,10 +80,14 @@ dans le back-office, sans nouvelle version de l'app).
   (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). En CI : secrets
   `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`,
   `ANDROID_KEY_PASSWORD`. Sans clé, l'APK est signé avec la clé de debug (démo uniquement).
-- Un tag `mobile-vX.Y.Z` publie l'APK en release GitHub. Ensuite : déposer l'APK sur R2 et
-  renseigner la version et le lien dans les paramètres de la plateforme (`app-version/`). Si la
-  version minimale est relevée, les anciennes versions affichent l'écran de mise à jour
-  obligatoire.
+- Publication : `API_BASE_URL=https://<domaine> ./scripts/release_android.sh` (ou un tag
+  `mobile-vX.Y.Z` en CI) construit l'APK signé et crée la release GitHub « latest » avec l'asset
+  `lotopreneur.apk`. Le site redirige son lien unique `/app/android/` vers
+  `…/releases/latest/download/lotopreneur.apk` tant que le back-office n'a pas d'autre version
+  publiée (« Versions de l'application » : APK déposé ou lien, nouveautés, SHA-256).
+- L'app lit `app.latest_version` et `app.apk_url` (`/app/android/`) dans `config/` ; si la
+  version minimale (« Paramètres de la plateforme ») est relevée, les anciennes versions
+  affichent l'écran de mise à jour obligatoire.
 
 ## Limites connues
 

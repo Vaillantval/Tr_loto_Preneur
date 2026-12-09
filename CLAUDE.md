@@ -98,6 +98,11 @@ celery -A config worker -B -l info -Q default,withdrawals  # worker + beat en lo
   `validate_image`, `validate_video` : extension **et** signature du contenu), y compris dans les
   serializers DRF (le validateur du modèle n'y est pas appelé) ; documents sensibles dans le
   stockage `private` (bucket `R2_PRIVATE_BUCKET_NAME`, jamais public).
+- Stockage : volume Railway par défaut (`DATA_DIR` / `RAILWAY_VOLUME_MOUNT_PATH`, service unique
+  `APP_PROCESSES=all`) ; documents privés servis par `apps.core.media` sur lien signé
+  (`apps.core.storage`) ; R2 en option.
+- Versions de l'app : `apps.releases` ; lien unique `/app/` (jamais d'URL d'APK en dur ailleurs).
+- Pas de JavaScript en ligne (CSP `script-src 'self'`) : fichiers dans `static/js/`.
 - Recette, charge et mise en production : `docs/recette.md`, `backend/loadtest/`,
   `docs/mise-en-production.md`, `docs/guide-administrateur.md`.
 - Ruff (ligne 100). Noms de code en anglais, textes utilisateur et commentaires en français.

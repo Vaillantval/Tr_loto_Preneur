@@ -57,24 +57,24 @@ ruff check . && ruff format --check .
 Un projet Railway par opérateur, avec deux environnements : `demo` (branche `develop`) et
 `production` (branche `main`).
 
-| Service | Root directory | Fichier de configuration |
-| --- | --- | --- |
-| web | `backend` | `backend/railway.json` |
-| worker | `backend` | `backend/railway.worker.json` |
-| beat | `backend` | `backend/railway.beat.json` (une seule instance) |
-| withdrawals | `backend` | `backend/railway.withdrawals.json` (une seule instance, file des retraits) |
-| PostgreSQL, Redis | — | plugins Railway |
+**Mode retenu : volume Railway.** Un seul service `web` (root directory `backend`, fichier
+`backend/railway.json`, **Wait for CI**) porte le volume des fichiers déposés et fait tourner,
+avec `APP_PROCESSES=all`, le site, les workers Celery (file par défaut et file des retraits) et
+beat (`scripts/start.sh` → `Procfile.volume`). Plugins PostgreSQL et Redis. Le volume
+(détecté via `RAILWAY_VOLUME_MOUNT_PATH`) contient `media/`, `private_media/` (documents servis
+uniquement par lien signé de 5 min) et `backups/` ; activer les sauvegardes Railway du volume et
+de PostgreSQL.
 
-Pour chaque service : connecter le dépôt GitHub, choisir la branche, indiquer le root directory
-et le chemin du fichier de configuration, activer **Wait for CI** pour que le déploiement attende
-la CI GitHub Actions.
+Option R2 (plusieurs instances web) : ne pas définir `APP_PROCESSES`, ajouter les services
+`worker`, `beat` et `withdrawals` (`railway.worker.json`, `railway.beat.json`,
+`railway.withdrawals.json`, une instance pour les deux derniers) et les variables R2 (deux
+buckets : `R2_BUCKET_NAME` public, `R2_PRIVATE_BUCKET_NAME` jamais public ; le déploiement est
+bloqué s'ils sont confondus alors que `R2_PUBLIC_DOMAIN` est défini).
 
 Variables à définir (voir `backend/.env.example`) : `DJANGO_SETTINGS_MODULE=config.settings.prod`,
 `SECRET_KEY`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DATABASE_URL` et `REDIS_URL`
-(références Railway), `APP_ENVIRONMENT` (`demo` ou `production`), variables R2 (deux buckets :
-`R2_BUCKET_NAME` pour les médias publics, `R2_PRIVATE_BUCKET_NAME` jamais public pour les
-documents et les sauvegardes ; le déploiement est bloqué s'ils sont confondus alors que
-`R2_PUBLIC_DOMAIN` est défini), `SENTRY_DSN`. Procédure complète : `docs/mise-en-production.md`.
+(références Railway), `APP_ENVIRONMENT` (`demo` ou `production`), `APP_PROCESSES=all`,
+`SENTRY_DSN`. Procédure complète : `docs/mise-en-production.md`.
 Les migrations s'exécutent en pre-deploy, `collectstatic` au build, et `/health/` sert de
 healthcheck.
 
@@ -105,9 +105,10 @@ retraits suspendue), sauvegarde échouée, et Celery muet. Ce dernier cas est d�
 `/health/`, qui envoie l'email sans passer par Celery : configurer une sonde externe
 (UptimeRobot, Better Stack…) qui appelle `/health/` toutes les 5 minutes.
 
-**Sauvegardes** : `pg_dump` chaque nuit à 2 h 30 vers R2 (préfixe `db/backups/…`, bucket
-`R2_BACKUP_BUCKET_NAME`, par défaut le bucket privé `R2_PRIVATE_BUCKET_NAME`), rétention `BACKUP_RETENTION_DAYS` (30).
-Le service **worker** a besoin du client PostgreSQL : variable Railway
+**Sauvegardes** : `pg_dump` chaque nuit à 2 h 30 vers le stockage `backups` (dossier
+`backups/` du volume ; avec R2, bucket `R2_BACKUP_BUCKET_NAME`, par défaut le bucket privé),
+rétention `BACKUP_RETENTION_DAYS` (30).
+Le service qui lance les workers (`web` en mode volume) a besoin du client PostgreSQL : variable Railway
 `RAILPACK_DEPLOY_APT_PACKAGES=postgresql-client` (version ≥ celle du serveur). Sauvegarde
 manuelle : `python manage.py backup_db`. Restauration (testée) :
 

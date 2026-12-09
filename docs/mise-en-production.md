@@ -11,9 +11,8 @@ en production majeure.
 - [ ] GitHub : dépôt, branches `develop` (démo) et `main` (production) protégées, PR relue
       obligatoire vers `main`.
 - [ ] Railway : projet de l'opérateur, environnements `demo` et `production`.
-- [ ] Cloudflare R2 : **deux buckets** — `…-media` (public, servi par `media.<domaine>`) et
-      `…-private` (jamais public : pas de domaine, pas d'accès `r2.dev`) ; une clé API limitée à
-      ces deux buckets.
+- [ ] Stockage des fichiers : **volume Railway** (choix retenu, voir §2). Option R2 seulement
+      si plusieurs instances web deviennent nécessaires (deux buckets, le privé jamais public).
 - [ ] PlopPlop : compte marchand de production, `client_id` / `client_secret`, compte de test.
 - [ ] Twilio : service Verify (OTP) et Messaging Service (SMS), expéditeur validé pour Haïti.
 - [ ] Firebase : projet de l'opérateur, compte de service (JSON), `google-services.json` pour
@@ -22,19 +21,28 @@ en production majeure.
 - [ ] Sentry : projet Django.
 - [ ] Sonde externe (UptimeRobot, Better Stack…).
 
-## 2. Services Railway
+## 2. Services Railway (mode volume)
 
-Pour chaque environnement, créer les services ci-dessous (root directory `backend`), connecter
-le dépôt, choisir la branche (`develop` pour la démo, `main` pour la production) et activer
-**Wait for CI**.
+Un volume Railway ne se monte que sur **un** service et interdit les réplicas. Le site, les
+workers Celery et beat tournent donc dans **un seul service** qui porte le volume
+(`APP_PROCESSES=all`, `backend/scripts/start.sh` → `Procfile.volume`). Si un processus
+s'arrête, le service entier redémarre.
 
-| Service | Fichier de configuration | Instances |
-| --- | --- | --- |
-| web | `backend/railway.json` | 1 ou plus |
-| worker | `backend/railway.worker.json` | 1 ou plus |
-| beat | `backend/railway.beat.json` | **1 seule** |
-| withdrawals | `backend/railway.withdrawals.json` | **1 seule** (file des retraits) |
-| PostgreSQL, Redis | plugins Railway | — |
+Pour chaque environnement (branche `develop` pour la démo, `main` pour la production) :
+
+| Élément | Réglage |
+| --- | --- |
+| Service `web` | root directory `backend`, configuration `backend/railway.json`, **Wait for CI**, 1 instance |
+| Volume | attaché au service `web`, point de montage `/data` (détecté par `RAILWAY_VOLUME_MOUNT_PATH`) ; taille selon le plan, extensible plus tard |
+| Sauvegardes du volume | Railway → volume → *Backups* : sauvegardes automatiques quotidiennes |
+| PostgreSQL, Redis | plugins Railway ; activer aussi les sauvegardes de PostgreSQL |
+| Anciens services `worker`, `beat`, `withdrawals` | **à supprimer** s'ils existent (sinon beat et la file des retraits tourneraient deux fois) |
+
+Le volume contient `media/` (logos, images, APK déposés), `private_media/` (KYC, dossiers du
+Fonds, PV : servis uniquement par lien signé de 5 minutes) et `backups/` (sauvegardes de la
+base). Les sauvegardes de la base étant sur le même volume, les sauvegardes Railway du volume
+et de PostgreSQL sont indispensables. Un redéploiement coupe le service quelques secondes
+(limite des volumes).
 
 ## 3. Variables d'environnement (production)
 
@@ -50,9 +58,9 @@ dépôt. Générer `SECRET_KEY` avec
 | `ALLOWED_HOSTS` | `<domaine>,www.<domaine>` |
 | `CSRF_TRUSTED_ORIGINS` | `https://<domaine>,https://www.<domaine>` |
 | `DATABASE_URL`, `REDIS_URL` | références Railway (`${{Postgres.DATABASE_URL}}`, `${{Redis.REDIS_URL}}`) |
-| `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_ENDPOINT_URL` | clé R2 |
-| `R2_BUCKET_NAME`, `R2_PUBLIC_DOMAIN` | bucket public et son domaine |
-| `R2_PRIVATE_BUCKET_NAME` | bucket privé (documents et sauvegardes) — **obligatoire** : le déploiement échoue (`core.E001`) s'il est égal au bucket public |
+| `APP_PROCESSES` | `all` (site + workers + beat dans le service qui porte le volume) |
+| `R2_…` | **ne pas définir** en mode volume (si `R2_BUCKET_NAME` est défini, les fichiers partent sur R2) |
+| `DEFAULT_ANDROID_DOWNLOAD_URL` | facultatif ; par défaut l'APK de la dernière release GitHub |
 | `PLOPPLOP_BASE_URL`, `PLOPPLOP_CLIENT_ID`, `PLOPPLOP_CLIENT_SECRET` | compte de production |
 | `SMS_PROVIDER` | `twilio` |
 | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_VERIFY_SERVICE_SID`, `TWILIO_MESSAGING_SERVICE_SID` | Twilio |
@@ -62,13 +70,12 @@ dépôt. Générer `SECRET_KEY` avec
 | `SENTRY_DSN` | Sentry |
 | `ADMIN_REQUIRE_OTP` | `True` (valeur par défaut) |
 | `API_DOCS_ENABLED` | `False` (valeur par défaut) |
-| `RAILPACK_DEPLOY_APT_PACKAGES` | `postgresql-client` (service **worker**, pour les sauvegardes) |
+| `RAILPACK_DEPLOY_APT_PACKAGES` | `postgresql-client` (pour les sauvegardes `pg_dump`) |
 
 ## 4. Domaine et PlopPlop
 
 - [ ] Railway → service web → *Custom domain* : `<domaine>` et `www.<domaine>` ; créer les
       enregistrements CNAME indiqués chez le registrar ; attendre le certificat TLS.
-- [ ] Domaine `media.<domaine>` sur le bucket R2 public.
 - [ ] Espace marchand PlopPlop :
   - `lien_retour` = `https://<domaine>/paiement/retour/`
   - `webhook_url` = `https://<domaine>/api/v1/webhooks/plopplop/`
@@ -114,16 +121,30 @@ Avant toute fusion vers `main`, sur l'environnement Railway de démo :
 
 ## 7. Application Android
 
+Le lien à communiquer (site, réseaux sociaux, affiches avec le QR code de `/telecharger/`) est
+**toujours le même** : `https://<domaine>/app/`. Il envoie un téléphone Android vers l'APK, un
+iPhone vers la version iOS si elle existe, un ordinateur vers la page de téléchargement.
+
+Publier une version :
+
 ```bash
 cd mobile
-flutter build apk --release --flavor lotopreneur \
-  --dart-define=APP_FLAVOR=lotopreneur --dart-define=API_BASE_URL=https://<domaine>
+# 1. Augmenter version et build dans pubspec.yaml (ex. 1.0.1+2)
+# 2. Construire, signer et publier la release GitHub « latest » (asset lotopreneur.apk)
+API_BASE_URL=https://<domaine> ./scripts/release_android.sh
 ```
 
-- [ ] Clé de signature de l'opérateur (`.jks`) conservée hors du dépôt, sauvegardée en lieu sûr.
+- [ ] Clé de signature de l'opérateur (`.jks` + mots de passe) conservée hors du dépôt et
+      sauvegardée en deux lieux sûrs : **sans elle, aucune mise à jour n'est possible** (les
+      joueurs devraient désinstaller l'app).
 - [ ] `google-services.json` du projet Firebase de production.
-- [ ] APK publié sur la page de téléchargement ; version déclarée dans « Paramètres de la
-      plateforme » si une mise à jour doit être forcée.
+- [ ] Back-office → « Versions de l'application » : créer la version (numéro, build,
+      nouveautés en trois langues, « Android 7.0 »), avec soit le lien de la release GitHub, soit
+      l'APK déposé (l'empreinte SHA-256 est calculée et affichée aux joueurs), puis cocher
+      « publiée ». Sans version publiée, `/app/android/` sert la dernière release GitHub.
+- [ ] Pour imposer la mise à jour : « Paramètres de la plateforme » → version minimale.
+- [ ] Bannière d'invitation : « Identité du site » → Application mobile (activée par défaut,
+      texte personnalisable).
 
 ## 8. Tirage pilote
 
