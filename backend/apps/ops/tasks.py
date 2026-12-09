@@ -14,6 +14,7 @@ def nightly_backup():
 
 @shared_task
 def check_overdue_draws():
+    services.check_pending_files()
     return len(services.check_overdue_draws())
 
 

@@ -57,13 +57,16 @@ ruff check . && ruff format --check .
 Un projet Railway par opérateur, avec deux environnements : `demo` (branche `develop`) et
 `production` (branche `main`).
 
-**Mode retenu : volume Railway.** Un seul service `web` (root directory `backend`, fichier
-`backend/railway.json`, **Wait for CI**) porte le volume des fichiers déposés et fait tourner,
-avec `APP_PROCESSES=all`, le site, les workers Celery (file par défaut et file des retraits) et
-beat (`scripts/start.sh` → `Procfile.volume`). Plugins PostgreSQL et Redis. Le volume
+**Mode retenu : volume Railway, services séparés.** Le service `web` (fichier
+`backend/railway.json`, `APP_PROCESSES=web+files`) porte le volume et exécute le site et la file
+Celery `files` (seules tâches qui écrivent des fichiers : PDF des listes, rapport de
+transparence, sauvegardes). Services `worker`, `withdrawals` et `beat` séparés
+(`railway.worker.json`, `railway.withdrawals.json`, `railway.beat.json`) avec
+`FILE_STORAGE=none` : sans volume, toute écriture de fichier y échoue explicitement. Plugins
+PostgreSQL et Redis ; activer les sauvegardes Railway du volume et de PostgreSQL. Le volume
 (détecté via `RAILWAY_VOLUME_MOUNT_PATH`) contient `media/`, `private_media/` (documents servis
-uniquement par lien signé de 5 min) et `backups/` ; activer les sauvegardes Railway du volume et
-de PostgreSQL.
+uniquement par lien signé de 5 min) et `backups/`. Variante : un seul service avec
+`APP_PROCESSES=all`.
 
 Option R2 (plusieurs instances web) : ne pas définir `APP_PROCESSES`, ajouter les services
 `worker`, `beat` et `withdrawals` (`railway.worker.json`, `railway.beat.json`,
@@ -73,7 +76,8 @@ bloqué s'ils sont confondus alors que `R2_PUBLIC_DOMAIN` est défini).
 
 Variables à définir (voir `backend/.env.example`) : `DJANGO_SETTINGS_MODULE=config.settings.prod`,
 `SECRET_KEY`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DATABASE_URL` et `REDIS_URL`
-(références Railway), `APP_ENVIRONMENT` (`demo` ou `production`), `APP_PROCESSES=all`,
+(références Railway), `APP_ENVIRONMENT` (`demo` ou `production`), `APP_PROCESSES` et
+`FILE_STORAGE` (voir ci-dessus),
 `SENTRY_DSN`. Procédure complète : `docs/mise-en-production.md`.
 Les migrations s'exécutent en pre-deploy, `collectstatic` au build, et `/health/` sert de
 healthcheck.
@@ -108,7 +112,7 @@ retraits suspendue), sauvegarde échouée, et Celery muet. Ce dernier cas est d�
 **Sauvegardes** : `pg_dump` chaque nuit à 2 h 30 vers le stockage `backups` (dossier
 `backups/` du volume ; avec R2, bucket `R2_BACKUP_BUCKET_NAME`, par défaut le bucket privé),
 rétention `BACKUP_RETENTION_DAYS` (30).
-Le service qui lance les workers (`web` en mode volume) a besoin du client PostgreSQL : variable Railway
+Le service qui traite la file `files` (`web` en mode volume) a besoin du client PostgreSQL : variable Railway
 `RAILPACK_DEPLOY_APT_PACKAGES=postgresql-client` (version ≥ celle du serveur). Sauvegarde
 manuelle : `python manage.py backup_db`. Restauration (testée) :
 

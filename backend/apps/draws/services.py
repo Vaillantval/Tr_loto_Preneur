@@ -338,16 +338,32 @@ def _snapshot_pool(draw, pool):
     sha = engine.sha256_hex(csv_text)
     DrawSnapshot.objects.filter(pool=pool).delete()
     snapshot = DrawSnapshot.objects.create(pool=pool, csv=csv_text, sha256=sha)
-    pdf = snapshot_pdf(
-        title=f"{draw.name} — {pool.department or 'National'}",
-        subtitle=f"Liste figée à la clôture des ventes ({len(rows)} billets)",
-        sha256=sha,
-        rows=rows,
-    )
-    snapshot.pdf.save(f"{draw.public_id}-{pool.key}.pdf", ContentFile(pdf), save=True)
+    # Le PDF est une mise en forme de la liste (l'empreinte porte sur le CSV) : il est produit
+    # par la file « files », exécutée là où se trouve le stockage des fichiers (volume).
+    from .tasks import render_snapshot_pdf as render_task
+
+    snapshot_id = snapshot.pk
+    notifier.after_commit(lambda: render_task.delay(snapshot_id))
     pool.ticket_count = len(rows)
     pool.sales_total = sum((t.price for t in tickets), Decimal("0"))
     pool.save(update_fields=["ticket_count", "sales_total"])
+    return snapshot
+
+
+def render_snapshot_pdf(snapshot) -> DrawSnapshot:
+    """PDF publié de la liste figée ; sans effet s'il existe déjà (tâche rejouable)."""
+    if snapshot.pdf:
+        return snapshot
+    pool = snapshot.pool
+    draw = pool.draw
+    rows = engine.parse_csv(snapshot.csv)
+    pdf = snapshot_pdf(
+        title=f"{draw.name} — {pool.department or 'National'}",
+        subtitle=f"Liste figée à la clôture des ventes ({len(rows)} billets)",
+        sha256=snapshot.sha256,
+        rows=rows,
+    )
+    snapshot.pdf.save(f"{draw.public_id}-{pool.key}.pdf", ContentFile(pdf), save=True)
     return snapshot
 
 

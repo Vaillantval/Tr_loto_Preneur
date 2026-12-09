@@ -98,9 +98,11 @@ celery -A config worker -B -l info -Q default,withdrawals  # worker + beat en lo
   `validate_image`, `validate_video` : extension **et** signature du contenu), y compris dans les
   serializers DRF (le validateur du modèle n'y est pas appelé) ; documents sensibles dans le
   stockage `private` (bucket `R2_PRIVATE_BUCKET_NAME`, jamais public).
-- Stockage : volume Railway par défaut (`DATA_DIR` / `RAILWAY_VOLUME_MOUNT_PATH`, service unique
-  `APP_PROCESSES=all`) ; documents privés servis par `apps.core.media` sur lien signé
-  (`apps.core.storage`) ; R2 en option.
+- Stockage : volume Railway par défaut (`DATA_DIR` / `RAILWAY_VOLUME_MOUNT_PATH`) porté par le
+  service `web` (`APP_PROCESSES=web+files`) ; `worker`, `withdrawals`, `beat` sans volume
+  (`FILE_STORAGE=none`). **Toute tâche Celery qui lit ou écrit un fichier va sur la file
+  `files`** (`CELERY_TASK_ROUTES`) ; documents privés servis par `apps.core.media` sur lien
+  signé (`apps.core.storage`) ; R2 en option.
 - Versions de l'app : `apps.releases` ; lien unique `/app/` (jamais d'URL d'APK en dur ailleurs).
 - Pas de JavaScript en ligne (CSP `script-src 'self'`) : fichiers dans `static/js/`.
 - Recette, charge et mise en production : `docs/recette.md`, `backend/loadtest/`,

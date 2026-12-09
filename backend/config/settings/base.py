@@ -230,6 +230,8 @@ PRIVATE_URL_MAX_AGE = 300
 R2_BUCKET_NAME = env("R2_BUCKET_NAME", default="")
 # Sans R2, Django sert lui-même les médias stockés sur le volume.
 SERVE_LOCAL_MEDIA = not R2_BUCKET_NAME
+# FILE_STORAGE=none : service sans volume (worker, withdrawals, beat en mode volume découpé).
+FILE_STORAGE_AVAILABLE = env("FILE_STORAGE", default="") != "none"
 # Documents privés et sauvegardes : bucket distinct, jamais exposé publiquement (contrôle
 # `core.E001` si le bucket public est servi par un domaine et partagé avec eux).
 R2_PRIVATE_BUCKET_NAME = env("R2_PRIVATE_BUCKET_NAME", default=R2_BUCKET_NAME)
@@ -358,6 +360,11 @@ SPECTACULAR_SETTINGS = {
 
 CORS_ALLOWED_ORIGINS = env.list("CORS_ALLOWED_ORIGINS", default=[])
 
+if not FILE_STORAGE_AVAILABLE and not R2_BUCKET_NAME:
+    STORAGES["default"]["BACKEND"] = "apps.core.storage.NoAccessFileSystemStorage"
+    STORAGES["private"]["BACKEND"] = "apps.core.storage.NoAccessSignedFileSystemStorage"
+    STORAGES["backups"]["BACKEND"] = "apps.core.storage.NoAccessFileSystemStorage"
+
 # Celery
 CELERY_BROKER_URL = REDIS_URL or "memory://"
 CELERY_RESULT_BACKEND = None
@@ -393,8 +400,13 @@ CELERY_BEAT_SCHEDULE = {
     "db-backup": {"task": "apps.ops.tasks.nightly_backup", "schedule": crontab(hour=2, minute=30)},
 }
 # Les retraits passent par une file dédiée, consommée par un worker à concurrence 1.
+# Les tâches qui écrivent des fichiers passent par la file « files », consommée là où se
+# trouve le stockage (service web qui porte le volume, ou n'importe quel worker avec R2).
 CELERY_TASK_ROUTES = {
     "apps.payments.tasks.withdrawal_queue_tick": {"queue": "withdrawals"},
+    "apps.draws.tasks.render_snapshot_pdf": {"queue": "files"},
+    "apps.impact.tasks.build_monthly_report": {"queue": "files"},
+    "apps.ops.tasks.nightly_backup": {"queue": "files"},
 }
 
 # Sentry (optionnel)

@@ -190,16 +190,23 @@ def test_concurrent_purchases_respect_ticket_limit(make_draw, make_player, fund)
 # --- Clôture et seuils --------------------------------------------------------------------------
 
 
-def test_close_numbers_tickets_and_publishes_lists(make_draw, make_player, fund):
+def test_close_numbers_tickets_and_publishes_lists(
+    make_draw, make_player, fund, django_capture_on_commit_callbacks
+):
     draw = make_draw()
     a, b = fund(make_player()), fund(make_player())
     services.purchase(a, draw, 2)
     services.purchase(b, draw, 1)
     pending, _deposit = services.purchase(make_player(), draw, 1)
     Draw.objects.filter(pk=draw.pk).update(sales_close_at=timezone.now())
-    draw = services.close_sales(Draw.objects.get(pk=draw.pk))
+    with django_capture_on_commit_callbacks() as callbacks:
+        draw = services.close_sales(Draw.objects.get(pk=draw.pk))
     assert draw.status == "closed"
     pool = draw.pools.get(key="OUE")
+    assert not pool.snapshot.pdf  # produit par la file « files » après validation
+    for callback in callbacks:
+        callback()
+    pool.snapshot.refresh_from_db()
     assert (pool.ticket_count, pool.sales_total) == (3, D("75"))
     rows = engine.parse_csv(pool.snapshot.csv)
     assert [r[0] for r in rows] == [1, 2, 3]

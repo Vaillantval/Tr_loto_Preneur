@@ -21,28 +21,35 @@ en production majeure.
 - [ ] Sentry : projet Django.
 - [ ] Sonde externe (UptimeRobot, Better Stack…).
 
-## 2. Services Railway (mode volume)
+## 2. Services Railway (volume, services séparés)
 
-Un volume Railway ne se monte que sur **un** service et interdit les réplicas. Le site, les
-workers Celery et beat tournent donc dans **un seul service** qui porte le volume
-(`APP_PROCESSES=all`, `backend/scripts/start.sh` → `Procfile.volume`). Si un processus
-s'arrête, le service entier redémarre.
+Un volume Railway ne se monte que sur **un** service et interdit les réplicas. Le service `web`
+porte donc le volume et exécute, en plus du site, la file Celery **`files`** : les seules tâches
+qui écrivent des fichiers (PDF des listes de billets, rapport de transparence, sauvegardes de la
+base). Les autres services n'ont pas le volume : avec `FILE_STORAGE=none`, toute tentative
+d'écrire un fichier y provoque une erreur visible, au lieu d'un fichier perdu au redéploiement.
 
-Pour chaque environnement (branche `develop` pour la démo, `main` pour la production) :
+Pour chaque environnement (branche `develop` pour la démo, `main` pour la production), root
+directory `backend` et **Wait for CI** sur chaque service :
 
-| Élément | Réglage |
-| --- | --- |
-| Service `web` | root directory `backend`, configuration `backend/railway.json`, **Wait for CI**, 1 instance |
-| Volume | attaché au service `web`, point de montage `/data` (détecté par `RAILWAY_VOLUME_MOUNT_PATH`) ; taille selon le plan, extensible plus tard |
-| Sauvegardes du volume | Railway → volume → *Backups* : sauvegardes automatiques quotidiennes |
-| PostgreSQL, Redis | plugins Railway ; activer aussi les sauvegardes de PostgreSQL |
-| Anciens services `worker`, `beat`, `withdrawals` | **à supprimer** s'ils existent (sinon beat et la file des retraits tourneraient deux fois) |
+| Service | Configuration | Variables propres | Volume | Instances |
+| --- | --- | --- | --- | --- |
+| `web` | `backend/railway.json` | `APP_PROCESSES=web+files`, `RAILPACK_DEPLOY_APT_PACKAGES=postgresql-client` | **oui**, monté sur `/data` | 1 |
+| `worker` | `backend/railway.worker.json` | `FILE_STORAGE=none` | non | 1 ou plus |
+| `withdrawals` | `backend/railway.withdrawals.json` | `FILE_STORAGE=none` | non | **1 seule** |
+| `beat` | `backend/railway.beat.json` | `FILE_STORAGE=none` | non | **1 seule** |
+| PostgreSQL, Redis | plugins Railway | — | — | — |
 
-Le volume contient `media/` (logos, images, APK déposés), `private_media/` (KYC, dossiers du
-Fonds, PV : servis uniquement par lien signé de 5 minutes) et `backups/` (sauvegardes de la
-base). Les sauvegardes de la base étant sur le même volume, les sauvegardes Railway du volume
-et de PostgreSQL sont indispensables. Un redéploiement coupe le service quelques secondes
-(limite des volumes).
+- Les variables communes (§3) sont partagées par les quatre services.
+- Sauvegardes : Railway → volume → *Backups* (automatiques quotidiennes) et sauvegardes de
+  PostgreSQL. Les sauvegardes `pg_dump` de l'application sont écrites sur le même volume.
+- Le volume contient `media/` (logos, images, PDF publiés, APK déposés), `private_media/`
+  (KYC, dossiers du Fonds, PV : servis uniquement par lien signé de 5 minutes) et `backups/`.
+- Si la file `files` n'est pas traitée (oubli de `APP_PROCESSES=web+files`), une alerte
+  « PDF des listes de billets non générés » est envoyée 15 minutes après la clôture.
+- Un redéploiement du service `web` le coupe quelques secondes (limite des volumes).
+- Variante plus simple pour un petit opérateur : un seul service `web` avec
+  `APP_PROCESSES=all` (site, workers et beat ensemble), sans les trois autres services.
 
 ## 3. Variables d'environnement (production)
 
@@ -58,7 +65,8 @@ dépôt. Générer `SECRET_KEY` avec
 | `ALLOWED_HOSTS` | `<domaine>,www.<domaine>` |
 | `CSRF_TRUSTED_ORIGINS` | `https://<domaine>,https://www.<domaine>` |
 | `DATABASE_URL`, `REDIS_URL` | références Railway (`${{Postgres.DATABASE_URL}}`, `${{Redis.REDIS_URL}}`) |
-| `APP_PROCESSES` | `all` (site + workers + beat dans le service qui porte le volume) |
+| `APP_PROCESSES` | service `web` uniquement : `web+files` (voir §2) |
+| `FILE_STORAGE` | `none` sur `worker`, `withdrawals` et `beat` (services sans volume) |
 | `R2_…` | **ne pas définir** en mode volume (si `R2_BUCKET_NAME` est défini, les fichiers partent sur R2) |
 | `DEFAULT_ANDROID_DOWNLOAD_URL` | facultatif ; par défaut l'APK de la dernière release GitHub |
 | `PLOPPLOP_BASE_URL`, `PLOPPLOP_CLIENT_ID`, `PLOPPLOP_CLIENT_SECRET` | compte de production |
@@ -70,7 +78,7 @@ dépôt. Générer `SECRET_KEY` avec
 | `SENTRY_DSN` | Sentry |
 | `ADMIN_REQUIRE_OTP` | `True` (valeur par défaut) |
 | `API_DOCS_ENABLED` | `False` (valeur par défaut) |
-| `RAILPACK_DEPLOY_APT_PACKAGES` | `postgresql-client` (pour les sauvegardes `pg_dump`) |
+| `RAILPACK_DEPLOY_APT_PACKAGES` | `postgresql-client` sur le service `web` (sauvegardes `pg_dump`, file `files`) |
 
 ## 4. Domaine et PlopPlop
 

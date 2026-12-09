@@ -1,15 +1,17 @@
 #!/bin/sh
-# Démarrage du service web Railway.
+# Démarrage du service web Railway (APP_PROCESSES) :
 #
-# APP_PROCESSES=all : le site, les workers Celery (file par défaut et file des retraits) et
-# Celery beat tournent dans ce seul service, qui porte le volume des fichiers déposés
-# (un volume Railway ne se monte que sur un service). Si un processus s'arrête, tous
-# s'arrêtent et Railway redémarre le service.
+#   web+files  volume découpé (recommandé) : le site et le worker de la file « files »
+#              (PDF, sauvegardes) dans le service qui porte le volume ; worker, withdrawals
+#              et beat sont des services séparés avec FILE_STORAGE=none.
+#   all        service unique : site, workers (default, files, withdrawals) et beat.
+#   (vide)     le site seul (stockage R2, workers séparés).
 #
-# Sinon : le site seul ; les workers et beat sont des services séparés (stockage R2).
+# Avec honcho, si un processus s'arrête, tous s'arrêtent et Railway redémarre le service.
 set -e
-if [ "$APP_PROCESSES" = "all" ]; then
-    exec honcho -f Procfile.volume start
-fi
+case "$APP_PROCESSES" in
+    all) exec honcho -f Procfile.volume start ;;
+    web+files) exec honcho -f Procfile.web start ;;
+esac
 exec gunicorn config.wsgi:application --bind "0.0.0.0:$PORT" --worker-class gthread \
     --workers 3 --threads 4 --timeout 60 --access-logfile -

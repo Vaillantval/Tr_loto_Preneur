@@ -380,6 +380,7 @@ def test_web_forms_require_csrf(open_draw, player):
 def test_no_secret_in_repository():
     """Aucune clé réelle dans le code (motifs des fournisseurs utilisés)."""
     import re
+    import subprocess
 
     root = Path(__file__).resolve().parents[4]
     patterns = [
@@ -391,22 +392,24 @@ def test_no_secret_in_repository():
         r"\"private_key\":\s*\"-----",
     ]
     found = []
-    for path in root.rglob("*"):
+    # Fichiers suivis par git (les builds locaux ignorés ne sont pas publiés) ; sinon tout.
+    try:
+        listed = (
+            subprocess.run(["git", "ls-files", "-z"], cwd=root, capture_output=True, check=True)  # noqa: S607
+            .stdout.decode()
+            .split("\0")
+        )
+        candidates = [root / name for name in listed if name]
+    except (OSError, subprocess.CalledProcessError):
+        candidates = list(root.rglob("*"))
+    for path in candidates:
         if (
             not path.is_file()
             or any(
                 p in path.parts
-                for p in (
-                    ".git",
-                    "node_modules",
-                    ".dart_tool",
-                    "build",
-                    "venv",
-                    ".venv",
-                    "__pycache__",
-                )
+                for p in (".git", "node_modules", ".dart_tool", "build", "venv", ".venv", ".gradle")
             )
-            or path.suffix in {".mo", ".png", ".jpg", ".ico", ".jar", ".zip"}
+            or path.suffix in {".mo", ".png", ".jpg", ".ico", ".jar", ".zip", ".apk", ".jks"}
         ):
             continue
         try:

@@ -141,6 +141,27 @@ def check_overdue_draws(now=None, grace_minutes=15) -> list[str]:
     return names
 
 
+def check_pending_files(now=None, grace_minutes=15) -> list[str]:
+    """Listes figées sans PDF : la file « files » n'est consommée par aucun worker ayant accès
+    au stockage (service web sans APP_PROCESSES, volume mal monté…)."""
+    from apps.draws.models import DrawSnapshot
+
+    now = now or timezone.now()
+    pending = DrawSnapshot.objects.filter(
+        pdf="", created_at__lt=now - timedelta(minutes=grace_minutes)
+    ).select_related("pool__draw")
+    names = [f"{s.pool.draw.name} — {s.pool.key}" for s in pending]
+    if names:
+        raise_alert(
+            "files_queue_stalled",
+            "PDF des listes de billets non générés",
+            "La file « files » ne semble pas traitée (vérifier APP_PROCESSES et le volume du "
+            "service web). Listes en attente :\n" + "\n".join(names),
+            context={"snapshots": [s.pk for s in pending]},
+        )
+    return names
+
+
 def verify_audit_chain() -> bool:
     from apps.audit.services import verify_chain
 

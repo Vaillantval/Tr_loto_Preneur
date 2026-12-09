@@ -38,3 +38,29 @@ class SignedFileSystemStorage(FileSystemStorage):
         timestamp, signature = sign_path(name)
         query = urlencode({"t": f"{timestamp}:{signature}"})
         return f"{self.base_url}{quote(name)}?{query}"
+
+
+class StorageUnavailable(RuntimeError):
+    """Écriture ou lecture de fichier depuis un service qui n'a pas le volume."""
+
+
+class _NoAccessMixin:
+    """Services Railway sans volume (`FILE_STORAGE=none`) : toute lecture ou écriture de
+    fichier échoue bruyamment au lieu de finir sur un disque éphémère. Les URL restent
+    calculables (notifications, API)."""
+
+    def _refuse(self, *args, **kwargs):
+        raise StorageUnavailable(
+            "Ce service n'a pas accès au stockage des fichiers (FILE_STORAGE=none) : "
+            "router la tâche vers la file « files »."
+        )
+
+    _save = _open = delete = _refuse
+
+
+class NoAccessFileSystemStorage(_NoAccessMixin, FileSystemStorage):
+    pass
+
+
+class NoAccessSignedFileSystemStorage(_NoAccessMixin, SignedFileSystemStorage):
+    pass

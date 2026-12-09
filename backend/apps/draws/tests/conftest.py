@@ -4,6 +4,7 @@ from decimal import Decimal
 from unittest import mock
 
 import pytest
+from django.test import TestCase
 from django.utils import timezone
 
 from apps.draws import drand, services
@@ -61,7 +62,8 @@ def close_and_draw(draw):
     """Clôture puis tire un tirage en ligne, comme le ferait la tâche périodique."""
     Draw.objects.filter(pk=draw.pk).update(sales_close_at=timezone.now() - timedelta(seconds=1))
     draw.refresh_from_db()
-    draw = services.close_sales(draw)
+    with TestCase.captureOnCommitCallbacks(execute=True):  # PDF des listes (file « files »)
+        draw = services.close_sales(draw)
     if draw.status == Draw.Status.CLOSED:
         later = draw.draw_at + timedelta(seconds=10)
         draw = services.run_online_draw(draw, now=later)
