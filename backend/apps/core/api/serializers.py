@@ -3,6 +3,7 @@ from rest_framework import serializers
 
 from apps.core.markdown import render_markdown
 from apps.core.models import Department, MenuLink, Page
+from apps.releases.services import app_version_payload
 
 
 def _abs(request, field):
@@ -85,9 +86,5 @@ def build_config(request, site, platform) -> dict:
             "max": str(platform.withdrawal_max),
             "deposit_withdrawable": platform.deposit_withdrawable,
         },
-        "app": {
-            "min_version": platform.app_min_version,
-            "latest_version": platform.app_latest_version,
-            "apk_url": platform.app_apk_url or None,
-        },
+        "app": app_version_payload(request, platform),
     }

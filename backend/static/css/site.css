@@ -29,3 +29,13 @@ table { border-collapse: collapse; width: 100%; }
 th, td { border-bottom: 1px solid #ddd; padding: 6px 8px; text-align: left; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
 .stats strong { font-size: 1.4rem; color: var(--primary); }
+.app-banner { background: var(--primary); color: #fff; }
+.app-banner-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 8px;
+                  padding-bottom: 8px; }
+.app-banner-row p { flex: 1; margin: 0; min-width: 200px; }
+.app-banner-cta { display: inline-block; background: var(--secondary); color: #1d2327; font-weight: 700;
+                  padding: 8px 16px; border-radius: 6px; text-decoration: none; }
+.app-banner-close { color: #fff; font-size: .9rem; }
+.download-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.download-card h3 { font-size: 1rem; margin: 16px 0 4px; }
+.qr { background: #fff; padding: 8px; border: 1px solid #ddd; border-radius: 6px; }

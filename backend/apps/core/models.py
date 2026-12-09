@@ -69,6 +69,19 @@ class SiteSettings(SingletonModel):
     x_url = models.URLField(_("X / Twitter"), blank=True)
     legal_entity = models.CharField(_("entité juridique"), max_length=200, blank=True)
     license_number = models.CharField(_("numéro de licence"), max_length=100, blank=True)
+    app_banner_enabled = models.BooleanField(
+        _("bannière « installer l'application »"),
+        default=True,
+        help_text=_(
+            "Invite les visiteurs du site à installer l'app (versions : Application mobile)."
+        ),
+    )
+    app_banner_text = models.CharField(
+        _("texte de la bannière"),
+        max_length=160,
+        blank=True,
+        help_text=_("Vide = texte par défaut."),
+    )
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -140,10 +153,6 @@ class PlatformSettings(SingletonModel):
     app_min_version = models.CharField(
         _("version minimale de l'app"), max_length=20, default="1.0.0"
     )
-    app_latest_version = models.CharField(
-        _("dernière version de l'app"), max_length=20, default="1.0.0"
-    )
-    app_apk_url = models.URLField(_("lien de téléchargement de l'APK"), blank=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     PAYMENT_METHODS = ["moncash", "natcash", "kashpaw", "carte"]

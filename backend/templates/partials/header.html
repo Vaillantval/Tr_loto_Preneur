@@ -9,11 +9,12 @@
     </nav>
     <form class="lang" action="{% url 'set_language' %}" method="post">{% csrf_token %}
       <input name="next" type="hidden" value="{{ request.path }}">
-      <select name="language" onchange="this.form.submit()" aria-label="{% translate 'Langue' %}">
+      <select name="language" data-autosubmit aria-label="{% translate 'Langue' %}">
         {% for code, name in site_languages %}
           <option value="{{ code }}"{% if code == LANGUAGE_CODE %} selected{% endif %}>{{ name }}</option>
         {% endfor %}
       </select>
+      <noscript><button type="submit">{% translate "OK" %}</button></noscript>
     </form>
   </div>
   {% if site.header_text %}<div class="header-text">{{ site.header_text }}</div>{% endif %}

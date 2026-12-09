@@ -5,6 +5,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.core.models import Department, MenuLink, Page, PlatformSettings, SiteSettings
+from apps.releases.services import app_version_payload
 
 from .serializers import (
     DepartmentSerializer,
@@ -33,14 +34,7 @@ class AppVersionView(APIView):
 
     @extend_schema(responses={200: dict})
     def get(self, request):
-        platform = PlatformSettings.load()
-        return Response(
-            {
-                "min_version": platform.app_min_version,
-                "latest_version": platform.app_latest_version,
-                "apk_url": platform.app_apk_url or None,
-            }
-        )
+        return Response(app_version_payload(request, PlatformSettings.load()))
 
 
 class DepartmentListView(generics.ListAPIView):

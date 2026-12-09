@@ -15,6 +15,7 @@ SIGNATURES = {
     "mp4": [(4, b"ftyp")],
     "mov": [(4, b"ftyp"), (4, b"moov"), (4, b"wide")],
     "webm": [(0, b"\x1a\x45\xdf\xa3")],
+    "apk": [(0, b"PK\x03\x04")],  # archive ZIP
 }
 DOCUMENTS = ("pdf", "jpg", "jpeg", "png")
 IMAGES = ("jpg", "jpeg", "png")
@@ -63,3 +64,5 @@ class FileTypeValidator:
 validate_document = FileTypeValidator(DOCUMENTS)
 validate_image = FileTypeValidator(IMAGES)
 validate_video = FileTypeValidator(VIDEOS)
+
+validate_apk = FileTypeValidator(("apk",))

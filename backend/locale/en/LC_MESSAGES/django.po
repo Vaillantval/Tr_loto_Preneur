@@ -3890,3 +3890,242 @@ msgstr "The file content does not match its extension."
 #: apps/core/uploads.py
 msgid "Type de fichier non autorisé. Formats acceptés : %(formats)s."
 msgstr "File type not allowed. Accepted formats: %(formats)s."
+
+#: templates/releases/download.html
+msgid ""
+"Achetez vos billets, suivez les tirages et recevez vos gains depuis votre "
+"téléphone."
+msgstr ""
+"Buy your tickets, follow the draws and receive your winnings from your "
+"phone."
+
+#: apps/releases/admin.py
+msgid ""
+"Android : déposer l'APK signé ou indiquer le lien de la release GitHub. iOS "
+": lien App Store ou TestFlight."
+msgstr ""
+"Android: upload the signed APK or enter the GitHub release link. iOS: App "
+"Store or TestFlight link."
+
+#: apps/releases/models.py
+msgid "Android uniquement. Laisser vide si l'APK est hébergé ailleurs."
+msgstr "Android only. Leave empty if the APK is hosted elsewhere."
+
+#: templates/releases/download.html
+msgid "Bientôt disponible."
+msgstr "Coming soon."
+
+#: templates/releases/download.html
+msgid "Bientôt disponible. En attendant, jouez sur ce site depuis Safari."
+msgstr "Coming soon. Meanwhile, play on this website from Safari."
+
+#: templates/releases/download.html
+msgid "Dernière version"
+msgstr "Latest version"
+
+#: apps/releases/models.py
+msgid "Déposer un fichier APK ou indiquer un lien externe (un seul)."
+msgstr "Upload an APK file or enter an external link (only one)."
+
+#: apps/releases/models.py
+msgid "Ex. : Android 7.0, iOS 13"
+msgstr "E.g. Android 7.0, iOS 13"
+
+#: apps/releases/admin.py
+msgid "Fichier ou lien"
+msgstr "File or link"
+
+#: apps/releases/models.py
+msgid "Format attendu : 1.2.3 (majeure.mineure.correctif)."
+msgstr "Expected format: 1.2.3 (major.minor.patch)."
+
+#: apps/releases/admin.py
+msgid "Informations affichées"
+msgstr "Displayed information"
+
+#: templates/releases/download.html
+msgid "Installation"
+msgstr "Installation"
+
+#: templates/partials/app_banner.html
+msgid "Installer sur Android"
+msgstr "Install on Android"
+
+#: templates/partials/app_banner.html templates/releases/download.html
+msgid "Installer sur iPhone"
+msgstr "Install on iPhone"
+
+#: apps/core/models.py
+msgid ""
+"Invite les visiteurs du site à installer l'app (versions : Application "
+"mobile)."
+msgstr "Invites website visitors to install the app (versions: Mobile app)."
+
+#: templates/partials/app_banner.html
+msgid ""
+"Jouez plus vite avec l'application %(name)s : billets, résultats et gains "
+"dans votre poche."
+msgstr ""
+"Play faster with the %(name)s app: tickets, results and winnings in your "
+"pocket."
+
+#: templates/releases/download.html
+msgid "L'application %(name)s"
+msgstr "The %(name)s app"
+
+#: apps/releases/models.py
+msgid ""
+"La version publiée la plus récente est celle du lien de téléchargement."
+msgstr ""
+"The most recent published version is the one behind the download link."
+
+#: templates/releases/download.html
+msgid "Les mises à jour sont proposées directement dans l'application."
+msgstr "Updates are offered directly in the app."
+
+#: templates/partials/app_banner.html
+msgid "Masquer"
+msgstr "Hide"
+
+#: templates/releases/download.html
+msgid "Nouveautés"
+msgstr "What's new"
+
+#: templates/releases/download.html
+msgid "Nécessite %(os)s"
+msgstr "Requires %(os)s"
+
+#: templates/partials/header.html
+msgid "OK"
+msgstr "OK"
+
+#: templates/releases/download.html
+msgid ""
+"Ouvrez le fichier téléchargé. Si Android le demande, autorisez votre "
+"navigateur à installer des applications."
+msgstr ""
+"Open the downloaded file. If Android asks, allow your browser to install "
+"apps."
+
+#: templates/releases/download.html
+msgid "Partager"
+msgstr "Share"
+
+#: templates/partials/app_banner.html
+msgid "Plus tard"
+msgstr "Later"
+
+#: templates/releases/download.html
+msgid "QR code du lien de téléchargement"
+msgstr "QR code of the download link"
+
+#: apps/releases/models.py
+msgid ""
+"Release GitHub, App Store, TestFlight… Utilisé si aucun fichier n'est "
+"déposé."
+msgstr "GitHub release, App Store, TestFlight… Used if no file is uploaded."
+
+#: apps/releases/admin.py
+msgid "Suivi"
+msgstr "Tracking"
+
+#: templates/releases/download.html
+msgid "Taille : %(size)s"
+msgstr "Size: %(size)s"
+
+#: templates/releases/download.html
+msgid "Touchez « Installer », puis ouvrez l'application et connectez-vous."
+msgstr "Tap “Install”, then open the app and log in."
+
+#: templates/releases/download.html
+msgid "Télécharger l'APK"
+msgstr "Download the APK"
+
+#: templates/partials/app_banner.html templates/releases/download.html
+msgid "Télécharger l'application"
+msgstr "Download the app"
+
+#: templates/releases/download.html
+msgid "Téléchargez l'APK depuis ce site uniquement (le lien ci-dessus)."
+msgstr "Download the APK from this website only (the link above)."
+
+#: apps/releases/models.py
+msgid "Un fichier ne peut être déposé que pour Android ; pour iOS, un lien."
+msgstr "A file can only be uploaded for Android; for iOS, use a link."
+
+#: templates/releases/download.html
+msgid "Un seul lien pour tous les téléphones :"
+msgstr "One link for every phone:"
+
+#: templates/releases/download.html
+msgid "Version %(version)s"
+msgstr "Version %(version)s"
+
+#: apps/core/admin.py
+msgid ""
+"Version en dessous de laquelle l'app impose la mise à jour. Les versions "
+"proposées au téléchargement se gèrent dans « Versions de l'application »."
+msgstr ""
+"Version below which the app forces an update. Downloadable versions are "
+"managed in “App versions”."
+
+#: apps/core/models.py
+msgid "Vide = texte par défaut."
+msgstr "Empty = default text."
+
+#: apps/core/models.py
+msgid "bannière « installer l'application »"
+msgstr "“install the app” banner"
+
+#: apps/releases/models.py
+msgid "fichier APK"
+msgstr "APK file"
+
+#: apps/releases/admin.py
+msgid "fichier déposé"
+msgstr "uploaded file"
+
+#: apps/releases/models.py
+msgid "lien externe"
+msgstr "external link"
+
+#: apps/releases/admin.py
+msgid "lien public unique"
+msgstr "single public link"
+
+#: apps/releases/models.py
+msgid "nouveautés"
+msgstr "what's new"
+
+#: apps/releases/models.py
+msgid "numéro de build"
+msgstr "build number"
+
+#: apps/releases/models.py
+msgid "système minimum"
+msgstr "minimum system"
+
+#: apps/core/models.py
+msgid "texte de la bannière"
+msgstr "banner text"
+
+#: apps/releases/models.py
+msgid "téléchargements"
+msgstr "downloads"
+
+#: apps/releases/admin.py
+msgid "version courante"
+msgstr "current version"
+
+#: apps/releases/models.py
+msgid "version de l'application"
+msgstr "app version"
+
+#: apps/releases/models.py
+msgid "versionCode Android / build iOS ; augmente à chaque version publiée."
+msgstr ""
+"Android versionCode / iOS build; increases with each published version."
+
+#: apps/releases/models.py
+msgid "versions de l'application"
+msgstr "app versions"

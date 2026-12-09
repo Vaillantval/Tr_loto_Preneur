@@ -89,6 +89,7 @@ class SiteSettingsAdmin(SingletonAdmin, TabbedTranslationAdmin):
             {"fields": ("facebook_url", "instagram_url", "youtube_url", "tiktok_url", "x_url")},
         ),
         (_("Mentions légales"), {"fields": ("legal_entity", "license_number")}),
+        (_("Application mobile"), {"fields": ("app_banner_enabled", "app_banner_text")}),
     )
 
 
@@ -118,7 +119,13 @@ class PlatformSettingsAdmin(SingletonAdmin):
         (_("Langues et paiements"), {"fields": ("enabled_languages", "enabled_payment_methods")}),
         (
             _("Application mobile"),
-            {"fields": ("app_min_version", "app_latest_version", "app_apk_url")},
+            {
+                "fields": ("app_min_version",),
+                "description": _(
+                    "Version en dessous de laquelle l'app impose la mise à jour. Les versions "
+                    "proposées au téléchargement se gèrent dans « Versions de l'application »."
+                ),
+            },
         ),
     )
 

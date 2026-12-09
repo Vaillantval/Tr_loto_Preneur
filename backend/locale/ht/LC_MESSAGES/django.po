@@ -3894,3 +3894,238 @@ msgstr "Kontni fichye a pa koresponn ak ekstansyon li."
 #: apps/core/uploads.py
 msgid "Type de fichier non autorisé. Formats acceptés : %(formats)s."
 msgstr "Kalite fichye sa a pa otorize. Fòma ki aksepte : %(formats)s."
+
+#: templates/releases/download.html
+msgid ""
+"Achetez vos billets, suivez les tirages et recevez vos gains depuis votre "
+"téléphone."
+msgstr "Achte tikè ou, swiv tiraj yo epi resevwa gen ou sou telefòn ou."
+
+#: apps/releases/admin.py
+msgid ""
+"Android : déposer l'APK signé ou indiquer le lien de la release GitHub. iOS "
+": lien App Store ou TestFlight."
+msgstr ""
+"Android : mete APK ki siyen an oswa lyen release GitHub la. iOS : lyen App "
+"Store oswa TestFlight."
+
+#: apps/releases/models.py
+msgid "Android uniquement. Laisser vide si l'APK est hébergé ailleurs."
+msgstr "Android sèlman. Kite l vid si APK a lòt kote."
+
+#: templates/releases/download.html
+msgid "Bientôt disponible."
+msgstr "Talè konsa."
+
+#: templates/releases/download.html
+msgid "Bientôt disponible. En attendant, jouez sur ce site depuis Safari."
+msgstr "Talè konsa. Pandan tan sa a, jwe sou sit sa a ak Safari."
+
+#: templates/releases/download.html
+msgid "Dernière version"
+msgstr "Dènye vèsyon"
+
+#: apps/releases/models.py
+msgid "Déposer un fichier APK ou indiquer un lien externe (un seul)."
+msgstr "Mete yon fichye APK oswa yon lyen deyò (youn sèlman)."
+
+#: apps/releases/models.py
+msgid "Ex. : Android 7.0, iOS 13"
+msgstr "Egz. : Android 7.0, iOS 13"
+
+#: apps/releases/admin.py
+msgid "Fichier ou lien"
+msgstr "Fichye oswa lyen"
+
+#: apps/releases/models.py
+msgid "Format attendu : 1.2.3 (majeure.mineure.correctif)."
+msgstr "Fòma ki atann : 1.2.3 (majè.minè.koreksyon)."
+
+#: apps/releases/admin.py
+msgid "Informations affichées"
+msgstr "Enfòmasyon ki parèt"
+
+#: templates/releases/download.html
+msgid "Installation"
+msgstr "Enstalasyon"
+
+#: templates/partials/app_banner.html
+msgid "Installer sur Android"
+msgstr "Enstale sou Android"
+
+#: templates/partials/app_banner.html templates/releases/download.html
+msgid "Installer sur iPhone"
+msgstr "Enstale sou iPhone"
+
+#: apps/core/models.py
+msgid ""
+"Invite les visiteurs du site à installer l'app (versions : Application "
+"mobile)."
+msgstr "Envite vizitè sit la enstale app la (vèsyon : Aplikasyon mobil)."
+
+#: templates/partials/app_banner.html
+msgid ""
+"Jouez plus vite avec l'application %(name)s : billets, résultats et gains "
+"dans votre poche."
+msgstr "Jwe pi vit ak aplikasyon %(name)s : tikè, rezilta ak gen nan pòch ou."
+
+#: templates/releases/download.html
+msgid "L'application %(name)s"
+msgstr "Aplikasyon %(name)s"
+
+#: apps/releases/models.py
+msgid ""
+"La version publiée la plus récente est celle du lien de téléchargement."
+msgstr "Dènye vèsyon ki pibliye a se li ki dèyè lyen telechajman an."
+
+#: templates/releases/download.html
+msgid "Les mises à jour sont proposées directement dans l'application."
+msgstr "Mizajou yo ap parèt dirèkteman nan aplikasyon an."
+
+#: templates/partials/app_banner.html
+msgid "Masquer"
+msgstr "Kache"
+
+#: templates/releases/download.html
+msgid "Nouveautés"
+msgstr "Sa ki nouvo"
+
+#: templates/releases/download.html
+msgid "Nécessite %(os)s"
+msgstr "Bezwen %(os)s"
+
+#: templates/partials/header.html
+msgid "OK"
+msgstr "OK"
+
+#: templates/releases/download.html
+msgid ""
+"Ouvrez le fichier téléchargé. Si Android le demande, autorisez votre "
+"navigateur à installer des applications."
+msgstr ""
+"Louvri fichye ou telechaje a. Si Android mande l, otorize navigatè w la "
+"enstale aplikasyon."
+
+#: templates/releases/download.html
+msgid "Partager"
+msgstr "Pataje"
+
+#: templates/partials/app_banner.html
+msgid "Plus tard"
+msgstr "Pita"
+
+#: templates/releases/download.html
+msgid "QR code du lien de téléchargement"
+msgstr "Kòd QR lyen telechajman an"
+
+#: apps/releases/models.py
+msgid ""
+"Release GitHub, App Store, TestFlight… Utilisé si aucun fichier n'est "
+"déposé."
+msgstr ""
+"Release GitHub, App Store, TestFlight… Yo sèvi ak li si pa gen fichye."
+
+#: apps/releases/admin.py
+msgid "Suivi"
+msgstr "Swivi"
+
+#: templates/releases/download.html
+msgid "Taille : %(size)s"
+msgstr "Gwosè : %(size)s"
+
+#: templates/releases/download.html
+msgid "Touchez « Installer », puis ouvrez l'application et connectez-vous."
+msgstr "Peze « Enstale », epi louvri aplikasyon an e konekte."
+
+#: templates/releases/download.html
+msgid "Télécharger l'APK"
+msgstr "Telechaje APK a"
+
+#: templates/partials/app_banner.html templates/releases/download.html
+msgid "Télécharger l'application"
+msgstr "Telechaje aplikasyon an"
+
+#: templates/releases/download.html
+msgid "Téléchargez l'APK depuis ce site uniquement (le lien ci-dessus)."
+msgstr "Telechaje APK a sou sit sa a sèlman (lyen ki anlè a)."
+
+#: apps/releases/models.py
+msgid "Un fichier ne peut être déposé que pour Android ; pour iOS, un lien."
+msgstr "Se pou Android sèlman ou ka mete yon fichye ; pou iOS, mete yon lyen."
+
+#: templates/releases/download.html
+msgid "Un seul lien pour tous les téléphones :"
+msgstr "Yon sèl lyen pou tout telefòn :"
+
+#: templates/releases/download.html
+msgid "Version %(version)s"
+msgstr "Vèsyon %(version)s"
+
+#: apps/core/admin.py
+msgid ""
+"Version en dessous de laquelle l'app impose la mise à jour. Les versions "
+"proposées au téléchargement se gèrent dans « Versions de l'application »."
+msgstr ""
+"Vèsyon ki anba sa a oblije mete app la ajou. Vèsyon pou telechaje yo jere "
+"nan « Vèsyon aplikasyon an »."
+
+#: apps/core/models.py
+msgid "Vide = texte par défaut."
+msgstr "Vid = tèks pa defo."
+
+#: apps/core/models.py
+msgid "bannière « installer l'application »"
+msgstr "banyè « enstale aplikasyon an »"
+
+#: apps/releases/models.py
+msgid "fichier APK"
+msgstr "fichye APK"
+
+#: apps/releases/admin.py
+msgid "fichier déposé"
+msgstr "fichye ki depoze"
+
+#: apps/releases/models.py
+msgid "lien externe"
+msgstr "lyen deyò"
+
+#: apps/releases/admin.py
+msgid "lien public unique"
+msgstr "yon sèl lyen piblik"
+
+#: apps/releases/models.py
+msgid "nouveautés"
+msgstr "sa ki nouvo"
+
+#: apps/releases/models.py
+msgid "numéro de build"
+msgstr "nimewo build"
+
+#: apps/releases/models.py
+msgid "système minimum"
+msgstr "sistèm minimòm"
+
+#: apps/core/models.py
+msgid "texte de la bannière"
+msgstr "tèks banyè a"
+
+#: apps/releases/models.py
+msgid "téléchargements"
+msgstr "telechajman"
+
+#: apps/releases/admin.py
+msgid "version courante"
+msgstr "vèsyon aktyèl"
+
+#: apps/releases/models.py
+msgid "version de l'application"
+msgstr "vèsyon aplikasyon an"
+
+#: apps/releases/models.py
+msgid "versionCode Android / build iOS ; augmente à chaque version publiée."
+msgstr ""
+"versionCode Android / build iOS ; li monte chak fwa yon vèsyon pibliye."
+
+#: apps/releases/models.py
+msgid "versions de l'application"
+msgstr "vèsyon aplikasyon an"

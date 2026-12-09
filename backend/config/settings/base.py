@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     "apps.impact",
     "apps.notifications",
     "apps.ops",
+    "apps.releases",
 ]
 
 MIDDLEWARE = [
@@ -217,6 +218,12 @@ DATA_DIR = Path(env("DATA_DIR", default=env("RAILWAY_VOLUME_MOUNT_PATH", default
 MEDIA_ROOT = DATA_DIR / "media"
 PRIVATE_MEDIA_ROOT = DATA_DIR / "private_media"
 BACKUP_ROOT = DATA_DIR / "backups"
+# Lien Android par défaut tant qu'aucune version n'est publiée dans le back-office : APK
+# `lotopreneur.apk` de la dernière release GitHub (lien stable).
+DEFAULT_ANDROID_DOWNLOAD_URL = env(
+    "DEFAULT_ANDROID_DOWNLOAD_URL",
+    default="https://github.com/Vaillantval/Tr_loto_Preneur/releases/latest/download/lotopreneur.apk",
+)
 # Durée de validité d'un lien vers un document privé (KYC, Fonds, PV…).
 PRIVATE_URL_MAX_AGE = 300
 

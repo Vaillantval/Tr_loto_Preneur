@@ -1,4 +1,3 @@
-
 """Recette sécurité (lot 8) : contrôles ASVS niveau 2 automatisés.
 
 Chaque test correspond à une ligne du rapport `docs/recette.md` (section Sécurité).
