@@ -33,3 +33,6 @@ mobile/android/key.properties
 # Test de charge (jetons JWT et résultats locaux)
 backend/loadtest/run.json
 backend/loadtest/results/
+
+# Redis local
+dump.rdb

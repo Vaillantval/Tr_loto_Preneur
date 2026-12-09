@@ -9,8 +9,7 @@ class AppLocalizationsHt extends AppLocalizations {
   AppLocalizationsHt([String locale = 'ht']) : super(locale);
 
   @override
-  String get acceptTerms =>
-      'Mwen dakò ak kondisyon jeneral yo ak règleman jwèt la.';
+  String get acceptTerms => 'Mwen dakò ak kondisyon jeneral yo ak règleman jwèt la.';
 
   @override
   String get addFile => 'Ajoute yon fichye';
@@ -159,8 +158,7 @@ class AppLocalizationsHt extends AppLocalizations {
   String get department => 'Depatman kote w abite';
 
   @override
-  String get departmentHelp =>
-      'Li deside nan ki tiraj depatmantal w ap patisipe.';
+  String get departmentHelp => 'Li deside nan ki tiraj depatmantal w ap patisipe.';
 
   @override
   String get departments => 'Depatman';
@@ -516,8 +514,7 @@ class AppLocalizationsHt extends AppLocalizations {
   String get paymentMethod => 'Mwayen peman';
 
   @override
-  String get paymentPending =>
-      'Peman an poko konfime. Si w te peye, l ap kredite otomatikman.';
+  String get paymentPending => 'Peman an poko konfime. Si w te peye, l ap kredite otomatikman.';
 
   @override
   String get paymentTitle => 'Peman';
@@ -571,8 +568,7 @@ class AppLocalizationsHt extends AppLocalizations {
   String get projectDescription => 'Deskripsyon pwojè a';
 
   @override
-  String get projectDescriptionHelp =>
-      'Omwen 200 karaktè : aktivite, kliyan, bezwen.';
+  String get projectDescriptionHelp => 'Omwen 200 karaktè : aktivite, kliyan, bezwen.';
 
   @override
   String get projectName => 'Non pwojè a';
@@ -582,8 +578,7 @@ class AppLocalizationsHt extends AppLocalizations {
       'Valè sa yo pèmèt nenpòt moun refè tiraj la epi jwenn menm moun ki genyen yo.';
 
   @override
-  String get proofPhysicalIntro =>
-      'Tiraj fizik an dirèk : lis fiks, pwosèvèbal siyen ak videyo.';
+  String get proofPhysicalIntro => 'Tiraj fizik an dirèk : lis fiks, pwosèvèbal siyen ak videyo.';
 
   @override
   String get proofTitle => 'Prèv tiraj la';
@@ -620,8 +615,7 @@ class AppLocalizationsHt extends AppLocalizations {
   String get requiredDocuments => 'Dokiman yo mande';
 
   @override
-  String get resetCodeSent =>
-      'Yo voye yon kòd pa SMS. Tape l ak nouvo modpas ou.';
+  String get resetCodeSent => 'Yo voye yon kòd pa SMS. Tape l ak nouvo modpas ou.';
 
   @override
   String get resetIntro => 'Tape nimewo w : w ap resevwa yon kòd pa SMS.';
@@ -719,8 +713,7 @@ class AppLocalizationsHt extends AppLocalizations {
   String get selfExclusionHelp => 'Li bloke acha tikè pandan tan ou chwazi a.';
 
   @override
-  String get selfExclusionWarning =>
-      'Ou pa ka anile desizyon sa a anvan peryòd la fini.';
+  String get selfExclusionWarning => 'Ou pa ka anile desizyon sa a anvan peryòd la fini.';
 
   @override
   String get send => 'Voye';
@@ -850,8 +843,7 @@ class AppLocalizationsHt extends AppLocalizations {
   }
 
   @override
-  String get withdrawQueueNote =>
-      'Retrè yo voye youn apre lòt ; y ap avèti w lè lajan an pati.';
+  String get withdrawQueueNote => 'Retrè yo voye youn apre lòt ; y ap avèti w lè lajan an pati.';
 
   @override
   String withdrawQueued(String amount, String recipient) {

@@ -9,8 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get acceptTerms =>
-      'I accept the terms and conditions and the game rules.';
+  String get acceptTerms => 'I accept the terms and conditions and the game rules.';
 
   @override
   String get addFile => 'Add a file';
@@ -78,8 +77,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get capPerProjectLabel => 'Cap per project';
 
   @override
-  String get cardUsdNote =>
-      'Card payments are converted to US dollars by PlopPlop.';
+  String get cardUsdNote => 'Card payments are converted to US dollars by PlopPlop.';
 
   @override
   String get channelEmail => 'Emails';
@@ -160,8 +158,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get department => 'Department of residence';
 
   @override
-  String get departmentHelp =>
-      'It decides which departmental draw you take part in.';
+  String get departmentHelp => 'It decides which departmental draw you take part in.';
 
   @override
   String get departments => 'Departments';
@@ -572,8 +569,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectDescription => 'Project description';
 
   @override
-  String get projectDescriptionHelp =>
-      'At least 200 characters: activity, customers, needs.';
+  String get projectDescriptionHelp => 'At least 200 characters: activity, customers, needs.';
 
   @override
   String get projectName => 'Project name';
@@ -583,8 +579,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'These values let anyone re-run the draw and get the same winners.';
 
   @override
-  String get proofPhysicalIntro =>
-      'Live physical draw: frozen lists, signed report and video.';
+  String get proofPhysicalIntro => 'Live physical draw: frozen lists, signed report and video.';
 
   @override
   String get proofTitle => 'Draw proof';
@@ -621,8 +616,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requiredDocuments => 'Required documents';
 
   @override
-  String get resetCodeSent =>
-      'A code was sent by SMS. Enter it with your new password.';
+  String get resetCodeSent => 'A code was sent by SMS. Enter it with your new password.';
 
   @override
   String get resetIntro => 'Enter your number: you will receive a code by SMS.';
@@ -703,8 +697,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seedSecret => 'Revealed secret seed';
 
   @override
-  String get selfExcludedBlocked =>
-      'You are self-excluded: buying tickets is blocked.';
+  String get selfExcludedBlocked => 'You are self-excluded: buying tickets is blocked.';
 
   @override
   String selfExcludedUntil(String date) {
@@ -718,12 +711,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selfExclusionDone => 'Self-exclusion enabled.';
 
   @override
-  String get selfExclusionHelp =>
-      'Blocks ticket purchases for the chosen period.';
+  String get selfExclusionHelp => 'Blocks ticket purchases for the chosen period.';
 
   @override
-  String get selfExclusionWarning =>
-      'This cannot be undone before the period ends.';
+  String get selfExclusionWarning => 'This cannot be undone before the period ends.';
 
   @override
   String get send => 'Send';

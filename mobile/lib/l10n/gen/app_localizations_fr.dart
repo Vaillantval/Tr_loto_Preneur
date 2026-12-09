@@ -9,8 +9,7 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get acceptTerms =>
-      'J\'accepte les conditions générales et le règlement du jeu.';
+  String get acceptTerms => 'J\'accepte les conditions générales et le règlement du jeu.';
 
   @override
   String get addFile => 'Ajouter un fichier';
@@ -160,8 +159,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get department => 'Département de résidence';
 
   @override
-  String get departmentHelp =>
-      'Il détermine le tirage départemental auquel vous participez.';
+  String get departmentHelp => 'Il détermine le tirage départemental auquel vous participez.';
 
   @override
   String get departments => 'Départements';
@@ -442,8 +440,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noWithdrawals => 'Aucun retrait.';
 
   @override
-  String get notificationSettingsHelp =>
-      'Choisir les canaux : push, email, SMS';
+  String get notificationSettingsHelp => 'Choisir les canaux : push, email, SMS';
 
   @override
   String get notifications => 'Notifications';
@@ -573,8 +570,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectDescription => 'Description du projet';
 
   @override
-  String get projectDescriptionHelp =>
-      'Au moins 200 caractères : activité, clients, besoins.';
+  String get projectDescriptionHelp => 'Au moins 200 caractères : activité, clients, besoins.';
 
   @override
   String get projectName => 'Nom du projet';
@@ -626,8 +622,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un code a été envoyé par SMS. Saisissez-le avec votre nouveau mot de passe.';
 
   @override
-  String get resetIntro =>
-      'Saisissez votre numéro : vous recevrez un code par SMS.';
+  String get resetIntro => 'Saisissez votre numéro : vous recevrez un code par SMS.';
 
   @override
   String get resetPassword => 'Changer le mot de passe';
@@ -705,8 +700,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get seedSecret => 'Graine secrète révélée';
 
   @override
-  String get selfExcludedBlocked =>
-      'Vous êtes en auto-exclusion : l\'achat de billets est bloqué.';
+  String get selfExcludedBlocked => 'Vous êtes en auto-exclusion : l\'achat de billets est bloqué.';
 
   @override
   String selfExcludedUntil(String date) {
@@ -720,8 +714,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get selfExclusionDone => 'Auto-exclusion activée.';
 
   @override
-  String get selfExclusionHelp =>
-      'Bloque l\'achat de billets pendant la durée choisie.';
+  String get selfExclusionHelp => 'Bloque l\'achat de billets pendant la durée choisie.';
 
   @override
   String get selfExclusionWarning =>
@@ -797,8 +790,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get updateContact =>
-      'Contactez l\'opérateur pour obtenir la nouvelle version.';
+  String get updateContact => 'Contactez l\'opérateur pour obtenir la nouvelle version.';
 
   @override
   String get updateDownload => 'Télécharger et installer';
