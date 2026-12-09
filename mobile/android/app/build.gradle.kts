@@ -35,6 +35,11 @@ android {
         versionName = flutter.versionName
     }
 
+    // resValue (nom de l'app par flavor) est désactivé par défaut depuis AGP 9.
+    buildFeatures {
+        resValues = true
+    }
+
     // Un flavor par opérateur (marque blanche) : identifiant, nom, icône
     // (src/<flavor>/res) et google-services.json (src/<flavor>/).
     flavorDimensions += "operator"
