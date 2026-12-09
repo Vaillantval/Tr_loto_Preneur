@@ -211,9 +211,18 @@ STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
+# Fichiers déposés sur disque : volume Railway (monté sur RAILWAY_VOLUME_MOUNT_PATH) ou DATA_DIR ;
+# à défaut, le dossier du projet (développement).
+DATA_DIR = Path(env("DATA_DIR", default=env("RAILWAY_VOLUME_MOUNT_PATH", default=str(BASE_DIR))))
+MEDIA_ROOT = DATA_DIR / "media"
+PRIVATE_MEDIA_ROOT = DATA_DIR / "private_media"
+BACKUP_ROOT = DATA_DIR / "backups"
+# Durée de validité d'un lien vers un document privé (KYC, Fonds, PV…).
+PRIVATE_URL_MAX_AGE = 300
 
 R2_BUCKET_NAME = env("R2_BUCKET_NAME", default="")
+# Sans R2, Django sert lui-même les médias stockés sur le volume.
+SERVE_LOCAL_MEDIA = not R2_BUCKET_NAME
 # Documents privés et sauvegardes : bucket distinct, jamais exposé publiquement (contrôle
 # `core.E001` si le bucket public est servi par un domaine et partagé avec eux).
 R2_PRIVATE_BUCKET_NAME = env("R2_PRIVATE_BUCKET_NAME", default=R2_BUCKET_NAME)
@@ -268,13 +277,14 @@ if R2_BUCKET_NAME:
 else:
     STORAGES = {
         "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        # Liens signés de courte durée, servis par apps.core.media.private_media
         "private": {
-            "BACKEND": "django.core.files.storage.FileSystemStorage",
-            "OPTIONS": {"location": BASE_DIR / "private_media", "base_url": "/private/"},
+            "BACKEND": "apps.core.storage.SignedFileSystemStorage",
+            "OPTIONS": {"location": PRIVATE_MEDIA_ROOT, "base_url": "/private/"},
         },
         "backups": {
             "BACKEND": "django.core.files.storage.FileSystemStorage",
-            "OPTIONS": {"location": BASE_DIR / "backups"},
+            "OPTIONS": {"location": BACKUP_ROOT},
         },
         "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
     }

@@ -1,3 +1,4 @@
+
 """Recette sécurité (lot 8) : contrôles ASVS niveau 2 automatisés.
 
 Chaque test correspond à une ligne du rapport `docs/recette.md` (section Sécurité).
@@ -7,13 +8,13 @@ import json
 from datetime import timedelta
 from decimal import Decimal
 from pathlib import Path
+from unittest import mock
 
 import pytest
 from django.contrib.auth.models import Group
 from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import override_settings
-from django.urls import get_resolver
 from django.utils import timezone
 from rest_framework.test import APIClient
 
@@ -417,9 +418,48 @@ def test_no_secret_in_repository():
     assert found == []
 
 
-def test_url_routes_do_not_expose_private_media():
-    routes = [str(p.pattern) for p in get_resolver().url_patterns]
-    assert not any(r.startswith("private") for r in routes)
+def test_private_media_requires_a_valid_unexpired_signature(client, settings, tmp_path):
+    from django.core.files.base import ContentFile
+    from django.core.files.storage import storages
+
+    from apps.core.storage import SignedFileSystemStorage
+
+    storage = SignedFileSystemStorage(location=tmp_path / "private", base_url="/private/")
+    (tmp_path / "secret.txt").write_text("hors du stockage")
+    with mock.patch.dict(storages._storages, {"private": storage}):
+        name = storage.save("kyc/cin.pdf", ContentFile(b"%PDF-1.4 piece"))
+        url = storage.url(name)
+        assert url.startswith("/private/kyc/") and "?t=" in url
+        response = client.get(url)
+        assert response.status_code == 200
+        assert response["Cache-Control"] == "private, no-store"
+        assert b"".join(response.streaming_content).startswith(b"%PDF")
+        assert client.get(f"/private/{name}").status_code == 404
+        assert client.get(f"/private/{name}?t=1:faux").status_code == 404
+        other = storage.save("kyc/autre.pdf", ContentFile(b"%PDF-1.4 autre"))
+        token = url.split("?t=")[1]
+        assert client.get(f"/private/{other}?t={token}").status_code == 404
+        settings.PRIVATE_URL_MAX_AGE = -1
+        assert client.get(url).status_code == 404
+        settings.PRIVATE_URL_MAX_AGE = 300
+        from apps.core.storage import sign_path
+
+        traversal = "../secret.txt"
+        token = ":".join(sign_path(traversal))
+        assert client.get(f"/private/{traversal}?t={token}").status_code == 404
+
+
+def test_public_media_route_does_not_reach_private_files(client, settings, tmp_path):
+    settings.MEDIA_ROOT = tmp_path / "media"
+    (tmp_path / "media").mkdir()
+    (tmp_path / "media" / "logo.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+    (tmp_path / "private_media").mkdir()
+    (tmp_path / "private_media" / "cin.pdf").write_bytes(b"%PDF")
+    response = client.get("/media/logo.png")
+    assert response.status_code == 200
+    assert "max-age" in response["Cache-Control"]
+    assert client.get("/media/../private_media/cin.pdf").status_code in (400, 404)
+    assert client.get("/media/%2e%2e/private_media/cin.pdf").status_code in (400, 404)
 
 
 def test_private_documents_never_share_the_public_bucket(settings):

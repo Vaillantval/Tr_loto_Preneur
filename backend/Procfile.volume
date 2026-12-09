@@ -1,0 +1,4 @@
+web: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --worker-class gthread --workers 2 --threads 4 --timeout 60 --access-logfile -
+worker: celery -A config worker -l info --concurrency 2 -Q default
+withdrawals: celery -A config worker -l info --concurrency 1 -Q withdrawals -n withdrawals@%h
+beat: celery -A config beat -l info --schedule /tmp/celerybeat-schedule
