@@ -34,7 +34,7 @@ directory `backend` et **Wait for CI** sur chaque service :
 
 | Service | Configuration | Variables propres | Volume | Instances |
 | --- | --- | --- | --- | --- |
-| `web` | `backend/railway.json` | `APP_PROCESSES=web+files`, `RAILPACK_DEPLOY_APT_PACKAGES=postgresql-client` | **oui**, monté sur `/data` | 1 |
+| `web` | `backend/railway.json` | `APP_PROCESSES=web+files` | **oui**, monté sur `/data` | 1 |
 | `worker` | `backend/railway.worker.json` | `FILE_STORAGE=none` | non | 1 ou plus |
 | `withdrawals` | `backend/railway.withdrawals.json` | `FILE_STORAGE=none` | non | **1 seule** |
 | `beat` | `backend/railway.beat.json` | `FILE_STORAGE=none` | non | **1 seule** |
@@ -78,7 +78,6 @@ dépôt. Générer `SECRET_KEY` avec
 | `SENTRY_DSN` | Sentry |
 | `ADMIN_REQUIRE_OTP` | `True` (valeur par défaut) |
 | `API_DOCS_ENABLED` | `False` (valeur par défaut) |
-| `RAILPACK_DEPLOY_APT_PACKAGES` | `postgresql-client` sur le service `web` (sauvegardes `pg_dump`, file `files`) |
 
 ## 4. Domaine et PlopPlop
 

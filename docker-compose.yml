@@ -1,0 +1,78 @@
+# Environnement local complet : PostgreSQL, Redis, web, worker, beat, file des retraits.
+#   docker compose up --build                 -> http://localhost:8000
+#   docker compose run --rm -e DJANGO_SETTINGS_MODULE=config.settings.test web python -m pytest --cov=apps
+#   docker compose run --rm web python manage.py seed_demo
+# Variables : valeurs de démo ci-dessous, surchargeables dans backend/.env (facultatif).
+
+x-backend: &backend
+  build:
+    context: ./backend
+    args:
+      REQUIREMENTS: requirements-dev.txt
+  image: lotopreneur-backend:local
+  env_file:
+    - path: ./backend/.env
+      required: false
+  environment: &backend-env
+    DJANGO_SETTINGS_MODULE: config.settings.dev
+    SECRET_KEY: local-dev-only-not-secret
+    DEBUG: "True"
+    ALLOWED_HOSTS: localhost,127.0.0.1,web
+    CSRF_TRUSTED_ORIGINS: http://localhost:8000
+    DATABASE_URL: postgres://loto:loto@db:5432/lotopreneur
+    REDIS_URL: redis://redis:6379/0
+    APP_ENVIRONMENT: demo
+    SMS_PROVIDER: console
+  # Dépôt entier monté (et non backend/ seul) : certains tests parcourent la racine du dépôt.
+  volumes:
+    - ./:/repo
+  working_dir: /repo/backend
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: loto
+      POSTGRES_PASSWORD: loto
+      POSTGRES_DB: lotopreneur
+    ports: ["5433:5432"]  # 5433 côté hôte : évite un PostgreSQL local déjà sur 5432
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U loto -d lotopreneur"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:8.2
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  web:
+    <<: *backend
+    command: sh -c "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"
+    ports: ["8000:8000"]
+
+  worker:
+    <<: *backend
+    command: sh scripts/start_worker.sh  # files default + files (disque partagé en local)
+
+  beat:
+    <<: *backend
+    command: celery -A config beat -l info --schedule /tmp/celerybeat-schedule
+
+  withdrawals:
+    <<: *backend
+    command: celery -A config worker -l info --concurrency 1 -Q withdrawals -n withdrawals@%h
+
+volumes:
+  pgdata:

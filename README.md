@@ -25,7 +25,21 @@ flutter pub get && flutter test
 flutter run --flavor lotopreneur --dart-define=API_BASE_URL=http://10.0.2.2:8000
 ```
 
-## Démarrer le backend en local
+## Démarrer en local avec Docker (recommandé)
+
+Même image que sur Railway (`backend/Dockerfile`) ; PostgreSQL 18, Redis, web, worker, beat et
+file des retraits :
+
+```bash
+docker compose up --build -d                       # http://localhost:8000
+docker compose exec web python manage.py seed_demo --admin-password <mot-de-passe>
+docker compose run --rm -e DJANGO_SETTINGS_MODULE=config.settings.test web python -m pytest --cov=apps
+docker compose down                                # -v pour effacer aussi la base
+```
+
+PostgreSQL est exposé sur le port **5433** de l'hôte. Surcharges facultatives dans `backend/.env`.
+
+## Démarrer le backend en local (sans Docker)
 
 Prérequis : Python 3.12+, PostgreSQL 16, Redis 7.
 
@@ -112,8 +126,8 @@ retraits suspendue), sauvegarde échouée, et Celery muet. Ce dernier cas est d�
 **Sauvegardes** : `pg_dump` chaque nuit à 2 h 30 vers le stockage `backups` (dossier
 `backups/` du volume ; avec R2, bucket `R2_BACKUP_BUCKET_NAME`, par défaut le bucket privé),
 rétention `BACKUP_RETENTION_DAYS` (30).
-Le service qui traite la file `files` (`web` en mode volume) a besoin du client PostgreSQL : variable Railway
-`RAILPACK_DEPLOY_APT_PACKAGES=postgresql-client` (version ≥ celle du serveur). Sauvegarde
+Le client PostgreSQL 18 (`pg_dump`) est inclus dans l'image (`backend/Dockerfile`) ; il doit
+rester en version ≥ celle du serveur. Sauvegarde
 manuelle : `python manage.py backup_db`. Restauration (testée) :
 
 ```bash

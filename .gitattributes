@@ -1,0 +1,6 @@
+# Fichiers exécutés dans les conteneurs Linux : toujours LF, même sur un poste Windows
+# (core.autocrlf=true les convertirait en CRLF et casserait sh / honcho).
+*.sh            text eol=lf
+Procfile*       text eol=lf
+Dockerfile      text eol=lf
+docker-compose.yml text eol=lf

@@ -18,6 +18,7 @@ honcho==2.0.0
 argon2-cffi==25.1.0
 django-otp==1.7.6
 qrcode==8.2
+reportlab==4.5.1
 requests==2.34.2
 Markdown==3.11.4
 nh3==0.3.8
