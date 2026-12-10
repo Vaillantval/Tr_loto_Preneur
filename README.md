@@ -71,6 +71,11 @@ ruff check . && ruff format --check .
 Un projet Railway par opérateur, avec deux environnements : `demo` (branche `develop`) et
 `production` (branche `main`).
 
+Chaque service est construit avec `backend/Dockerfile`. Railway ne lit plus les fichiers
+`backend/railway*.json` pour un nouveau service : leurs réglages (builder `DOCKERFILE`, commande
+de démarrage, pre-deploy, healthcheck) se reportent à la main sur chaque service, comme décrit
+dans `docs/mise-en-production.md` §2.
+
 **Mode retenu : volume Railway, services séparés.** Le service `web` (fichier
 `backend/railway.json`, `APP_PROCESSES=web+files`) porte le volume et exécute le site et la file
 Celery `files` (seules tâches qui écrivent des fichiers : PDF des listes, rapport de

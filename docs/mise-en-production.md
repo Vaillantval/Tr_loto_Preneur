@@ -29,16 +29,28 @@ qui écrivent des fichiers (PDF des listes de billets, rapport de transparence, 
 base). Les autres services n'ont pas le volume : avec `FILE_STORAGE=none`, toute tentative
 d'écrire un fichier y provoque une erreur visible, au lieu d'un fichier perdu au redéploiement.
 
-Pour chaque environnement (branche `develop` pour la démo, `main` pour la production), root
-directory `backend` et **Wait for CI** sur chaque service :
+Pour chaque environnement (branche `develop` pour la démo, `main` pour la production), chaque
+service applicatif est relié au dépôt avec le root directory `/backend` et construit avec le
+**Dockerfile** (builder `DOCKERFILE`, chemin `Dockerfile`) :
 
-| Service | Configuration | Variables propres | Volume | Instances |
+| Service | Commande de démarrage | Variables propres | Volume | Instances |
 | --- | --- | --- | --- | --- |
-| `web` | `backend/railway.json` | `APP_PROCESSES=web+files` | **oui**, monté sur `/data` | 1 |
-| `worker` | `backend/railway.worker.json` | `FILE_STORAGE=none` | non | 1 ou plus |
-| `withdrawals` | `backend/railway.withdrawals.json` | `FILE_STORAGE=none` | non | **1 seule** |
-| `beat` | `backend/railway.beat.json` | `FILE_STORAGE=none` | non | **1 seule** |
+| `web` | `sh scripts/start.sh` | `APP_PROCESSES=web+files` | **oui**, monté sur `/data` | 1 |
+| `worker` | `sh scripts/start_worker.sh` | `FILE_STORAGE=none` | non | 1 ou plus |
+| `withdrawals` | `celery -A config worker -l info --concurrency 1 -Q withdrawals -n withdrawals@%h` | `FILE_STORAGE=none` | non | **1 seule** |
+| `beat` | `celery -A config beat -l info --schedule /tmp/celerybeat-schedule` | `FILE_STORAGE=none` | non | **1 seule** |
 | PostgreSQL, Redis | plugins Railway | — | — | — |
+
+- **Les fichiers `backend/railway*.json` ne sont pas lus par Railway** : un service créé
+  aujourd'hui ne peut plus pointer vers un fichier de configuration (option dépréciée). Ils
+  restent la référence des réglages, à reporter **à la main** sur chaque service :
+  - tous : builder `DOCKERFILE`, politique de redémarrage `ALWAYS` ;
+  - `web` uniquement : pre-deploy `python manage.py migrate --noinput`, healthcheck `/health/`
+    avec un délai de 60 s.
+- Sans builder `DOCKERFILE` explicite, Railway reconstruit avec Railpack dès qu'un réglage
+  change : l'image n'a alors ni les fichiers statiques (pages en erreur 500) ni `pg_dump` 18.
+- **Wait for CI** : à activer seulement quand GitHub Actions tourne. Tant que le compte GitHub
+  est verrouillé pour facturation, l'activer bloquerait tout déploiement.
 
 - Les variables communes (§3) sont partagées par les quatre services.
 - Sauvegardes : Railway → volume → *Backups* (automatiques quotidiennes) et sauvegardes de
@@ -62,7 +74,7 @@ dépôt. Générer `SECRET_KEY` avec
 | `DJANGO_SETTINGS_MODULE` | `config.settings.prod` |
 | `APP_ENVIRONMENT` | `production` (sinon paiements simulés et bandeau DÉMO) |
 | `SECRET_KEY` | aléatoire, propre à l'environnement |
-| `ALLOWED_HOSTS` | `<domaine>,www.<domaine>` |
+| `ALLOWED_HOSTS` | `<domaine>,www.<domaine>,healthcheck.railway.app` (le healthcheck de Railway arrive avec cet hôte) |
 | `CSRF_TRUSTED_ORIGINS` | `https://<domaine>,https://www.<domaine>` |
 | `DATABASE_URL`, `REDIS_URL` | références Railway (`${{Postgres.DATABASE_URL}}`, `${{Redis.REDIS_URL}}`) |
 | `APP_PROCESSES` | service `web` uniquement : `web+files` (voir §2) |
