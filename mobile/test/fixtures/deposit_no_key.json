@@ -1,0 +1,8 @@
+{
+ "status": 400,
+ "body": {
+  "code": "idempotency_key_required",
+  "message": "En-tête Idempotency-Key obligatoire.",
+  "details": null
+ }
+}

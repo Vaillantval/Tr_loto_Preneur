@@ -1,0 +1,57 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Télécharger l'application" %} · {{ site.name }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{% blocktranslate with name=site.name %}L'application {{ name }}{% endblocktranslate %}</h1>
+  <p class="lead">{% translate "Achetez vos billets, suivez les tirages et recevez vos gains depuis votre téléphone." %}</p>
+</section>
+
+<div class="download-grid">
+  <article class="card download-card">
+    <h2>Android</h2>
+    {% if android.available %}
+      {% if android.version %}
+        <p><strong>{% blocktranslate with version=android.version %}Version {{ version }}{% endblocktranslate %}</strong>
+          {% if android.published_at %}<span class="muted">· {{ android.published_at|date:"j F Y" }}</span>{% endif %}</p>
+      {% else %}
+        <p><strong>{% translate "Dernière version" %}</strong></p>
+      {% endif %}
+      <p><a class="app-banner-cta" href="{% url 'releases:platform-link' 'android' %}">{% translate "Télécharger l'APK" %}</a></p>
+      <ul class="muted">
+        {% if android.min_os %}<li>{% blocktranslate with os=android.min_os %}Nécessite {{ os }}{% endblocktranslate %}</li>{% endif %}
+        {% if android.size %}<li>{% blocktranslate with size=android.size|filesizeformat %}Taille : {{ size }}{% endblocktranslate %}</li>{% endif %}
+        {% if android.sha256 %}<li class="mono">SHA-256 : <code>{{ android.sha256 }}</code></li>{% endif %}
+      </ul>
+      {% if android.notes %}<h3>{% translate "Nouveautés" %}</h3><p>{{ android.notes|linebreaksbr }}</p>{% endif %}
+      <h3>{% translate "Installation" %}</h3>
+      <ol>
+        <li>{% translate "Téléchargez l'APK depuis ce site uniquement (le lien ci-dessus)." %}</li>
+        <li>{% translate "Ouvrez le fichier téléchargé. Si Android le demande, autorisez votre navigateur à installer des applications." %}</li>
+        <li>{% translate "Touchez « Installer », puis ouvrez l'application et connectez-vous." %}</li>
+      </ol>
+      <p class="muted">{% translate "Les mises à jour sont proposées directement dans l'application." %}</p>
+    {% else %}
+      <p class="muted">{% translate "Bientôt disponible." %}</p>
+    {% endif %}
+  </article>
+
+  <article class="card download-card">
+    <h2>iPhone</h2>
+    {% if ios.available %}
+      {% if ios.version %}<p><strong>{% blocktranslate with version=ios.version %}Version {{ version }}{% endblocktranslate %}</strong></p>{% endif %}
+      <p><a class="app-banner-cta" href="{% url 'releases:platform-link' 'ios' %}">{% translate "Installer sur iPhone" %}</a></p>
+      {% if ios.min_os %}<p class="muted">{% blocktranslate with os=ios.min_os %}Nécessite {{ os }}{% endblocktranslate %}</p>{% endif %}
+      {% if ios.notes %}<h3>{% translate "Nouveautés" %}</h3><p>{{ ios.notes|linebreaksbr }}</p>{% endif %}
+    {% else %}
+      <p class="muted">{% translate "Bientôt disponible. En attendant, jouez sur ce site depuis Safari." %}</p>
+    {% endif %}
+  </article>
+
+  <article class="card download-card">
+    <h2>{% translate "Partager" %}</h2>
+    <p>{% translate "Un seul lien pour tous les téléphones :" %}</p>
+    <p class="mono"><code>{{ share_url }}</code></p>
+    <img class="qr" src="{{ qr_code }}" alt="{% translate 'QR code du lien de téléchargement' %}" width="180" height="180">
+  </article>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ draw.name }} · {{ site.name }}{% endblock %}
+{% block content %}
+<article class="page">
+  <h1>{{ draw.name }}</h1>
+  <p><strong>{{ draw.get_status_display }}</strong> · {{ draw.get_geo_mode_display }} · {{ draw.get_draw_mode_display }}</p>
+  <ul>
+    <li>{% translate "Ouverture des ventes" %} : {{ draw.sales_open_at|date:"j F Y, H:i" }}</li>
+    <li>{% translate "Clôture des ventes" %} : {{ draw.sales_close_at|date:"j F Y, H:i" }}</li>
+    <li>{% translate "Tirage" %} : {{ draw.draw_at|date:"j F Y, H:i" }}</li>
+    <li>{% translate "Prix du billet" %} : {{ draw.ticket_price }} HTG</li>
+    {% if draw.draw_mode == "physical" %}
+      <li>{% translate "Lieu" %} : {{ draw.location }}</li>
+      {% if draw.broadcast_url %}<li><a href="{{ draw.broadcast_url }}" rel="noopener">{% translate "Diffusion en direct" %}</a></li>{% endif %}
+    {% endif %}
+  </ul>
+
+  {% if draw.seed_commitment %}
+  <h2>{% translate "Transparence" %}</h2>
+  <ul class="mono">
+    <li>{% translate "Empreinte des règles" %} : <code>{{ draw.config_hash }}</code></li>
+    <li>{% translate "Engagement sur la graine" %} : <code>{{ draw.seed_commitment }}</code></li>
+    {% if draw.drand_round %}<li>{% translate "Round drand annoncé" %} : <code>{{ draw.drand_round }}</code></li>{% endif %}
+    {% for pool in snapshots %}
+      <li>{{ pool.department|default:"National" }} — {% translate "liste figée" %} : <code>{{ pool.snapshot.sha256 }}</code>{% if pool.snapshot.pdf %} · <a href="{{ pool.snapshot.pdf.url }}">PDF</a>{% endif %}</li>
+    {% endfor %}
+  </ul>
+  <p class="muted">{% translate "Vérifiez le tirage vous-même avec la preuve publiée" %} : <a href="{% url 'api-draw-proof' draw.public_id %}">JSON</a></p>
+  {% endif %}
+
+  {% if record %}
+  <h2>{% translate "Tirage en direct" %}</h2>
+  <ul>
+    {% if record.pv_public %}<li><a href="{{ record.pv_public.url }}">{% translate "Procès-verbal signé" %}</a></li>{% endif %}
+    {% if record.video_url %}<li><a href="{{ record.video_url }}" rel="noopener">{% translate "Vidéo du tirage" %}</a></li>{% endif %}
+    {% if record.video_file %}<li><a href="{{ record.video_file.url }}">{% translate "Vidéo du tirage (fichier)" %}</a></li>{% endif %}
+  </ul>
+  <p>{% translate "Numéros tirés, dans l'ordre (barrés : écartés)" %} :</p>
+  <ul>
+  {% for key, rows in record.drawn_numbers.items %}
+    <li>{{ key }} : {% for row in rows %}{% if row.accepted %}<strong>{{ row.number }}</strong>{% else %}<s>{{ row.number }}</s>{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}</li>
+  {% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if prizes %}
+  <h2>{% translate "Gagnants" %}</h2>
+  <table>
+    <thead><tr><th>{% translate "Pool" %}</th><th>N°</th><th>{% translate "Billet" %}</th><th>{% translate "Gain" %}</th></tr></thead>
+    <tbody>
+    {% for prize in prizes %}
+      <tr><td>{{ prize.pool.key }}</td><td>{{ prize.ticket.order_number }}</td><td><code>{{ prize.ticket.code }}</code></td><td>{{ prize.amount }} HTG</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</article>
+{% endblock %}

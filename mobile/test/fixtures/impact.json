@@ -1,0 +1,108 @@
+{
+ "status": 200,
+ "body": {
+  "tickets_sold": 20,
+  "sales_total": "500.00",
+  "fund_collected": "125.00",
+  "prizes_paid": "250.00",
+  "winners": 1,
+  "projects_funded": 0,
+  "amount_disbursed": "0",
+  "jobs_declared": 0,
+  "stories_published": 0,
+  "departments": [
+   {
+    "code": "ART",
+    "name": "Artibonite",
+    "tickets_sold": 0,
+    "fund_collected": "0",
+    "projects_funded": 0,
+    "amount_disbursed": "0",
+    "jobs_declared": 0
+   },
+   {
+    "code": "CEN",
+    "name": "Centre",
+    "tickets_sold": 0,
+    "fund_collected": "0",
+    "projects_funded": 0,
+    "amount_disbursed": "0",
+    "jobs_declared": 0
+   },
+   {
+    "code": "GRA",
+    "name": "Grand'Anse",
+    "tickets_sold": 0,
+    "fund_collected": "0",
+    "projects_funded": 0,
+    "amount_disbursed": "0",
+    "jobs_declared": 0
+   },
+   {
+    "code": "NIP",
+    "name": "Nippes",
+    "tickets_sold": 0,
+    "fund_collected": "0",
+    "projects_funded": 0,
+    "amount_disbursed": "0",
+    "jobs_declared": 0
+   },
+   {
+    "code": "NRD",
+    "name": "Nord",
+    "tickets_sold": 0,
+    "fund_collected": "0",
+    "projects_funded": 0,
+    "amount_disbursed": "0",
+    "jobs_declared": 0
+   },
+   {
+    "code": "NRE",
+    "name": "Nord-Est",
+    "tickets_sold": 0,
+    "fund_collected": "0",
+    "projects_funded": 0,
+    "amount_disbursed": "0",
+    "jobs_declared": 0
+   },
+   {
+    "code": "NRO",
+    "name": "Nord-Ouest",
+    "tickets_sold": 0,
+    "fund_collected": "0",
+    "projects_funded": 0,
+    "amount_disbursed": "0",
+    "jobs_declared": 0
+   },
+   {
+    "code": "OUE",
+    "name": "Ouest",
+    "tickets_sold": 20,
+    "fund_collected": "125.00",
+    "projects_funded": 0,
+    "amount_disbursed": "0",
+    "jobs_declared": 0
+   },
+   {
+    "code": "SUD",
+    "name": "Sud",
+    "tickets_sold": 0,
+    "fund_collected": "0",
+    "projects_funded": 0,
+    "amount_disbursed": "0",
+    "jobs_declared": 0
+   },
+   {
+    "code": "SDE",
+    "name": "Sud-Est",
+    "tickets_sold": 0,
+    "fund_collected": "0",
+    "projects_funded": 0,
+    "amount_disbursed": "0",
+    "jobs_declared": 0
+   }
+  ],
+  "computed_at": "2026-12-05T00:05:23.305294Z",
+  "transparency_reports": []
+ }
+}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Impact" %} · {{ site.name }}{% endblock %}
+{% block content %}
+{% with d=snapshot.data %}
+<section>
+  <h1>{% translate "Impact du Fonds LotoPreneur" %}</h1>
+  <p class="muted">{% translate "Mis à jour le" %} {{ snapshot.computed_at|date:"j F Y, H:i" }}</p>
+  <div class="stats">
+    <div class="card"><strong>{{ d.tickets_sold }}</strong><br>{% translate "billets vendus" %}</div>
+    <div class="card"><strong>{{ d.fund_collected }} HTG</strong><br>{% translate "versés au Fonds" %}</div>
+    <div class="card"><strong>{{ d.projects_funded }}</strong><br>{% translate "projets financés" %}</div>
+    <div class="card"><strong>{{ d.amount_disbursed }} HTG</strong><br>{% translate "décaissés" %}</div>
+    <div class="card"><strong>{{ d.jobs_declared }}</strong><br>{% translate "emplois déclarés" %}</div>
+    <div class="card"><strong>{{ d.prizes_paid }} HTG</strong><br>{% translate "de gains payés" %}</div>
+  </div>
+</section>
+<section>
+  <h2>{% translate "Par département" %}</h2>
+  <table>
+    <thead><tr><th>{% translate "Département" %}</th><th>{% translate "Billets" %}</th><th>{% translate "Fonds collecté" %}</th><th>{% translate "Projets" %}</th><th>{% translate "Décaissé" %}</th><th>{% translate "Emplois" %}</th></tr></thead>
+    <tbody>
+    {% for dep in d.departments %}
+      <tr><td>{{ dep.name }}</td><td>{{ dep.tickets_sold }}</td><td>{{ dep.fund_collected }}</td><td>{{ dep.projects_funded }}</td><td>{{ dep.amount_disbursed }}</td><td>{{ dep.jobs_declared }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endwith %}
+<section>
+  <h2>{% translate "Rapports de transparence" %}</h2>
+  {% for r in reports %}
+    <p><a href="{{ r.pdf.url }}">{% translate "Rapport" %} {{ r.month|date:"F Y" }}</a></p>
+  {% empty %}
+    <p>{% translate "Le premier rapport mensuel sera publié au début du mois prochain." %}</p>
+  {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Tirages" %} · {{ site.name }}{% endblock %}
+{% block content %}
+<section>
+  <h1>{% translate "Prochains tirages" %}</h1>
+  {% for draw in upcoming %}
+    <article class="card">
+      <h2><a href="{% url 'draws:detail' draw.public_id %}">{{ draw.name }}</a></h2>
+      <p>{{ draw.get_status_display }} · {% translate "Tirage le" %} {{ draw.draw_at|date:"l j F Y, H:i" }}</p>
+      <p>{% translate "Billet" %} : {{ draw.ticket_price }} HTG · {{ draw.get_geo_mode_display }} · {{ draw.get_draw_mode_display }}</p>
+    </article>
+  {% empty %}
+    <p>{% translate "Aucun tirage programmé pour le moment." %}</p>
+  {% endfor %}
+</section>
+<section>
+  <h2>{% translate "Résultats" %}</h2>
+  {% for draw in published %}
+    <p><a href="{% url 'draws:detail' draw.public_id %}">{{ draw.name }}</a> — {{ draw.published_at|date:"j F Y" }}</p>
+  {% empty %}
+    <p>{% translate "Aucun résultat publié." %}</p>
+  {% endfor %}
+</section>
+{% endblock %}

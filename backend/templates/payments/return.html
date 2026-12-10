@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Paiement" %} · {{ site.name }}{% endblock %}
+{% block content %}
+<section class="page payment-return" data-status="{{ deposit.status|default:'unknown' }}">
+  {% if not deposit %}
+    <h1>{% translate "Paiement introuvable" %}</h1>
+    <p>{% translate "Nous n'avons pas trouvé ce paiement. Si votre compte a été débité, contactez-nous avec votre reçu." %}</p>
+  {% elif deposit.status == "confirmed" %}
+    <h1>{% translate "Paiement confirmé" %}</h1>
+    <p>{% blocktranslate with amount=deposit.amount %}{{ amount }} HTG ont été ajoutés à votre LotoWallet.{% endblocktranslate %}</p>
+  {% elif deposit.status == "pending" or deposit.status == "created" %}
+    <meta http-equiv="refresh" content="5">
+    <h1>{% translate "Paiement en cours de vérification" %}</h1>
+    <p>{% translate "Cette page se met à jour automatiquement. Vous pouvez aussi revenir dans l'application." %}</p>
+  {% else %}
+    <h1>{% translate "Paiement non abouti" %}</h1>
+    <p>{% translate "Aucun montant n'a été ajouté à votre LotoWallet." %}</p>
+  {% endif %}
+  {% if deposit %}<p class="muted">{% translate "Référence" %} : {{ deposit.reference }}</p>{% endif %}
+</section>
+{% endblock %}

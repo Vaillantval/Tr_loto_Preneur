@@ -1,0 +1,8 @@
+{
+ "status": 400,
+ "body": {
+  "code": "amount_out_of_range",
+  "message": "Le montant doit être compris entre 100 et 50000 HTG.",
+  "details": null
+ }
+}

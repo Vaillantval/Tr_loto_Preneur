@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Espace sponsor" %} · {{ site.name }}{% endblock %}
+{% block content %}
+<h1>{{ sponsor.name }}</h1>
+{% if sponsors|length > 1 %}<p>{% for s in sponsors %}<a href="?s={{ s.public_id }}">{{ s.name }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+<p>{% translate "Total versé" %} : <strong>{{ total }} HTG</strong> · <form action="{% url 'sponsors:logout' %}" method="post" style="display:inline">{% csrf_token %}<button type="submit">{% translate "Se déconnecter" %}</button></form></p>
+<h2>{% translate "Vos contributions" %}</h2>
+<table>
+  <thead><tr><th>{% translate "Date" %}</th><th>{% translate "Montant" %}</th><th>{% translate "Affectation" %}</th><th>{% translate "Référence" %}</th></tr></thead>
+  <tbody>
+  {% for c in contributions %}
+    <tr><td>{{ c.received_at|date:"j/m/Y" }}</td><td>{{ c.amount }} HTG</td><td>{% if c.fund_call %}{{ c.fund_call }}{% elif c.department %}{{ c.department.name }}{% else %}{% translate "Fonds national" %}{% endif %}</td><td>{{ c.bank_reference }}</td></tr>
+  {% empty %}
+    <tr><td colspan="4">{% translate "Aucune contribution enregistrée." %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<h2>{% translate "Projets soutenus" %}</h2>
+{% for p in projects %}
+  <p><strong>{{ p.project_name }}</strong> — {{ p.department.name }} · {{ p.get_sector_display }} · {{ p.amount_granted }} HTG · {{ p.get_status_display }}</p>
+{% empty %}
+  <p>{% translate "Aucun projet financé pour le moment." %}</p>
+{% endfor %}
+<h2>{% translate "Derniers rapports" %}</h2>
+{% for r in reports %}
+  <article class="card"><p class="muted">{{ r.created_at|date:"j F Y" }} · {{ r.application.project_name }} · {{ r.get_kind_display }}</p><p>{{ r.text|linebreaksbr }}</p>{% if r.jobs_created is not None %}<p>{% translate "Emplois" %} : {{ r.jobs_created }}</p>{% endif %}</article>
+{% empty %}
+  <p>{% translate "Pas encore de rapport." %}</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<section class="hero">
+  <h1>{{ site.name }}</h1>
+  {% if site.tagline %}<p class="lead">{{ site.tagline }}</p>{% endif %}
+  {% for draw in upcoming %}
+    <p><a href="{% url 'draws:detail' draw.public_id %}">{{ draw.name }}</a> — {{ draw.draw_at|date:"l j F, H:i" }} · {{ draw.ticket_price }} HTG</p>
+  {% empty %}
+    <p>{% translate "Les prochains tirages apparaîtront ici." %}</p>
+  {% endfor %}
+  <p><a href="{% url 'draws:list' %}">{% translate "Tous les tirages et résultats" %}</a></p>
+</section>
+{% endblock %}

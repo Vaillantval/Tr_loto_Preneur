@@ -1,0 +1,84 @@
+{
+ "status": 200,
+ "body": {
+  "site": {
+   "name": "LotoPreneur",
+   "tagline": "",
+   "logo": null,
+   "logo_dark": null,
+   "favicon": null,
+   "app_icon": null,
+   "primary_color": "#0B6E4F",
+   "secondary_color": "#F2A541",
+   "header_text": "",
+   "footer_text": "",
+   "contact": {
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "email": ""
+   },
+   "social": {
+    "facebook": "",
+    "instagram": "",
+    "youtube": "",
+    "tiktok": "",
+    "x": ""
+   },
+   "legal": {
+    "entity": "",
+    "license_number": ""
+   }
+  },
+  "languages": [
+   {
+    "code": "fr",
+    "name": "Français"
+   },
+   {
+    "code": "ht",
+    "name": "Kreyòl"
+   },
+   {
+    "code": "en",
+    "name": "English"
+   }
+  ],
+  "default_language": "fr",
+  "demo_mode": true,
+  "otp_required": false,
+  "payment_methods": [
+   "moncash",
+   "natcash",
+   "kashpaw",
+   "carte"
+  ],
+  "withdrawal": {
+   "min": "100",
+   "max": "50000",
+   "deposit_withdrawable": true
+  },
+  "app": {
+   "min_version": "1.0.0",
+   "latest_version": "1.0.0",
+   "apk_url": null
+  },
+  "menu": [
+   {
+    "location": "header",
+    "label": "Le Fonds",
+    "href": "/fonds/"
+   },
+   {
+    "location": "header",
+    "label": "Impact",
+    "href": "/impact/"
+   },
+   {
+    "location": "header",
+    "label": "Partenaires",
+    "href": "/partenaires/"
+   }
+  ]
+ }
+}

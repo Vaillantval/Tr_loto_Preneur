@@ -1,0 +1,24 @@
+{
+ "status": 200,
+ "body": {
+  "next": null,
+  "previous": null,
+  "results": [
+   {
+    "id": "477af411-0aff-41f6-9c25-a6cc739442a6",
+    "draw": "0ec8452f-a0db-4f09-8204-81eef6f9357a",
+    "draw_name": "Tirage du dimanche",
+    "draw_mode": "online",
+    "cheque": null,
+    "ticket": "LP-2026W49-OUE-W4QKCV",
+    "pool": "OUE",
+    "rank": 1,
+    "amount": "250.00",
+    "status": "credited",
+    "status_label": "Crédité au LotoWallet",
+    "claim_deadline": "2027-03-04T19:05:23.067267-05:00",
+    "created_at": "2026-12-04T19:05:23.067816-05:00"
+   }
+  ]
+ }
+}

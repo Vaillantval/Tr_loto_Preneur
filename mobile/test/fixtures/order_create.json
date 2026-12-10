@@ -1,0 +1,23 @@
+{
+ "status": 201,
+ "body": {
+  "id": "4c864a47-3c1a-4332-bcd1-56643ace1ee4",
+  "reference": "ORD-457AF0ED8AAD69BC0D57",
+  "draw": "0ec8452f-a0db-4f09-8204-81eef6f9357a",
+  "pool": "OUE",
+  "quantity": 3,
+  "unit_price": "25.00",
+  "amount": "75.00",
+  "status": "paid",
+  "status_label": "Payée",
+  "failure_reason": "",
+  "tickets": [
+   "LP-2026W49-OUE-Q6PXCJ",
+   "LP-2026W49-OUE-59WTP4",
+   "LP-2026W49-OUE-FTBGJA"
+  ],
+  "payment": null,
+  "created_at": "2026-12-04T19:05:22.722650-05:00",
+  "paid_at": "2026-12-04T19:05:22.748879-05:00"
+ }
+}

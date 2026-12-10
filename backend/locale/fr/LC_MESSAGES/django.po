@@ -1,0 +1,4144 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: LotoPreneur\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "DÉMO — argent fictif, aucun paiement réel"
+msgstr "DÉMO — argent fictif, aucun paiement réel"
+
+msgid "Langue"
+msgstr "Langue"
+
+msgid "Réservé aux 18 ans et plus. Jouez de façon responsable."
+msgstr "Réservé aux 18 ans et plus. Jouez de façon responsable."
+
+msgid "Licence"
+msgstr "Licence"
+
+msgid "Les prochains tirages apparaîtront ici."
+msgstr "Les prochains tirages apparaîtront ici."
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Numéro de téléphone haïtien invalide (format 509XXXXXXXX)."
+msgstr "Numéro de téléphone haïtien invalide (format 509XXXXXXXX)."
+
+#: apps/kyc/admin.py
+msgid "%(n)s demande(s) traitée(s)."
+msgstr "%(n)s demande(s) traitée(s)."
+
+#: apps/wallet/models.py
+msgid "Abondement du Fonds"
+msgstr "Abondement du Fonds"
+
+#: apps/accounts/admin.py
+msgid "Accès et rôles"
+msgstr "Accès et rôles"
+
+#: apps/wallet/models.py
+msgid "Achat de billets"
+msgstr "Achat de billets"
+
+#: apps/wallet/models.py
+msgid "Actif"
+msgstr "Actif"
+
+#: apps/wallet/models.py
+msgid "Ajustement"
+msgstr "Ajustement"
+
+#: apps/core/admin.py
+msgid "Application mobile"
+msgstr "Application mobile"
+
+#: apps/kyc/models.py
+msgid "Aucune demande"
+msgstr "Aucune demande"
+
+#: apps/kyc/services.py
+msgid "Aucune demande en attente."
+msgstr "Aucune demande en attente."
+
+#: apps/core/models.py
+msgid "Autre"
+msgstr "Autre"
+
+#: apps/accounts/services.py
+msgid "Ce compte est désactivé."
+msgstr "Ce compte est désactivé."
+
+#: apps/core/models.py
+msgid "Cet objet de configuration ne peut pas être supprimé."
+msgstr "Cet objet de configuration ne peut pas être supprimé."
+
+#: apps/wallet/models.py
+msgid "Charge"
+msgstr "Charge"
+
+#: apps/core/models.py
+msgid "Choisissez une page ou saisissez une URL."
+msgstr "Choisissez une page ou saisissez une URL."
+
+#: apps/accounts/services.py
+msgid "Code expiré. Demandez un nouveau code."
+msgstr "Code expiré. Demandez un nouveau code."
+
+#: apps/accounts/services.py
+msgid "Code incorrect."
+msgstr "Code incorrect."
+
+#: apps/core/models.py
+msgid "Codes parmi ht, fr, en. Vide = toutes."
+msgstr "Codes parmi ht, fr, en. Vide = toutes."
+
+#: apps/accounts/services.py
+msgid "Compte verrouillé temporairement. Réessayez plus tard."
+msgstr "Compte verrouillé temporairement. Réessayez plus tard."
+
+#: apps/accounts/admin.py
+msgid "Comptes déverrouillés."
+msgstr "Comptes déverrouillés."
+
+#: apps/core/models.py
+msgid "Conditions générales"
+msgstr "Conditions générales"
+
+#: apps/core/admin.py apps/core/models.py
+msgid "Contact"
+msgstr "Contact"
+
+#: apps/core/models.py
+msgid "Couleur au format #RRGGBB."
+msgstr "Couleur au format #RRGGBB."
+
+#: apps/accounts/admin.py
+msgid "Dates"
+msgstr "Dates"
+
+#: apps/core/models.py
+msgid "Doit être inférieur au maximum."
+msgstr "Doit être inférieur au maximum."
+
+#: apps/accounts/services.py
+msgid "Durée d'auto-exclusion invalide."
+msgstr "Durée d'auto-exclusion invalide."
+
+#: apps/wallet/models.py
+msgid "Décaissement du Fonds"
+msgstr "Décaissement du Fonds"
+
+#: apps/wallet/models.py
+msgid "Dépôt"
+msgstr "Dépôt"
+
+#: apps/accounts/admin.py
+msgid "Déverrouiller les comptes sélectionnés"
+msgstr "Déverrouiller les comptes sélectionnés"
+
+#: apps/accounts/models.py
+msgid "En attente"
+msgstr "En attente"
+
+#: apps/kyc/models.py
+msgid "En revue"
+msgstr "En revue"
+
+#: apps/accounts/models.py
+msgid "Expiré"
+msgstr "Expiré"
+
+#: apps/core/models.py
+msgid "FAQ"
+msgstr "FAQ"
+
+#: apps/core/models.py
+msgid "Facebook"
+msgstr "Facebook"
+
+#: apps/kyc/api/views.py
+msgid "Fichier trop volumineux (8 Mo max)."
+msgstr "Fichier trop volumineux (8 Mo max)."
+
+#: apps/core/models.py
+msgid "Footer"
+msgstr "Footer"
+
+#: apps/wallet/models.py
+msgid "Gain"
+msgstr "Gain"
+
+#: apps/wallet/models.py
+msgid "Gain expiré"
+msgstr "Gain expiré"
+
+#: apps/core/admin.py
+msgid "Gains et Fonds"
+msgstr "Gains et Fonds"
+
+#: apps/core/models.py
+msgid "Header"
+msgstr "Header"
+
+#: apps/core/admin.py
+msgid "Header et footer"
+msgstr "Header et footer"
+
+#: apps/audit/models.py
+msgid "IP"
+msgstr "IP"
+
+#: apps/accounts/admin.py apps/core/admin.py
+msgid "Identité"
+msgstr "Identité"
+
+#: apps/kyc/services.py
+msgid "Impossible d'examiner sa propre demande."
+msgstr "Impossible d'examiner sa propre demande."
+
+#: apps/accounts/models.py
+msgid "Inscription"
+msgstr "Inscription"
+
+#: apps/core/admin.py
+msgid "Inscription et KYC"
+msgstr "Inscription et KYC"
+
+#: apps/core/models.py
+msgid "Instagram"
+msgstr "Instagram"
+
+#: apps/accounts/api/views.py
+msgid "Jeton invalide."
+msgstr "Jeton invalide."
+
+#: apps/core/models.py
+msgid "Jeu responsable"
+msgstr "Jeu responsable"
+
+#: apps/accounts/api/serializers.py apps/core/models.py
+msgid "Langue inconnue."
+msgstr "Langue inconnue."
+
+#: apps/core/admin.py
+msgid "Langues et paiements"
+msgstr "Langues et paiements"
+
+#: apps/accounts/services.py
+msgid "Le service SMS est momentanément indisponible."
+msgstr "Le service SMS est momentanément indisponible."
+
+#: apps/core/admin.py
+msgid "LotoPreneur"
+msgstr "LotoPreneur"
+
+#: apps/core/admin.py
+msgid "LotoPreneur — Gestion"
+msgstr "LotoPreneur — Gestion"
+
+#: apps/wallet/models.py
+msgid "LotoWallet"
+msgstr "LotoWallet"
+
+#: apps/wallet/models.py
+msgid "LotoWallets"
+msgstr "LotoWallets"
+
+#: apps/core/admin.py
+msgid "Mentions légales"
+msgstr "Mentions légales"
+
+#: apps/accounts/models.py
+msgid "Mot de passe oublié"
+msgstr "Mot de passe oublié"
+
+#: apps/core/models.py
+msgid "Méthode inconnue."
+msgstr "Méthode inconnue."
+
+#: apps/core/models.py
+msgid "Niveau 0 — téléphone"
+msgstr "Niveau 0 — téléphone"
+
+#: apps/core/models.py
+msgid "Niveau 1 — pièce d'identité"
+msgstr "Niveau 1 — pièce d'identité"
+
+#: apps/core/models.py
+msgid "Niveau 2 — selfie + validation"
+msgstr "Niveau 2 — selfie + validation"
+
+#: apps/kyc/services.py
+msgid "Niveau KYC invalide."
+msgstr "Niveau KYC invalide."
+
+#: apps/core/admin.py
+msgid "Nouvelle version publiée."
+msgstr "Nouvelle version publiée."
+
+#: apps/accounts/services.py
+msgid "Numéro ou mot de passe incorrect."
+msgstr "Numéro ou mot de passe incorrect."
+
+#: apps/core/models.py
+msgid "OTP exigé à l'inscription"
+msgstr "OTP exigé à l'inscription"
+
+#: apps/kyc/admin.py
+msgid "Ouvrir"
+msgstr "Ouvrir"
+
+#: apps/core/models.py
+msgid "Paramètres de la plateforme"
+msgstr "Paramètres de la plateforme"
+
+#: apps/core/models.py
+msgid "Parmi moncash, natcash, kashpaw, carte. Vide = toutes."
+msgstr "Parmi moncash, natcash, kashpaw, carte. Vide = toutes."
+
+#: apps/kyc/models.py
+msgid "Passeport"
+msgstr "Passeport"
+
+#: apps/wallet/models.py
+msgid "Passif"
+msgstr "Passif"
+
+#: apps/kyc/models.py
+msgid "Pièce d'identité (recto)"
+msgstr "Pièce d'identité (recto)"
+
+#: apps/kyc/models.py
+msgid "Pièce d'identité (verso)"
+msgstr "Pièce d'identité (verso)"
+
+#: apps/kyc/admin.py
+msgid "Pièces illisibles ou non conformes."
+msgstr "Pièces illisibles ou non conformes."
+
+#: apps/kyc/services.py
+msgid "Pièces manquantes."
+msgstr "Pièces manquantes."
+
+#: apps/core/models.py
+msgid "Politique de confidentialité"
+msgstr "Politique de confidentialité"
+
+#: apps/wallet/models.py
+msgid "Produit"
+msgstr "Produit"
+
+#: apps/core/admin.py
+msgid "Publier une nouvelle version (CGU, Règlement, Confidentialité)"
+msgstr "Publier une nouvelle version (CGU, Règlement, Confidentialité)"
+
+#: apps/kyc/admin.py
+msgid "Refuser (pièces illisibles ou non conformes)"
+msgstr "Refuser (pièces illisibles ou non conformes)"
+
+#: apps/kyc/models.py
+msgid "Refusé"
+msgstr "Refusé"
+
+#: apps/wallet/models.py
+msgid "Remboursement"
+msgstr "Remboursement"
+
+#: apps/accounts/models.py
+msgid "Retrait"
+msgstr "Retrait"
+
+#: apps/wallet/models.py
+msgid "Retrait — blocage"
+msgstr "Retrait — blocage"
+
+#: apps/wallet/models.py
+msgid "Retrait — déblocage"
+msgstr "Retrait — déblocage"
+
+#: apps/wallet/models.py
+msgid "Retrait — règlement"
+msgstr "Retrait — règlement"
+
+#: apps/core/admin.py
+msgid "Retraits"
+msgstr "Retraits"
+
+#: apps/core/models.py
+msgid "Règlement du jeu"
+msgstr "Règlement du jeu"
+
+#: apps/core/admin.py
+msgid "Réseaux sociaux"
+msgstr "Réseaux sociaux"
+
+#: apps/kyc/models.py
+msgid "Selfie avec la pièce"
+msgstr "Selfie avec la pièce"
+
+#: apps/wallet/services.py
+msgid "Solde insuffisant."
+msgstr "Solde insuffisant."
+
+#: apps/accounts/admin.py
+msgid "Sécurité et jeu responsable"
+msgstr "Sécurité et jeu responsable"
+
+#: apps/core/models.py
+msgid "TikTok"
+msgstr "TikTok"
+
+#: apps/core/models.py
+msgid "URL"
+msgstr "URL"
+
+#: apps/accounts/services.py
+msgid "Un compte existe déjà avec ce numéro."
+msgstr "Un compte existe déjà avec ce numéro."
+
+#: apps/kyc/services.py
+msgid "Un motif est obligatoire en cas de refus."
+msgstr "Un motif est obligatoire en cas de refus."
+
+#: apps/accounts/services.py
+msgid "Une auto-exclusion en cours ne peut pas être raccourcie."
+msgstr "Une auto-exclusion en cours ne peut pas être raccourcie."
+
+#: apps/kyc/services.py
+msgid "Une demande est déjà en cours d'examen."
+msgstr "Une demande est déjà en cours d'examen."
+
+#: apps/core/models.py
+msgid "Utilisée si aucune page n'est choisie."
+msgstr "Utilisée si aucune page n'est choisie."
+
+#: apps/kyc/admin.py
+msgid "Valider les demandes sélectionnées"
+msgstr "Valider les demandes sélectionnées"
+
+#: apps/kyc/models.py
+msgid "Validé"
+msgstr "Validé"
+
+#: apps/wallet/models.py
+msgid "Ventilation de vente"
+msgstr "Ventilation de vente"
+
+#: apps/accounts/services.py
+msgid "Vous devez accepter les conditions générales et le règlement."
+msgstr "Vous devez accepter les conditions générales et le règlement."
+
+#: apps/accounts/api/serializers.py
+msgid "Vous devez avoir au moins %(age)s ans."
+msgstr "Vous devez avoir au moins %(age)s ans."
+
+#: apps/accounts/services.py
+msgid "Vérifiez votre numéro avec le code reçu par SMS."
+msgstr "Vérifiez votre numéro avec le code reçu par SMS."
+
+#: apps/accounts/models.py
+msgid "Vérifié"
+msgstr "Vérifié"
+
+#: apps/core/models.py
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: apps/core/models.py
+msgid "X / Twitter"
+msgstr "X / Twitter"
+
+#: apps/core/models.py
+msgid "YouTube"
+msgstr "YouTube"
+
+#: apps/accounts/models.py
+msgid "acceptation des conditions"
+msgstr "acceptation des conditions"
+
+#: apps/accounts/models.py
+msgid "acceptations des conditions"
+msgstr "acceptations des conditions"
+
+#: apps/accounts/models.py
+msgid "accès back-office"
+msgstr "accès back-office"
+
+#: apps/audit/models.py
+msgid "acteur"
+msgstr "acteur"
+
+#: apps/audit/models.py
+msgid "acteur (texte)"
+msgstr "acteur (texte)"
+
+#: apps/accounts/models.py apps/core/models.py
+msgid "actif"
+msgstr "actif"
+
+#: apps/audit/models.py
+msgid "action"
+msgstr "action"
+
+#: apps/core/models.py
+msgid "adresse"
+msgstr "adresse"
+
+#: apps/accounts/models.py
+msgid "appareil"
+msgstr "appareil"
+
+#: apps/accounts/models.py
+msgid "appareils"
+msgstr "appareils"
+
+#: apps/audit/models.py
+msgid "après"
+msgstr "après"
+
+#: apps/accounts/models.py
+msgid "auto-exclu jusqu'au"
+msgstr "auto-exclu jusqu'au"
+
+#: apps/audit/models.py
+msgid "avant"
+msgstr "avant"
+
+#: apps/wallet/admin.py
+msgid "bloqué"
+msgstr "bloqué"
+
+#: apps/core/models.py apps/wallet/models.py
+msgid "code"
+msgstr "code"
+
+#: apps/accounts/models.py
+msgid "code OTP"
+msgstr "code OTP"
+
+#: apps/accounts/models.py
+msgid "codes OTP"
+msgstr "codes OTP"
+
+#: apps/wallet/models.py
+msgid "compte"
+msgstr "compte"
+
+#: apps/wallet/models.py
+msgid "comptes"
+msgstr "comptes"
+
+#: apps/core/models.py
+msgid "contenu (Markdown)"
+msgstr "contenu (Markdown)"
+
+#: apps/core/models.py
+msgid "contenu par langue"
+msgstr "contenu par langue"
+
+#: apps/core/models.py
+msgid "couleur primaire"
+msgstr "couleur primaire"
+
+#: apps/core/models.py
+msgid "couleur secondaire"
+msgstr "couleur secondaire"
+
+#: apps/audit/models.py
+msgid "date"
+msgstr "date"
+
+#: apps/accounts/models.py
+msgid "date de naissance"
+msgstr "date de naissance"
+
+#: apps/core/models.py
+msgid "dernière version de l'app"
+msgstr "dernière version de l'app"
+
+#: apps/kyc/models.py
+msgid "document KYC"
+msgstr "document KYC"
+
+#: apps/kyc/models.py
+msgid "documents KYC"
+msgstr "documents KYC"
+
+#: apps/kyc/models.py
+msgid "décision"
+msgstr "décision"
+
+#: apps/core/models.py
+msgid "délai de réclamation des gains (jours)"
+msgstr "délai de réclamation des gains (jours)"
+
+#: apps/core/models.py
+msgid "département"
+msgstr "département"
+
+#: apps/accounts/models.py
+msgid "département de résidence"
+msgstr "département de résidence"
+
+#: apps/core/models.py
+msgid "départements"
+msgstr "départements"
+
+#: apps/wallet/admin.py
+msgid "dépôts"
+msgstr "dépôts"
+
+#: apps/wallet/models.py
+msgid "dépôts disponibles"
+msgstr "dépôts disponibles"
+
+#: apps/accounts/models.py apps/core/models.py
+msgid "email"
+msgstr "email"
+
+#: apps/core/models.py
+msgid "emplacement"
+msgstr "emplacement"
+
+#: apps/core/models.py
+msgid "entité juridique"
+msgstr "entité juridique"
+
+#: apps/audit/models.py
+msgid "entrée d'audit"
+msgstr "entrée d'audit"
+
+#: apps/accounts/models.py
+msgid "expire le"
+msgstr "expire le"
+
+#: apps/core/models.py
+msgid "favicon"
+msgstr "favicon"
+
+#: apps/kyc/admin.py apps/kyc/models.py
+msgid "fichier"
+msgstr "fichier"
+
+#: apps/accounts/models.py
+msgid "finalité"
+msgstr "finalité"
+
+#: apps/accounts/models.py
+msgid "fournisseur"
+msgstr "fournisseur"
+
+#: apps/wallet/admin.py
+msgid "gains"
+msgstr "gains"
+
+#: apps/wallet/models.py
+msgid "gains disponibles"
+msgstr "gains disponibles"
+
+#: apps/core/models.py
+msgid "icône de l'app"
+msgstr "icône de l'app"
+
+#: apps/audit/models.py
+msgid "identifiant"
+msgstr "identifiant"
+
+#: apps/accounts/models.py
+msgid "identifiant appareil"
+msgstr "identifiant appareil"
+
+#: apps/core/models.py
+msgid "identité du site"
+msgstr "identité du site"
+
+#: apps/accounts/models.py
+msgid "inscrit le"
+msgstr "inscrit le"
+
+#: apps/audit/models.py
+msgid "journal d'audit"
+msgstr "journal d'audit"
+
+#: apps/accounts/models.py
+msgid "langue"
+msgstr "langue"
+
+#: apps/core/models.py
+msgid "langues actives"
+msgstr "langues actives"
+
+#: apps/core/models.py apps/wallet/models.py
+msgid "libellé"
+msgstr "libellé"
+
+#: apps/core/models.py
+msgid "lien dans le footer"
+msgstr "lien dans le footer"
+
+#: apps/core/models.py
+msgid "lien de menu"
+msgstr "lien de menu"
+
+#: apps/core/models.py
+msgid "lien de téléchargement de l'APK"
+msgstr "lien de téléchargement de l'APK"
+
+#: apps/core/models.py
+msgid "liens de menu"
+msgstr "liens de menu"
+
+#: apps/wallet/models.py
+msgid "ligne d'écriture"
+msgstr "ligne d'écriture"
+
+#: apps/wallet/models.py
+msgid "lignes d'écriture"
+msgstr "lignes d'écriture"
+
+#: apps/core/models.py
+msgid "logo"
+msgstr "logo"
+
+#: apps/core/models.py
+msgid "logo (fond sombre)"
+msgstr "logo (fond sombre)"
+
+#: apps/core/models.py
+msgid "minimum mensuel garanti du Fonds par département (HTG)"
+msgstr "minimum mensuel garanti du Fonds par département (HTG)"
+
+#: apps/wallet/models.py
+msgid "montants bloqués"
+msgstr "montants bloqués"
+
+#: apps/audit/models.py apps/kyc/models.py
+msgid "motif"
+msgstr "motif"
+
+#: apps/wallet/models.py
+msgid "métadonnées"
+msgstr "métadonnées"
+
+#: apps/core/models.py
+msgid "méthodes de paiement actives"
+msgstr "méthodes de paiement actives"
+
+#: apps/wallet/models.py
+msgid "nature"
+msgstr "nature"
+
+#: apps/audit/models.py
+msgid "navigateur"
+msgstr "navigateur"
+
+#: apps/core/models.py
+msgid "niveau KYC exigé pour retirer"
+msgstr "niveau KYC exigé pour retirer"
+
+#: apps/kyc/models.py
+msgid "niveau demandé"
+msgstr "niveau demandé"
+
+#: apps/kyc/models.py
+msgid "niveau examiné"
+msgstr "niveau examiné"
+
+#: apps/kyc/models.py
+msgid "niveau validé"
+msgstr "niveau validé"
+
+#: apps/accounts/models.py apps/core/models.py apps/wallet/models.py
+msgid "nom"
+msgstr "nom"
+
+#: apps/core/models.py
+msgid "nom commercial"
+msgstr "nom commercial"
+
+#: apps/kyc/models.py
+msgid "numéro (4 derniers caractères)"
+msgstr "numéro (4 derniers caractères)"
+
+#: apps/core/models.py
+msgid "numéro de licence"
+msgstr "numéro de licence"
+
+#: apps/audit/models.py
+msgid "objet"
+msgstr "objet"
+
+#: apps/core/models.py
+msgid "ordre"
+msgstr "ordre"
+
+#: apps/core/models.py
+msgid "page"
+msgstr "page"
+
+#: apps/core/models.py
+msgid "pages"
+msgstr "pages"
+
+#: apps/core/models.py
+msgid "paramètres de la plateforme"
+msgstr "paramètres de la plateforme"
+
+#: apps/accounts/models.py
+msgid "plateforme"
+msgstr "plateforme"
+
+#: apps/kyc/models.py
+msgid "profil KYC"
+msgstr "profil KYC"
+
+#: apps/kyc/models.py
+msgid "profils KYC"
+msgstr "profils KYC"
+
+#: apps/accounts/models.py
+msgid "prénom"
+msgstr "prénom"
+
+#: apps/core/models.py
+msgid "publiée"
+msgstr "publiée"
+
+#: apps/core/models.py
+msgid "publiée le"
+msgstr "publiée le"
+
+#: apps/core/models.py
+msgid "retrait maximum (HTG)"
+msgstr "retrait maximum (HTG)"
+
+#: apps/core/models.py
+msgid "retrait minimum (HTG)"
+msgstr "retrait minimum (HTG)"
+
+#: apps/core/models.py
+msgid "retraits max par jour (HTG)"
+msgstr "retraits max par jour (HTG)"
+
+#: apps/kyc/models.py
+msgid "revue KYC"
+msgstr "revue KYC"
+
+#: apps/kyc/models.py
+msgid "revues KYC"
+msgstr "revues KYC"
+
+#: apps/wallet/models.py
+msgid "référence"
+msgstr "référence"
+
+#: apps/accounts/models.py
+msgid "référence fournisseur"
+msgstr "référence fournisseur"
+
+#: apps/core/models.py
+msgid "slogan"
+msgstr "slogan"
+
+#: apps/wallet/admin.py
+msgid "solde (HTG)"
+msgstr "solde (HTG)"
+
+#: apps/core/models.py
+msgid "solde déposé retirable"
+msgstr "solde déposé retirable"
+
+#: apps/wallet/models.py
+msgid "solde négatif autorisé"
+msgstr "solde négatif autorisé"
+
+#: apps/kyc/models.py
+msgid "soumis le"
+msgstr "soumis le"
+
+#: apps/accounts/models.py apps/kyc/models.py
+msgid "statut"
+msgstr "statut"
+
+#: apps/accounts/models.py
+msgid "tentatives"
+msgstr "tentatives"
+
+#: apps/core/models.py
+msgid "texte du footer"
+msgstr "texte du footer"
+
+#: apps/core/models.py
+msgid "texte du header"
+msgstr "texte du header"
+
+#: apps/core/models.py
+msgid "titre"
+msgstr "titre"
+
+#: apps/wallet/models.py
+msgid "titulaire"
+msgstr "titulaire"
+
+#: apps/core/models.py apps/kyc/models.py apps/wallet/models.py
+msgid "type"
+msgstr "type"
+
+#: apps/audit/models.py
+msgid "type d'objet"
+msgstr "type d'objet"
+
+#: apps/kyc/models.py
+msgid "type de pièce"
+msgstr "type de pièce"
+
+#: apps/accounts/models.py apps/core/models.py
+msgid "téléphone"
+msgstr "téléphone"
+
+#: apps/accounts/models.py
+msgid "téléphone vérifié le"
+msgstr "téléphone vérifié le"
+
+#: apps/audit/models.py
+msgid "tête de chaîne d'audit"
+msgstr "tête de chaîne d'audit"
+
+#: apps/accounts/models.py
+msgid "utilisateur"
+msgstr "utilisateur"
+
+#: apps/accounts/models.py
+msgid "utilisateurs"
+msgstr "utilisateurs"
+
+#: apps/accounts/models.py
+msgid "verrouillé jusqu'au"
+msgstr "verrouillé jusqu'au"
+
+#: apps/core/models.py
+msgid "version"
+msgstr "version"
+
+#: apps/accounts/models.py
+msgid "version de l'app"
+msgstr "version de l'app"
+
+#: apps/core/models.py
+msgid "version de page"
+msgstr "version de page"
+
+#: apps/core/models.py
+msgid "version en vigueur"
+msgstr "version en vigueur"
+
+#: apps/core/models.py
+msgid "version minimale de l'app"
+msgstr "version minimale de l'app"
+
+#: apps/core/models.py
+msgid "versions de pages"
+msgstr "versions de pages"
+
+#: apps/accounts/models.py
+msgid "vérifié le"
+msgstr "vérifié le"
+
+#: apps/core/models.py
+msgid "À propos"
+msgstr "À propos"
+
+#: apps/accounts/models.py
+msgid "Échoué"
+msgstr "Échoué"
+
+#: apps/accounts/models.py
+msgid "échecs de connexion"
+msgstr "échecs de connexion"
+
+#: apps/wallet/models.py
+msgid "écriture"
+msgstr "écriture"
+
+#: apps/wallet/models.py
+msgid "écritures"
+msgstr "écritures"
+
+#: apps/payments/admin.py
+msgid "%(n)s dépôt(s) confirmé(s)."
+msgstr "%(n)s dépôt(s) confirmé(s)."
+
+#: templates/payments/demo_checkout.html
+msgid "Annuler"
+msgstr "Annuler"
+
+#: apps/payments/admin.py
+msgid "Annuler (retraits en file uniquement, fonds débloqués)"
+msgstr "Annuler (retraits en file uniquement, fonds débloqués)"
+
+#: apps/payments/models.py
+msgid "Annulé"
+msgstr "Annulé"
+
+#: apps/payments/admin.py
+msgid "Annulé par l'administration."
+msgstr "Annulé par l'administration."
+
+#: apps/payments/models.py
+msgid "Anomalie (à vérifier)"
+msgstr "Anomalie (à vérifier)"
+
+#: apps/payments/models.py
+msgid "Au choix sur la page de paiement"
+msgstr "Au choix sur la page de paiement"
+
+#: templates/payments/demo_checkout.html
+msgid ""
+"Aucun argent réel n'est débité. Cette page remplace la page PlopPlop en "
+"démo."
+msgstr ""
+"Aucun argent réel n'est débité. Cette page remplace la page PlopPlop en "
+"démo."
+
+#: templates/payments/return.html
+msgid "Aucun montant n'a été ajouté à votre LotoWallet."
+msgstr "Aucun montant n'a été ajouté à votre LotoWallet."
+
+#: apps/payments/models.py
+msgid "Carte bancaire"
+msgstr "Carte bancaire"
+
+#: apps/payments/services.py
+msgid "Ce moyen de paiement n'est pas disponible."
+msgstr "Ce moyen de paiement n'est pas disponible."
+
+#: apps/payments/services.py
+msgid "Ce moyen de retrait n'est pas disponible."
+msgstr "Ce moyen de retrait n'est pas disponible."
+
+#: apps/core/api/idempotency.py
+msgid "Cette clé a déjà servi pour une autre requête."
+msgstr "Cette clé a déjà servi pour une autre requête."
+
+#: templates/payments/return.html
+msgid ""
+"Cette page se met à jour automatiquement. Vous pouvez aussi revenir dans "
+"l'application."
+msgstr ""
+"Cette page se met à jour automatiquement. Vous pouvez aussi revenir dans "
+"l'application."
+
+#: apps/payments/models.py
+msgid "Confirmé"
+msgstr "Confirmé"
+
+#: apps/payments/models.py
+msgid "Créé"
+msgstr "Créé"
+
+#: apps/core/admin.py
+msgid "Dépôts et retraits"
+msgstr "Dépôts et retraits"
+
+#: apps/payments/models.py
+msgid "En attente de paiement"
+msgstr "En attente de paiement"
+
+#: apps/payments/models.py
+msgid "En file d'attente"
+msgstr "En file d'attente"
+
+#: apps/core/api/idempotency.py
+msgid "En-tête Idempotency-Key obligatoire."
+msgstr "En-tête Idempotency-Key obligatoire."
+
+#: apps/payments/models.py
+msgid "Envoi en cours"
+msgstr "Envoi en cours"
+
+#: apps/payments/models.py
+msgid "Envoyé, en attente de confirmation"
+msgstr "Envoyé, en attente de confirmation"
+
+#: apps/payments/models.py
+msgid "Erreur de traitement"
+msgstr "Erreur de traitement"
+
+#: apps/payments/models.py
+msgid "Ignoré"
+msgstr "Ignoré"
+
+#: apps/payments/services.py
+msgid "Le montant doit être compris entre %(min)s et %(max)s HTG."
+msgstr "Le montant doit être compris entre %(min)s et %(max)s HTG."
+
+#: apps/payments/services.py
+msgid "Le service de paiement est momentanément indisponible."
+msgstr "Le service de paiement est momentanément indisponible."
+
+#: templates/payments/return.html
+msgid ""
+"Nous n'avons pas trouvé ce paiement. Si votre compte a été débité, "
+"contactez-nous avec votre reçu."
+msgstr ""
+"Nous n'avons pas trouvé ce paiement. Si votre compte a été débité, "
+"contactez-nous avec votre reçu."
+
+#: templates/payments/return.html
+msgid "Paiement"
+msgstr "Paiement"
+
+#: templates/payments/return.html
+msgid "Paiement confirmé"
+msgstr "Paiement confirmé"
+
+#: templates/payments/return.html
+msgid "Paiement en cours de vérification"
+msgstr "Paiement en cours de vérification"
+
+#: templates/payments/return.html
+msgid "Paiement introuvable"
+msgstr "Paiement introuvable"
+
+#: templates/payments/return.html
+msgid "Paiement non abouti"
+msgstr "Paiement non abouti"
+
+#: templates/payments/demo_checkout.html
+msgid "Paiement simulé"
+msgstr "Paiement simulé"
+
+#: templates/payments/demo_checkout.html
+msgid "Paiement simulé (démo)"
+msgstr "Paiement simulé (démo)"
+
+#: apps/payments/services.py
+msgid "Plafond de retrait journalier atteint."
+msgstr "Plafond de retrait journalier atteint."
+
+#: apps/payments/models.py
+msgid "Rejeté (signature invalide)"
+msgstr "Rejeté (signature invalide)"
+
+#: apps/core/api/idempotency.py
+msgid "Requête déjà en cours de traitement."
+msgstr "Requête déjà en cours de traitement."
+
+#: apps/payments/admin.py
+msgid "Retraits marqués échoués."
+msgstr "Retraits marqués échoués."
+
+#: apps/payments/models.py
+msgid "Reçu"
+msgstr "Reçu"
+
+#: templates/payments/return.html
+msgid "Référence"
+msgstr "Référence"
+
+#: apps/payments/models.py
+msgid "Réussi"
+msgstr "Réussi"
+
+#: apps/payments/services.py
+msgid "Seul un retrait en file d'attente peut être annulé."
+msgstr "Seul un retrait en file d'attente peut être annulé."
+
+#: templates/payments/demo_checkout.html
+msgid "Simuler le paiement"
+msgstr "Simuler le paiement"
+
+#: apps/payments/models.py
+msgid "Traité"
+msgstr "Traité"
+
+#: apps/payments/models.py
+msgid "URL de paiement"
+msgstr "URL de paiement"
+
+#: apps/payments/services.py
+msgid "Une vérification d'identité est nécessaire pour retirer."
+msgstr "Une vérification d'identité est nécessaire pour retirer."
+
+#: apps/payments/services.py
+msgid "Votre compte est en auto-exclusion."
+msgstr "Votre compte est en auto-exclusion."
+
+#: apps/payments/admin.py
+msgid "Vérification effectuée."
+msgstr "Vérification effectuée."
+
+#: apps/payments/admin.py
+msgid "Vérifier l'issue auprès de PlopPlop"
+msgstr "Vérifier l'issue auprès de PlopPlop"
+
+#: apps/payments/admin.py
+msgid "Vérifier maintenant auprès de PlopPlop"
+msgstr "Vérifier maintenant auprès de PlopPlop"
+
+#: apps/core/models.py
+msgid "clé d'idempotence"
+msgstr "clé d'idempotence"
+
+#: apps/core/models.py
+msgid "clés d'idempotence"
+msgstr "clés d'idempotence"
+
+#: apps/payments/models.py
+msgid "code d'erreur"
+msgstr "code d'erreur"
+
+#: apps/payments/models.py
+msgid "confirmé le"
+msgstr "confirmé le"
+
+#: apps/payments/models.py
+msgid "corps brut"
+msgstr "corps brut"
+
+#: apps/payments/models.py
+msgid "dernière vérification"
+msgstr "dernière vérification"
+
+#: apps/payments/models.py
+msgid "destinataire"
+msgstr "destinataire"
+
+#: apps/payments/models.py
+msgid "dépôt"
+msgstr "dépôt"
+
+#: apps/core/models.py
+msgid "dépôt maximum (HTG)"
+msgstr "dépôt maximum (HTG)"
+
+#: apps/core/models.py
+msgid "dépôt minimum (HTG)"
+msgstr "dépôt minimum (HTG)"
+
+#: apps/payments/models.py
+msgid "erreur"
+msgstr "erreur"
+
+#: apps/payments/models.py
+msgid "frais estimés"
+msgstr "frais estimés"
+
+#: apps/payments/models.py
+msgid "frais fixes (HTG)"
+msgstr "frais fixes (HTG)"
+
+#: apps/payments/models.py
+msgid "frais minimum (HTG)"
+msgstr "frais minimum (HTG)"
+
+#: apps/payments/models.py
+msgid "frais réels"
+msgstr "frais réels"
+
+#: apps/payments/models.py
+msgid "message"
+msgstr "message"
+
+#: apps/payments/models.py
+msgid "montant (HTG)"
+msgstr "montant (HTG)"
+
+#: apps/payments/models.py
+msgid "montant envoyé (HTG)"
+msgstr "montant envoyé (HTG)"
+
+#: apps/payments/models.py
+msgid "méthode"
+msgstr "méthode"
+
+#: apps/payments/models.py
+msgid "player = retrait joueur ; fund = décaissement Fonds"
+msgstr "player = retrait joueur ; fund = décaissement Fonds"
+
+#: apps/payments/models.py
+msgid "prestataire"
+msgstr "prestataire"
+
+#: apps/payments/models.py
+msgid "retrait"
+msgstr "retrait"
+
+#: apps/payments/models.py
+msgid "retraits"
+msgstr "retraits"
+
+#: apps/payments/models.py
+msgid "règle de frais de retrait"
+msgstr "règle de frais de retrait"
+
+#: apps/payments/models.py
+msgid "règles de frais de retrait"
+msgstr "règles de frais de retrait"
+
+#: apps/payments/models.py
+msgid "référence MonCash/NatCash"
+msgstr "référence MonCash/NatCash"
+
+#: apps/payments/models.py
+msgid "résultat"
+msgstr "résultat"
+
+#: apps/payments/models.py
+msgid "signature"
+msgstr "signature"
+
+#: apps/payments/models.py
+msgid "signature valide"
+msgstr "signature valide"
+
+#: apps/payments/models.py
+msgid "taux (%)"
+msgstr "taux (%)"
+
+#: apps/payments/models.py
+msgid "tentative de retrait"
+msgstr "tentative de retrait"
+
+#: apps/payments/models.py
+msgid "tentatives de retrait"
+msgstr "tentatives de retrait"
+
+#: apps/payments/models.py
+msgid "transaction prestataire"
+msgstr "transaction prestataire"
+
+#: apps/payments/models.py
+msgid "webhook reçu"
+msgstr "webhook reçu"
+
+#: apps/payments/models.py
+msgid "webhooks reçus"
+msgstr "webhooks reçus"
+
+#: apps/payments/admin.py
+msgid "Échec confirmé par l'administration."
+msgstr "Échec confirmé par l'administration."
+
+#: apps/payments/models.py
+msgid "événement"
+msgstr "événement"
+
+#: templates/payments/return.html
+msgid "%(amount)s HTG ont été ajoutés à votre LotoWallet."
+msgstr "%(amount)s HTG ont été ajoutés à votre LotoWallet."
+
+#: templates/payments/demo_checkout.html
+msgid "Montant : %(amount)s HTG"
+msgstr "Montant : %(amount)s HTG"
+
+#: apps/draws/services.py
+msgid "Acceptez la dernière version des conditions et du règlement."
+msgstr "Acceptez la dernière version des conditions et du règlement."
+
+#: apps/audit/approvals.py
+msgid "Action réservée aux administrateurs."
+msgstr "Action réservée aux administrateurs."
+
+#: apps/draws/models.py
+msgid "Annuler et rembourser"
+msgstr "Annuler et rembourser"
+
+#: apps/draws/admin.py
+msgid "Appliquer les décisions de seuil (colonne « décision »)"
+msgstr "Appliquer les décisions de seuil (colonne « décision »)"
+
+#: apps/audit/admin.py
+msgid "Approuver (vous devez être un autre administrateur)"
+msgstr "Approuver (vous devez être un autre administrateur)"
+
+#: apps/audit/models.py
+msgid "Approuvée et exécutée"
+msgstr "Approuvée et exécutée"
+
+#: apps/draws/models.py
+msgid "Au choix du joueur"
+msgstr "Au choix du joueur"
+
+#: templates/draws/list.html
+msgid "Aucun résultat publié."
+msgstr "Aucun résultat publié."
+
+#: templates/draws/list.html
+msgid "Aucun tirage programmé pour le moment."
+msgstr "Aucun tirage programmé pour le moment."
+
+#: apps/draws/services.py
+msgid "Aucun tirage suivant ouvert pour reporter les billets."
+msgstr "Aucun tirage suivant ouvert pour reporter les billets."
+
+#: apps/draws/services.py
+msgid "Aucune décision n'est attendue."
+msgstr "Aucune décision n'est attendue."
+
+#: apps/accounting/models.py
+msgid "Aucune règle de répartition des recettes en vigueur."
+msgstr "Aucune règle de répartition des recettes en vigueur."
+
+#: templates/draws/detail.html templates/draws/list.html
+msgid "Billet"
+msgstr "Billet"
+
+#: apps/draws/admin.py
+msgid "Billets"
+msgstr "Billets"
+
+#: apps/draws/admin.py
+msgid "Billets et gains"
+msgstr "Billets et gains"
+
+#: apps/draws/models.py
+msgid "Brouillon"
+msgstr "Brouillon"
+
+#: apps/draws/admin.py
+msgid "Calendrier"
+msgstr "Calendrier"
+
+#: apps/draws/admin.py
+msgid "Calendrier (heure de Port-au-Prince)"
+msgstr "Calendrier (heure de Port-au-Prince)"
+
+#: apps/draws/services.py
+msgid "Ce département ne participe pas à ce tirage."
+msgstr "Ce département ne participe pas à ce tirage."
+
+#: apps/draws/services.py
+msgid "Ce tirage ne peut pas être tiré maintenant."
+msgstr "Ce tirage ne peut pas être tiré maintenant."
+
+#: apps/draws/services.py
+msgid "Ce tirage ne peut plus être annulé."
+msgstr "Ce tirage ne peut plus être annulé."
+
+#: apps/audit/approvals.py
+msgid "Cette demande a déjà été traitée."
+msgstr "Cette demande a déjà été traitée."
+
+#: apps/draws/services.py
+msgid "Choisissez un département."
+msgstr "Choisissez un département."
+
+#: apps/prizes/models.py
+msgid "Chèque remis"
+msgstr "Chèque remis"
+
+#: apps/prizes/models.py
+msgid "Chèque émis"
+msgstr "Chèque émis"
+
+#: templates/draws/detail.html
+msgid "Clôture des ventes"
+msgstr "Clôture des ventes"
+
+#: apps/draws/models.py
+msgid "Configuration figée : %(fields)s ne peut plus être modifié."
+msgstr "Configuration figée : %(fields)s ne peut plus être modifié."
+
+#: apps/prizes/models.py
+msgid "Crédité au LotoWallet"
+msgstr "Crédité au LotoWallet"
+
+#: templates/draws/detail.html
+msgid "Diffusion en direct"
+msgstr "Diffusion en direct"
+
+#: apps/draws/models.py
+msgid "Dimanche"
+msgstr "Dimanche"
+
+#: apps/draws/services.py
+msgid "Décision invalide."
+msgstr "Décision invalide."
+
+#: apps/draws/models.py
+msgid "Décision requise (seuil)"
+msgstr "Décision requise (seuil)"
+
+#: apps/prizes/models.py
+msgid "Déclaré"
+msgstr "Déclaré"
+
+#: apps/draws/models.py
+msgid "Département de résidence du joueur"
+msgstr "Département de résidence du joueur"
+
+#: apps/draws/models.py
+msgid "Départemental (un sous-tirage par département)"
+msgstr "Départemental (un sous-tirage par département)"
+
+#: templates/draws/detail.html
+msgid "Empreinte des règles"
+msgstr "Empreinte des règles"
+
+#: apps/audit/models.py
+msgid "En attente de validation"
+msgstr "En attente de validation"
+
+#: apps/draws/models.py
+msgid "En ligne, automatique et vérifiable"
+msgstr "En ligne, automatique et vérifiable"
+
+#: templates/draws/detail.html
+msgid "Engagement sur la graine"
+msgstr "Engagement sur la graine"
+
+#: apps/prizes/models.py
+msgid "Expiré (versé au Fonds)"
+msgstr "Expiré (versé au Fonds)"
+
+#: apps/accounting/models.py
+msgid "Fonds LotoPreneur (%)"
+msgstr "Fonds LotoPreneur (%)"
+
+#: apps/draws/models.py
+msgid "Gagnant"
+msgstr "Gagnant"
+
+#: templates/draws/detail.html
+msgid "Gagnants"
+msgstr "Gagnants"
+
+#: apps/draws/models.py
+msgid "Indiquez le lieu du tirage physique."
+msgstr "Indiquez le lieu du tirage physique."
+
+#: apps/draws/models.py
+msgid "Indiquez le montant du gain fixe."
+msgstr "Indiquez le montant du gain fixe."
+
+#: apps/draws/models.py
+msgid "Indiquez le pourcentage des ventes."
+msgstr "Indiquez le pourcentage des ventes."
+
+#: apps/draws/services.py
+msgid "Indiquez votre département de résidence dans votre profil."
+msgstr "Indiquez votre département de résidence dans votre profil."
+
+#: apps/draws/models.py
+msgid "Jeudi"
+msgstr "Jeudi"
+
+#: apps/audit/approvals.py
+msgid "La validation doit être faite par un autre administrateur."
+msgstr "La validation doit être faite par un autre administrateur."
+
+#: apps/draws/models.py
+msgid "Le regroupement national n'a de sens qu'en mode départemental."
+msgstr "Le regroupement national n'a de sens qu'en mode départemental."
+
+#: apps/draws/services.py
+msgid "Le tirage n'est pas programmé."
+msgstr "Le tirage n'est pas programmé."
+
+#: apps/draws/api/views.py
+msgid "Les résultats ne sont pas encore publiés."
+msgstr "Les résultats ne sont pas encore publiés."
+
+#: apps/draws/services.py
+msgid "Les ventes de ce tirage sont fermées."
+msgstr "Les ventes de ce tirage sont fermées."
+
+#: apps/draws/services.py
+msgid "Les ventes ne sont pas ouvertes."
+msgstr "Les ventes ne sont pas ouvertes."
+
+#: templates/draws/detail.html
+msgid "Lieu"
+msgstr "Lieu"
+
+#: apps/draws/services.py
+msgid "Limite de %(max)s billets par joueur atteinte."
+msgstr "Limite de %(max)s billets par joueur atteinte."
+
+#: apps/draws/models.py
+msgid "Lundi"
+msgstr "Lundi"
+
+#: apps/draws/models.py
+msgid "Maintenir le tirage"
+msgstr "Maintenir le tirage"
+
+#: apps/draws/models.py
+msgid "Mardi"
+msgstr "Mardi"
+
+#: apps/payments/admin.py
+msgid "Marquer échoué après vérification chez PlopPlop (fonds débloqués)"
+msgstr "Marquer échoué après vérification chez PlopPlop (fonds débloqués)"
+
+#: apps/draws/models.py
+msgid "Mercredi"
+msgstr "Mercredi"
+
+#: apps/draws/admin.py
+msgid "Mode"
+msgstr "Mode"
+
+#: apps/draws/services.py
+msgid "Mode d'annulation invalide."
+msgstr "Mode d'annulation invalide."
+
+#: apps/draws/models.py
+msgid "Montant fixe"
+msgstr "Montant fixe"
+
+#: apps/draws/admin.py
+msgid "Motif"
+msgstr "Motif"
+
+#: apps/draws/models.py
+msgid "National (lieu du joueur ignoré)"
+msgstr "National (lieu du joueur ignoré)"
+
+#: apps/draws/models.py
+msgid "Non gagnant"
+msgstr "Non gagnant"
+
+#: apps/draws/models.py
+msgid "Ordre attendu : ouverture < clôture ≤ tirage."
+msgstr "Ordre attendu : ouverture < clôture ≤ tirage."
+
+#: templates/draws/detail.html
+msgid "Ouverture des ventes"
+msgstr "Ouverture des ventes"
+
+#: apps/draws/admin.py
+msgid "Ouvrir les ventes maintenant"
+msgstr "Ouvrir les ventes maintenant"
+
+#: apps/draws/models.py
+msgid "Par département en mode départemental, total en mode national."
+msgstr "Par département en mode départemental, total en mode national."
+
+#: apps/draws/models.py
+msgid "Payée"
+msgstr "Payée"
+
+#: apps/draws/models.py
+msgid "Physique, en direct"
+msgstr "Physique, en direct"
+
+#: templates/draws/detail.html
+msgid "Pool"
+msgstr "Pool"
+
+#: apps/draws/models.py
+msgid "Pourcentage des ventes"
+msgstr "Pourcentage des ventes"
+
+#: templates/draws/detail.html
+msgid "Prix du billet"
+msgstr "Prix du billet"
+
+#: templates/draws/list.html
+msgid "Prochains tirages"
+msgstr "Prochains tirages"
+
+#: apps/draws/admin.py
+msgid "Programmer (brouillon → programmé)"
+msgstr "Programmer (brouillon → programmé)"
+
+#: apps/draws/models.py
+msgid "Programmé"
+msgstr "Programmé"
+
+#: apps/draws/services.py
+msgid "Quantité invalide."
+msgstr "Quantité invalide."
+
+#: apps/draws/models.py
+msgid "Regrouper dans un pool national"
+msgstr "Regrouper dans un pool national"
+
+#: apps/draws/models.py
+msgid "Regroupé"
+msgstr "Regroupé"
+
+#: apps/audit/admin.py
+msgid "Rejeter"
+msgstr "Rejeter"
+
+#: apps/audit/admin.py
+msgid "Rejeté depuis l'admin."
+msgstr "Rejeté depuis l'admin."
+
+#: apps/audit/models.py
+msgid "Rejetée"
+msgstr "Rejetée"
+
+#: apps/draws/models.py
+msgid "Remboursement au LotoWallet"
+msgstr "Remboursement au LotoWallet"
+
+#: apps/draws/models.py
+msgid "Remboursé"
+msgstr "Remboursé"
+
+#: apps/draws/models.py
+msgid "Remboursée"
+msgstr "Remboursée"
+
+#: apps/draws/models.py
+msgid "Report au tirage suivant"
+msgstr "Report au tirage suivant"
+
+#: apps/draws/models.py
+msgid "Reporter les billets au tirage suivant"
+msgstr "Reporter les billets au tirage suivant"
+
+#: apps/draws/models.py
+msgid "Reporté"
+msgstr "Reporté"
+
+#: templates/draws/detail.html
+msgid "Round drand annoncé"
+msgstr "Round drand annoncé"
+
+#: templates/draws/list.html
+msgid "Résultats"
+msgstr "Résultats"
+
+#: apps/draws/models.py
+msgid "Résultats en attente de validation"
+msgstr "Résultats en attente de validation"
+
+#: apps/draws/models.py
+msgid "Résultats publiés"
+msgstr "Résultats publiés"
+
+#: apps/draws/models.py
+msgid "Samedi"
+msgstr "Samedi"
+
+#: apps/draws/admin.py
+msgid "Seuil minimum"
+msgstr "Seuil minimum"
+
+#: apps/draws/services.py
+msgid "Seul un brouillon peut être programmé."
+msgstr "Seul un brouillon peut être programmé."
+
+#: apps/draws/models.py
+msgid "Sous le seuil"
+msgstr "Sous le seuil"
+
+#: templates/draws/detail.html
+msgid "Tirage"
+msgstr "Tirage"
+
+#: apps/draws/models.py
+msgid "Tirage en cours"
+msgstr "Tirage en cours"
+
+#: templates/draws/list.html
+msgid "Tirage le"
+msgstr "Tirage le"
+
+#: apps/draws/admin.py
+msgid "Tirage physique"
+msgstr "Tirage physique"
+
+#: templates/draws/list.html
+msgid "Tirages"
+msgstr "Tirages"
+
+#: apps/draws/models.py
+msgid "Tiré"
+msgstr "Tiré"
+
+#: templates/core/home.html
+msgid "Tous les tirages et résultats"
+msgstr "Tous les tirages et résultats"
+
+#: apps/draws/admin.py templates/draws/detail.html
+msgid "Transparence"
+msgstr "Transparence"
+
+#: apps/audit/approvals.py
+msgid "Un motif est obligatoire."
+msgstr "Un motif est obligatoire."
+
+#: apps/audit/approvals.py
+msgid "Une demande identique attend déjà une validation."
+msgstr "Une demande identique attend déjà une validation."
+
+#: apps/draws/models.py
+msgid "Valide"
+msgstr "Valide"
+
+#: apps/draws/models.py
+msgid "Vendredi"
+msgstr "Vendredi"
+
+#: apps/draws/models.py
+msgid "Ventes clôturées"
+msgstr "Ventes clôturées"
+
+#: apps/draws/models.py
+msgid "Ventes ouvertes"
+msgstr "Ventes ouvertes"
+
+#: templates/draws/detail.html
+msgid "Vérifiez le tirage vous-même avec la preuve publiée"
+msgstr "Vérifiez le tirage vous-même avec la preuve publiée"
+
+#: apps/draws/models.py
+msgid "action par défaut si seuil non atteint"
+msgstr "action par défaut si seuil non atteint"
+
+#: apps/draws/models.py
+msgid "annulation de tirage"
+msgstr "annulation de tirage"
+
+#: apps/draws/models.py
+msgid "annulations de tirage"
+msgstr "annulations de tirage"
+
+#: apps/accounting/admin.py
+msgid "annulée"
+msgstr "annulée"
+
+#: apps/draws/models.py
+msgid "billet"
+msgstr "billet"
+
+#: apps/draws/models.py
+msgid "billets"
+msgstr "billets"
+
+#: apps/draws/models.py
+msgid "billets max par joueur"
+msgstr "billets max par joueur"
+
+#: apps/draws/models.py
+msgid "choix du département"
+msgstr "choix du département"
+
+#: apps/draws/models.py
+msgid "clé"
+msgstr "clé"
+
+#: apps/draws/models.py
+msgid "clôture des ventes"
+msgstr "clôture des ventes"
+
+#: apps/draws/models.py
+msgid "clôture des ventes (minutes avant le tirage)"
+msgstr "clôture des ventes (minutes avant le tirage)"
+
+#: apps/draws/models.py
+msgid "commande de billets"
+msgstr "commande de billets"
+
+#: apps/payments/models.py
+msgid "commande liée"
+msgstr "commande liée"
+
+#: apps/draws/models.py
+msgid "commandes de billets"
+msgstr "commandes de billets"
+
+#: apps/draws/models.py
+msgid "configuration figée"
+msgstr "configuration figée"
+
+#: apps/draws/models.py
+msgid "date et heure du tirage"
+msgstr "date et heure du tirage"
+
+#: apps/prizes/models.py
+msgid "date limite de réclamation"
+msgstr "date limite de réclamation"
+
+#: apps/draws/admin.py
+msgid "demande d'annulation envoyée pour validation"
+msgstr "demande d'annulation envoyée pour validation"
+
+#: apps/audit/models.py
+msgid "demandé par"
+msgstr "demandé par"
+
+#: apps/audit/models.py
+msgid "décidé par"
+msgstr "décidé par"
+
+#: apps/draws/models.py
+msgid "décision (seuil)"
+msgstr "décision (seuil)"
+
+#: apps/draws/admin.py
+msgid "décisions appliquées"
+msgstr "décisions appliquées"
+
+#: apps/accounting/models.py
+msgid "détail"
+msgstr "détail"
+
+#: apps/draws/models.py
+msgid "empreinte SHA-256"
+msgstr "empreinte SHA-256"
+
+#: apps/draws/models.py
+msgid "empreinte combinée des listes"
+msgstr "empreinte combinée des listes"
+
+#: apps/draws/models.py
+msgid "empreinte de la configuration"
+msgstr "empreinte de la configuration"
+
+#: apps/accounting/models.py
+msgid "en vigueur à partir du"
+msgstr "en vigueur à partir du"
+
+#: apps/draws/models.py
+msgid "engagement SHA-256(S)"
+msgstr "engagement SHA-256(S)"
+
+#: apps/accounting/models.py
+msgid "exploitation (%)"
+msgstr "exploitation (%)"
+
+#: apps/prizes/models.py
+msgid "gain"
+msgstr "gain"
+
+#: apps/draws/models.py
+msgid "gain en % des ventes du pool"
+msgstr "gain en % des ventes du pool"
+
+#: apps/draws/models.py
+msgid "gain fixe"
+msgstr "gain fixe"
+
+#: apps/draws/models.py
+msgid "gain fixe par pool (HTG)"
+msgstr "gain fixe par pool (HTG)"
+
+#: apps/draws/models.py
+msgid "graine finale"
+msgstr "graine finale"
+
+#: apps/draws/models.py
+msgid "graine secrète S"
+msgstr "graine secrète S"
+
+#: apps/draws/models.py
+msgid "heure du tirage (Port-au-Prince)"
+msgstr "heure du tirage (Port-au-Prince)"
+
+#: apps/draws/models.py
+msgid "huissier ou témoins"
+msgstr "huissier ou témoins"
+
+#: apps/draws/models.py
+msgid "jour du tirage"
+msgstr "jour du tirage"
+
+#: apps/draws/models.py
+msgid "lien de diffusion"
+msgstr "lien de diffusion"
+
+#: apps/draws/models.py
+msgid "lieu (tirage physique)"
+msgstr "lieu (tirage physique)"
+
+#: apps/draws/models.py
+msgid "liste PDF"
+msgstr "liste PDF"
+
+#: apps/draws/models.py
+msgid "liste canonique (CSV)"
+msgstr "liste canonique (CSV)"
+
+#: apps/draws/models.py templates/draws/detail.html
+msgid "liste figée"
+msgstr "liste figée"
+
+#: apps/draws/models.py
+msgid "listes figées"
+msgstr "listes figées"
+
+#: apps/draws/models.py
+msgid "mode de tirage"
+msgstr "mode de tirage"
+
+#: apps/draws/models.py
+msgid "mode géographique"
+msgstr "mode géographique"
+
+#: apps/draws/models.py
+msgid "modèle de tirage"
+msgstr "modèle de tirage"
+
+#: apps/draws/models.py
+msgid "modèles de tirage"
+msgstr "modèles de tirage"
+
+#: apps/draws/models.py
+msgid "montant"
+msgstr "montant"
+
+#: apps/accounting/models.py
+msgid "montant ventilé"
+msgstr "montant ventilé"
+
+#: apps/draws/models.py
+msgid "méthode du tirage physique"
+msgstr "méthode du tirage physique"
+
+#: apps/draws/models.py
+msgid "national"
+msgstr "national"
+
+#: apps/draws/models.py
+msgid "nombre de gagnants"
+msgstr "nombre de gagnants"
+
+#: apps/draws/models.py
+msgid "nombre de gagnants par pool"
+msgstr "nombre de gagnants par pool"
+
+#: apps/audit/models.py
+msgid "note de décision"
+msgstr "note de décision"
+
+#: apps/draws/models.py
+msgid "numéro d'ordre"
+msgstr "numéro d'ordre"
+
+#: apps/draws/models.py
+msgid "numéros gagnants par pool"
+msgstr "numéros gagnants par pool"
+
+#: apps/draws/models.py
+msgid "ordre de traitement des pools"
+msgstr "ordre de traitement des pools"
+
+#: apps/draws/models.py
+msgid "ouverture des ventes"
+msgstr "ouverture des ventes"
+
+#: apps/draws/models.py
+msgid "ouverture des ventes (jours avant le tirage)"
+msgstr "ouverture des ventes (jours avant le tirage)"
+
+#: apps/audit/models.py
+msgid "paramètres"
+msgstr "paramètres"
+
+#: apps/draws/models.py
+msgid "payé le"
+msgstr "payé le"
+
+#: apps/draws/models.py
+msgid "pool"
+msgstr "pool"
+
+#: apps/draws/models.py
+msgid "pools"
+msgstr "pools"
+
+#: apps/draws/models.py
+msgid "prix"
+msgstr "prix"
+
+#: apps/accounting/models.py
+msgid "prix (%)"
+msgstr "prix (%)"
+
+#: apps/draws/models.py
+msgid "prix du billet (HTG)"
+msgstr "prix du billet (HTG)"
+
+#: apps/draws/models.py
+msgid "prix unitaire"
+msgstr "prix unitaire"
+
+#: apps/draws/admin.py
+msgid "programmé"
+msgstr "programmé"
+
+#: apps/draws/models.py
+msgid "publié le"
+msgstr "publié le"
+
+#: apps/draws/models.py
+msgid "quantité"
+msgstr "quantité"
+
+#: apps/prizes/models.py
+msgid "rang du tirage"
+msgstr "rang du tirage"
+
+#: apps/draws/models.py
+msgid "reporté depuis"
+msgstr "reporté depuis"
+
+#: apps/draws/models.py
+msgid "round drand annoncé"
+msgstr "round drand annoncé"
+
+#: apps/accounting/models.py
+msgid "règle de répartition des recettes"
+msgstr "règle de répartition des recettes"
+
+#: apps/accounting/models.py
+msgid "règles de répartition des recettes"
+msgstr "règles de répartition des recettes"
+
+#: apps/accounting/models.py
+msgid "réserve (%)"
+msgstr "réserve (%)"
+
+#: apps/draws/models.py
+msgid "résultat de tirage"
+msgstr "résultat de tirage"
+
+#: apps/draws/models.py
+msgid "résultats de tirage"
+msgstr "résultats de tirage"
+
+#: apps/draws/models.py
+msgid "seuil minimum de billets par pool"
+msgstr "seuil minimum de billets par pool"
+
+#: apps/draws/models.py
+msgid "signature drand"
+msgstr "signature drand"
+
+#: apps/accounting/models.py
+msgid "taxes (%)"
+msgstr "taxes (%)"
+
+#: apps/draws/models.py
+msgid "tirage"
+msgstr "tirage"
+
+#: apps/draws/models.py
+msgid "tirages"
+msgstr "tirages"
+
+#: apps/draws/models.py
+msgid "type de gain"
+msgstr "type de gain"
+
+#: apps/draws/models.py
+msgid "un seul gain par joueur et par tirage"
+msgstr "un seul gain par joueur et par tirage"
+
+#: apps/draws/models.py
+msgid "valeur drand"
+msgstr "valeur drand"
+
+#: apps/audit/models.py
+msgid "validation à deux"
+msgstr "validation à deux"
+
+#: apps/audit/models.py
+msgid "validations à deux"
+msgstr "validations à deux"
+
+#: apps/draws/models.py
+msgid "ventes"
+msgstr "ventes"
+
+#: apps/draws/admin.py
+msgid "ventes ouvertes"
+msgstr "ventes ouvertes"
+
+#: apps/accounting/models.py
+msgid "ventilation de vente"
+msgstr "ventilation de vente"
+
+#: apps/accounting/models.py
+msgid "ventilations de ventes"
+msgstr "ventilations de ventes"
+
+#: apps/audit/models.py
+msgid "Échec à l'exécution"
+msgstr "Échec à l'exécution"
+
+#: apps/draws/models.py
+msgid "Échouée"
+msgstr "Échouée"
+
+#: templates/admin/draws/physical_results.html
+msgid "Accueil"
+msgstr "Accueil"
+
+#: apps/prizes/models.py
+msgid "Annulé (non réclamé)"
+msgstr "Annulé (non réclamé)"
+
+#: apps/prizes/services.py
+msgid "Banque et numéro de chèque obligatoires."
+msgstr "Banque et numéro de chèque obligatoires."
+
+#: apps/prizes/services.py
+msgid "Ce chèque n'est plus à remettre."
+msgstr "Ce chèque n'est plus à remettre."
+
+#: apps/prizes/services.py
+msgid "Ce numéro de chèque est déjà utilisé."
+msgstr "Ce numéro de chèque est déjà utilisé."
+
+#: apps/draws/physical.py
+msgid "Ce tirage n'est pas un tirage physique."
+msgstr "Ce tirage n'est pas un tirage physique."
+
+#: apps/draws/physical.py
+msgid "Ces résultats ont été remplacés par une saisie plus récente."
+msgstr "Ces résultats ont été remplacés par une saisie plus récente."
+
+#: templates/admin/draws/physical_results.html
+msgid "Chiffres à tirer"
+msgstr "Chiffres à tirer"
+
+#: apps/wallet/models.py
+msgid "Chèque de gain"
+msgstr "Chèque de gain"
+
+#: templates/admin/draws/physical_results.html
+msgid "Dernière saisie"
+msgstr "Dernière saisie"
+
+#: templates/admin/draws/physical_results.html
+msgid "Enregistrer et demander la validation"
+msgstr "Enregistrer et demander la validation"
+
+#: templates/admin/draws/physical_results.html
+msgid "Fichier vidéo (facultatif)"
+msgstr "Fichier vidéo (facultatif)"
+
+#: apps/prizes/services.py
+msgid "La pièce d'identité présentée par le gagnant est obligatoire."
+msgstr "La pièce d'identité présentée par le gagnant est obligatoire."
+
+#: apps/accounting/models.py
+msgid "La somme des taux doit être égale à 100 (actuellement %(total)s)."
+msgstr "La somme des taux doit être égale à 100 (actuellement %(total)s)."
+
+#: apps/draws/physical.py
+msgid "Le procès-verbal signé est obligatoire."
+msgstr "Le procès-verbal signé est obligatoire."
+
+#: apps/draws/physical.py
+msgid "Le tirage n'a pas encore eu lieu."
+msgstr "Le tirage n'a pas encore eu lieu."
+
+#: templates/admin/draws/physical_results.html
+msgid "Lien de la vidéo"
+msgstr "Lien de la vidéo"
+
+#: templates/admin/draws/physical_results.html
+msgid "Méthode"
+msgstr "Méthode"
+
+#: apps/draws/physical.py
+msgid "National"
+msgstr "National"
+
+#: apps/prizes/admin.py
+msgid "Numéro de la pièce"
+msgstr "Numéro de la pièce"
+
+#: templates/admin/draws/physical_results.html
+msgid "Numéros tirés, dans l'ordre"
+msgstr "Numéros tirés, dans l'ordre"
+
+#: templates/draws/detail.html
+msgid "Numéros tirés, dans l'ordre (barrés : écartés)"
+msgstr "Numéros tirés, dans l'ordre (barrés : écartés)"
+
+#: templates/admin/draws/physical_results.html
+msgid "Observations"
+msgstr "Observations"
+
+#: apps/draws/models.py
+msgid "Par pool : liste ordonnée de {number, accepted, reason}."
+msgstr "Par pool : liste ordonnée de {number, accepted, reason}."
+
+#: apps/prizes/models.py
+msgid "Permis de conduire"
+msgstr "Permis de conduire"
+
+#: templates/draws/detail.html
+msgid "Procès-verbal signé"
+msgstr "Procès-verbal signé"
+
+#: templates/admin/draws/physical_results.html
+msgid "Procès-verbal signé (PDF ou photo)"
+msgstr "Procès-verbal signé (PDF ou photo)"
+
+#: apps/prizes/models.py
+msgid "Remis au gagnant"
+msgstr "Remis au gagnant"
+
+#: apps/draws/admin.py templates/admin/draws/physical_results.html
+msgid "Résultats du tirage physique"
+msgstr "Résultats du tirage physique"
+
+#: apps/draws/physical.py
+msgid "Résultats du tirage physique saisis."
+msgstr "Résultats du tirage physique saisis."
+
+#: apps/draws/admin.py
+msgid ""
+"Saisie enregistrée : un second administrateur doit maintenant la valider."
+msgstr ""
+"Saisie enregistrée : un second administrateur doit maintenant la valider."
+
+#: apps/draws/admin.py
+msgid "Saisir les numéros tirés"
+msgstr "Saisir les numéros tirés"
+
+#: apps/draws/physical.py
+msgid "Saisissez uniquement des numéros séparés par des virgules."
+msgstr "Saisissez uniquement des numéros séparés par des virgules."
+
+#: templates/admin/draws/physical_results.html
+msgid ""
+"Saisissez, pour chaque pool, <strong>tous</strong> les numéros tirés dans "
+"l'ordre, y compris ceux qui ont été écartés. Un second administrateur devra "
+"valider la saisie avant publication."
+msgstr ""
+"Saisissez, pour chaque pool, <strong>tous</strong> les numéros tirés dans "
+"l'ordre, y compris ceux qui ont été écartés. Un second administrateur devra "
+"valider la saisie avant publication."
+
+#: templates/draws/detail.html
+msgid "Tirage en direct"
+msgstr "Tirage en direct"
+
+#: templates/admin/draws/physical_results.html
+msgid "Témoins"
+msgstr "Témoins"
+
+#: templates/admin/draws/physical_results.html
+msgid ""
+"Une saisie attend la validation d'un second administrateur (menu « "
+"Validations à deux »)."
+msgstr ""
+"Une saisie attend la validation d'un second administrateur (menu « "
+"Validations à deux »)."
+
+#: templates/draws/detail.html
+msgid "Vidéo du tirage"
+msgstr "Vidéo du tirage"
+
+#: templates/draws/detail.html
+msgid "Vidéo du tirage (fichier)"
+msgstr "Vidéo du tirage (fichier)"
+
+#: apps/draws/physical.py
+msgid "au-delà du nombre de gagnants"
+msgstr "au-delà du nombre de gagnants"
+
+#: apps/prizes/models.py
+msgid "banque"
+msgstr "banque"
+
+#: apps/prizes/models.py
+msgid "chèque de gain"
+msgstr "chèque de gain"
+
+#: apps/prizes/models.py
+msgid "chèques de gains"
+msgstr "chèques de gains"
+
+#: apps/draws/physical.py
+msgid "déjà sorti"
+msgstr "déjà sorti"
+
+#: apps/draws/models.py
+msgid "fichier vidéo"
+msgstr "fichier vidéo"
+
+#: apps/draws/physical.py
+msgid "joueur déjà gagnant"
+msgstr "joueur déjà gagnant"
+
+#: apps/draws/models.py
+msgid "lien de la vidéo"
+msgstr "lien de la vidéo"
+
+#: apps/draws/physical.py
+msgid "numéro 0"
+msgstr "numéro 0"
+
+#: apps/prizes/models.py
+msgid "numéro du chèque"
+msgstr "numéro du chèque"
+
+#: apps/draws/models.py
+msgid "numéros gagnants retenus"
+msgstr "numéros gagnants retenus"
+
+#: apps/draws/models.py
+msgid "numéros tirés"
+msgstr "numéros tirés"
+
+#: apps/draws/models.py
+msgid "observations"
+msgstr "observations"
+
+#: apps/prizes/models.py
+msgid "photo ou signature de remise"
+msgstr "photo ou signature de remise"
+
+#: apps/prizes/models.py
+msgid "pièce présentée"
+msgstr "pièce présentée"
+
+#: apps/draws/models.py
+msgid "procès-verbal publié"
+msgstr "procès-verbal publié"
+
+#: apps/draws/models.py
+msgid "procès-verbal signé"
+msgstr "procès-verbal signé"
+
+#: apps/prizes/models.py
+msgid "remis le"
+msgstr "remis le"
+
+#: apps/prizes/models.py
+msgid "remis par"
+msgstr "remis par"
+
+#: apps/draws/models.py
+msgid "saisi le"
+msgstr "saisi le"
+
+#: apps/draws/models.py
+msgid "saisi par"
+msgstr "saisi par"
+
+#: apps/draws/models.py
+msgid "saisie de tirage physique"
+msgstr "saisie de tirage physique"
+
+#: apps/draws/models.py
+msgid "saisies de tirages physiques"
+msgstr "saisies de tirages physiques"
+
+#: apps/draws/physical.py
+msgid "supérieur au nombre de billets"
+msgstr "supérieur au nombre de billets"
+
+#: apps/draws/models.py
+msgid "validé le"
+msgstr "validé le"
+
+#: apps/prizes/models.py
+msgid "Émis, à remettre"
+msgstr "Émis, à remettre"
+
+#: apps/prizes/models.py
+msgid "émis le"
+msgstr "émis le"
+
+#: apps/prizes/models.py
+msgid "émis par"
+msgstr "émis par"
+
+#: apps/prizes/admin.py
+msgid ""
+"Je confirme avoir vérifié la pièce d'identité du gagnant et lui avoir remis "
+"le chèque."
+msgstr ""
+"Je confirme avoir vérifié la pièce d'identité du gagnant et lui avoir remis "
+"le chèque."
+
+#: apps/prizes/services.py
+msgid "Seul un gain déclaré, non encore payé, peut recevoir un chèque."
+msgstr "Seul un gain déclaré, non encore payé, peut recevoir un chèque."
+
+#: apps/draws/physical.py
+msgid "Une saisie attend déjà la validation d'un second administrateur."
+msgstr "Une saisie attend déjà la validation d'un second administrateur."
+
+#: apps/accounting/admin.py
+msgid "Abondement demandé : un second administrateur doit le valider."
+msgstr "Abondement demandé : un second administrateur doit le valider."
+
+#: apps/accounting/admin.py
+msgid "Abondement écarté."
+msgstr "Abondement écarté."
+
+#: apps/fund/admin.py
+msgid "Actions"
+msgstr "Actions"
+
+#: templates/sponsors/portal.html
+msgid "Affectation"
+msgstr "Affectation"
+
+#: apps/fund/models.py
+msgid "Agriculture et élevage"
+msgstr "Agriculture et élevage"
+
+#: apps/fund/admin.py
+msgid "Ajouter une visite ou clôturer"
+msgstr "Ajouter une visite ou clôturer"
+
+#: templates/fund/home.html
+msgid "Appels à projets"
+msgstr "Appels à projets"
+
+#: apps/sponsors/models.py
+msgid "Argent"
+msgstr "Argent"
+
+#: apps/fund/models.py
+msgid "Artisanat"
+msgstr "Artisanat"
+
+#: apps/fund/models.py
+msgid "Aucun = tous les départements."
+msgstr "Aucun = tous les départements."
+
+#: templates/fund/home.html
+msgid "Aucun appel à projets pour le moment."
+msgstr "Aucun appel à projets pour le moment."
+
+#: templates/admin/fund/ranking.html
+msgid "Aucun dossier noté."
+msgstr "Aucun dossier noté."
+
+#: templates/sponsors/portal.html
+msgid "Aucun projet financé pour le moment."
+msgstr "Aucun projet financé pour le moment."
+
+#: templates/sponsors/portal.html
+msgid "Aucune contribution enregistrée."
+msgstr "Aucune contribution enregistrée."
+
+#: apps/fund/models.py
+msgid "Autre pièce"
+msgstr "Autre pièce"
+
+#: apps/fund/services.py
+msgid "Avoir au moins %(age)s ans."
+msgstr "Avoir au moins %(age)s ans."
+
+#: apps/sponsors/models.py
+msgid "Bronze"
+msgstr "Bronze"
+
+#: apps/fund/models.py
+msgid "Budget détaillé"
+msgstr "Budget détaillé"
+
+#: apps/fund/admin.py
+msgid "Candidature marquée « non retenue »."
+msgstr "Candidature marquée « non retenue »."
+
+#: templates/admin/fund/action_form.html
+msgid "Candidatures"
+msgstr "Candidatures"
+
+#: templates/fund/call_detail.html
+msgid "Candidatures fermées"
+msgstr "Candidatures fermées"
+
+#: templates/fund/call_detail.html
+msgid "Candidatures ouvertes"
+msgstr "Candidatures ouvertes"
+
+#: apps/accounting/services.py
+msgid "Cet abondement a déjà été traité."
+msgstr "Cet abondement a déjà été traité."
+
+#: apps/fund/services.py
+msgid "Cet appel à projets n'est pas ouvert."
+msgstr "Cet appel à projets n'est pas ouvert."
+
+#: apps/fund/services.py
+msgid "Cette candidature est déjà soumise."
+msgstr "Cette candidature est déjà soumise."
+
+#: apps/fund/services.py
+msgid "Cette candidature n'est plus en revue."
+msgstr "Cette candidature n'est plus en revue."
+
+#: apps/fund/services.py
+msgid "Cette candidature ne peut pas être notée."
+msgstr "Cette candidature ne peut pas être notée."
+
+#: apps/fund/services.py
+msgid "Cette candidature ne peut plus être refusée."
+msgstr "Cette candidature ne peut plus être refusée."
+
+#: apps/fund/services.py
+msgid "Cette sélection n'est plus en attente."
+msgstr "Cette sélection n'est plus en attente."
+
+#: apps/fund/services.py
+msgid "Cette tranche n'est pas à décaisser."
+msgstr "Cette tranche n'est pas à décaisser."
+
+#: apps/fund/admin.py
+msgid "Chiffre d'affaires du trimestre (HTG)"
+msgstr "Chiffre d'affaires du trimestre (HTG)"
+
+#: apps/fund/services.py
+msgid "Choisissez le département du projet."
+msgstr "Choisissez le département du projet."
+
+#: apps/fund/admin.py templates/admin/fund/ranking.html
+msgid "Classement"
+msgstr "Classement"
+
+#: apps/fund/models.py
+msgid "Clôture du projet"
+msgstr "Clôture du projet"
+
+#: apps/fund/models.py
+msgid "Clôturée"
+msgstr "Clôturée"
+
+#: apps/fund/admin.py
+msgid "Commentaire"
+msgstr "Commentaire"
+
+#: apps/fund/models.py
+msgid "Commerce"
+msgstr "Commerce"
+
+#: apps/fund/admin.py
+msgid "Compte rendu"
+msgstr "Compte rendu"
+
+#: apps/fund/models.py
+msgid "Compte vérifié"
+msgstr "Compte vérifié"
+
+#: apps/fund/services.py
+msgid "Compte vérifié requis (téléphone ou pièce d'identité)."
+msgstr "Compte vérifié requis (téléphone ou pièce d'identité)."
+
+#: templates/fund/call_detail.html
+msgid "Conditions d'éligibilité"
+msgstr "Conditions d'éligibilité"
+
+#: apps/fund/services.py
+msgid "Conflit d'intérêts déclaré : notation impossible."
+msgstr "Conflit d'intérêts déclaré : notation impossible."
+
+#: apps/fund/admin.py
+msgid "Conflit d'intérêts déclaré : vous ne noterez pas ce dossier."
+msgstr "Conflit d'intérêts déclaré : vous ne noterez pas ce dossier."
+
+#: apps/fund/admin.py
+msgid "Contrôle d'éligibilité"
+msgstr "Contrôle d'éligibilité"
+
+#: templates/fund/call_detail.html
+msgid "Critère"
+msgstr "Critère"
+
+#: templates/sponsors/portal.html
+msgid "Date"
+msgstr "Date"
+
+#: templates/admin/accounting/topup_decide.html
+msgid "Demander la validation"
+msgstr "Demander la validation"
+
+#: apps/fund/admin.py
+msgid "Demander le versement"
+msgstr "Demander le versement"
+
+#: templates/sponsors/portal.html
+msgid "Derniers rapports"
+msgstr "Derniers rapports"
+
+#: templates/sponsors/partners.html
+msgid "Devenez le premier partenaire du Fonds : écrivez-nous."
+msgstr "Devenez le premier partenaire du Fonds : écrivez-nous."
+
+#: apps/fund/models.py
+msgid "Dossier minimum complet"
+msgstr "Dossier minimum complet"
+
+#: templates/impact/impact.html
+msgid "Décaissé"
+msgstr "Décaissé"
+
+#: apps/accounting/admin.py
+msgid "Décider"
+msgstr "Décider"
+
+#: apps/fund/admin.py
+msgid "Décision"
+msgstr "Décision"
+
+#: apps/fund/admin.py
+msgid "Décision d'éligibilité enregistrée."
+msgstr "Décision d'éligibilité enregistrée."
+
+#: apps/fund/services.py
+msgid "Déclarez d'abord l'absence de conflit d'intérêts."
+msgstr "Déclarez d'abord l'absence de conflit d'intérêts."
+
+#: apps/fund/services.py
+msgid "Déjà financé au cours des %(months)s derniers mois."
+msgstr "Déjà financé au cours des %(months)s derniers mois."
+
+#: apps/fund/models.py
+msgid "Délai de carence pour un ancien bénéficiaire"
+msgstr "Délai de carence pour un ancien bénéficiaire"
+
+#: templates/admin/fund/ranking.html templates/impact/impact.html
+msgid "Département"
+msgstr "Département"
+
+#: templates/fund/call_detail.html
+msgid "Départements"
+msgstr "Départements"
+
+#: templates/impact/impact.html templates/sponsors/portal.html
+msgid "Emplois"
+msgstr "Emplois"
+
+#: apps/fund/admin.py
+msgid "Emplois créés (cumul)"
+msgstr "Emplois créés (cumul)"
+
+#: apps/fund/models.py
+msgid "En suivi"
+msgstr "En suivi"
+
+#: templates/admin/fund/action_form.html
+msgid "Enregistrer"
+msgstr "Enregistrer"
+
+#: templates/admin/fund/ranking.html templates/fund/call_detail.html
+msgid "Enveloppe"
+msgstr "Enveloppe"
+
+#: templates/sponsors/login.html templates/sponsors/partners.html
+#: templates/sponsors/portal.html
+msgid "Espace sponsor"
+msgstr "Espace sponsor"
+
+#: apps/fund/admin.py
+msgid "Ex. : 60000, 40000"
+msgstr "Ex. : 60000, 40000"
+
+#: apps/fund/models.py
+msgid "Exclusion du personnel et de leurs proches"
+msgstr "Exclusion du personnel et de leurs proches"
+
+#: apps/accounting/models.py
+msgid "Exécuté"
+msgstr "Exécuté"
+
+#: templates/fund/home.html
+msgid "Fermé"
+msgstr "Fermé"
+
+#: apps/fund/models.py
+msgid "Financée"
+msgstr "Financée"
+
+#: templates/fund/home.html
+msgid "Fonds LotoPreneur"
+msgstr "Fonds LotoPreneur"
+
+#: templates/impact/impact.html
+msgid "Fonds collecté"
+msgstr "Fonds collecté"
+
+#: templates/sponsors/portal.html
+msgid "Fonds national"
+msgstr "Fonds national"
+
+#: apps/fund/admin.py
+msgid "Format invalide."
+msgstr "Format invalide."
+
+#: templates/fund/call_detail.html
+msgid "Grille de notation"
+msgstr "Grille de notation"
+
+#: apps/fund/models.py
+msgid "Histoire LotoPreneur"
+msgstr "Histoire LotoPreneur"
+
+#: apps/fund/models.py templates/fund/home.html
+msgid "Histoires LotoPreneur"
+msgstr "Histoires LotoPreneur"
+
+#: templates/sponsors/partners.html
+msgid "Ils soutiennent le Fonds LotoPreneur et l'entrepreneuriat en Haïti."
+msgstr "Ils soutiennent le Fonds LotoPreneur et l'entrepreneuriat en Haïti."
+
+#: templates/impact/impact.html
+msgid "Impact"
+msgstr "Impact"
+
+#: templates/impact/impact.html
+msgid "Impact du Fonds LotoPreneur"
+msgstr "Impact du Fonds LotoPreneur"
+
+#: apps/fund/services.py
+msgid "Impossible de noter sa propre candidature."
+msgstr "Impossible de noter sa propre candidature."
+
+#: apps/accounting/services.py
+msgid "Indiquez la source de l'abondement."
+msgstr "Indiquez la source de l'abondement."
+
+#: apps/fund/admin.py apps/fund/models.py
+msgid "Inéligible"
+msgstr "Inéligible"
+
+#: apps/fund/admin.py
+msgid "Je déclare avoir un conflit d'intérêts avec ce candidat"
+msgstr "Je déclare avoir un conflit d'intérêts avec ce candidat"
+
+#: apps/fund/admin.py
+msgid "Justification (usage de la tranche précédente)"
+msgstr "Justification (usage de la tranche précédente)"
+
+#: apps/fund/services.py
+msgid "Justifiez l'usage de la tranche précédente."
+msgstr "Justifiez l'usage de la tranche précédente."
+
+#: apps/fund/services.py
+msgid "L'enveloppe de l'appel est dépassée."
+msgstr "L'enveloppe de l'appel est dépassée."
+
+#: apps/fund/services.py
+msgid "La clôture doit suivre l'ouverture."
+msgstr "La clôture doit suivre l'ouverture."
+
+#: apps/fund/services.py
+msgid "La déclaration ne peut plus être modifiée."
+msgstr "La déclaration ne peut plus être modifiée."
+
+#: apps/fund/services.py
+msgid "La grille de notation n'a aucun critère."
+msgstr "La grille de notation n'a aucun critère."
+
+#: apps/sponsors/services.py
+msgid "La référence bancaire est obligatoire."
+msgstr "La référence bancaire est obligatoire."
+
+#: apps/fund/services.py
+msgid "La somme des tranches doit être égale au montant accordé."
+msgstr "La somme des tranches doit être égale au montant accordé."
+
+#: apps/fund/services.py
+msgid "La tranche précédente n'est pas versée."
+msgstr "La tranche précédente n'est pas versée."
+
+#: apps/fund/services.py
+msgid "Le consentement écrit du bénéficiaire est obligatoire."
+msgstr "Le consentement écrit du bénéficiaire est obligatoire."
+
+#: apps/fund/services.py
+msgid "Le montant demandé doit être compris entre 1 et %(max)s HTG."
+msgstr "Le montant demandé doit être compris entre 1 et %(max)s HTG."
+
+#: apps/fund/services.py
+msgid "Le personnel de l'opérateur et ses proches ne peuvent pas candidater."
+msgstr "Le personnel de l'opérateur et ses proches ne peuvent pas candidater."
+
+#: templates/impact/impact.html
+msgid "Le premier rapport mensuel sera publié au début du mois prochain."
+msgstr "Le premier rapport mensuel sera publié au début du mois prochain."
+
+#: apps/fund/services.py
+msgid "Le suivi commence après le premier versement."
+msgstr "Le suivi commence après le premier versement."
+
+#: templates/fund/call_detail.html
+msgid "Les candidatures se déposent depuis l'application LotoPreneur."
+msgstr "Les candidatures se déposent depuis l'application LotoPreneur."
+
+#: templates/admin/accounting/topup_decide.html
+msgid "Minimum garanti"
+msgstr "Minimum garanti"
+
+#: apps/accounting/services.py
+msgid "Minimum mensuel garanti du Fonds"
+msgstr "Minimum mensuel garanti du Fonds"
+
+#: templates/impact/impact.html
+msgid "Mis à jour le"
+msgstr "Mis à jour le"
+
+#: templates/sponsors/portal.html
+msgid "Montant"
+msgstr "Montant"
+
+#: apps/fund/admin.py
+msgid "Montant accordé (HTG)"
+msgstr "Montant accordé (HTG)"
+
+#: templates/admin/fund/action_form.html templates/admin/fund/ranking.html
+msgid "Montant demandé"
+msgstr "Montant demandé"
+
+#: apps/fund/models.py
+msgid "Montant demandé sous le plafond"
+msgstr "Montant demandé sous le plafond"
+
+#: apps/sponsors/admin.py apps/sponsors/services.py
+msgid "Montant invalide."
+msgstr "Montant invalide."
+
+#: apps/fund/services.py
+msgid "Montant supérieur au plafond par projet."
+msgstr "Montant supérieur au plafond par projet."
+
+#: apps/fund/admin.py
+msgid "Motif (communiqué au candidat)"
+msgstr "Motif (communiqué au candidat)"
+
+#: apps/fund/admin.py
+msgid "Motif de la sélection"
+msgstr "Motif de la sélection"
+
+#: apps/fund/admin.py
+msgid "Ne pas retenir"
+msgstr "Ne pas retenir"
+
+#: apps/fund/models.py
+msgid "Non retenue"
+msgstr "Non retenue"
+
+#: templates/sponsors/partners.html
+msgid "Nos partenaires"
+msgstr "Nos partenaires"
+
+#: apps/fund/admin.py
+msgid "Notation du dossier"
+msgstr "Notation du dossier"
+
+#: templates/admin/fund/action_form.html
+msgid "Note"
+msgstr "Note"
+
+#: templates/admin/fund/ranking.html
+msgid "Note /100"
+msgstr "Note /100"
+
+#: apps/fund/services.py
+msgid "Note hors barème pour « %(c)s »."
+msgstr "Note hors barème pour « %(c)s »."
+
+#: apps/fund/admin.py
+msgid "Noter"
+msgstr "Noter"
+
+#: apps/fund/admin.py
+msgid "Notes enregistrées."
+msgstr "Notes enregistrées."
+
+#: apps/fund/admin.py apps/fund/services.py
+msgid "Notez chaque critère de la grille."
+msgstr "Notez chaque critère de la grille."
+
+#: apps/fund/models.py
+msgid "Notée"
+msgstr "Notée"
+
+#: apps/fund/admin.py
+msgid "Numéro du bénéficiaire"
+msgstr "Numéro du bénéficiaire"
+
+#: apps/accounting/models.py
+msgid "Opérateur"
+msgstr "Opérateur"
+
+#: apps/sponsors/models.py
+msgid "Or"
+msgstr "Or"
+
+#: templates/fund/home.html
+msgid "Ouvert"
+msgstr "Ouvert"
+
+#: templates/impact/impact.html
+msgid "Par département"
+msgstr "Par département"
+
+#: apps/sponsors/models.py
+msgid "Partenaire"
+msgstr "Partenaire"
+
+#: templates/sponsors/partners.html
+msgid "Partenaires"
+msgstr "Partenaires"
+
+#: templates/sponsors/portal.html
+msgid "Pas encore de rapport."
+msgstr "Pas encore de rapport."
+
+#: apps/fund/models.py
+msgid "Photo du projet"
+msgstr "Photo du projet"
+
+#: apps/fund/models.py
+msgid "Pièce d'identité"
+msgstr "Pièce d'identité"
+
+#: templates/admin/fund/ranking.html templates/fund/call_detail.html
+#: templates/fund/home.html
+msgid "Plafond par projet"
+msgstr "Plafond par projet"
+
+#: apps/fund/models.py
+msgid "Plan d'affaires"
+msgstr "Plan d'affaires"
+
+#: apps/sponsors/models.py
+msgid "Platine"
+msgstr "Platine"
+
+#: templates/fund/call_detail.html
+msgid "Poids"
+msgstr "Poids"
+
+#: apps/accounting/models.py
+msgid "Premier jour du mois concerné."
+msgstr "Premier jour du mois concerné."
+
+#: apps/fund/services.py
+msgid "Première tranche"
+msgstr "Première tranche"
+
+#: templates/admin/fund/ranking.html
+msgid "Projet"
+msgstr "Projet"
+
+#: templates/impact/impact.html
+msgid "Projets"
+msgstr "Projets"
+
+#: templates/sponsors/portal.html
+msgid "Projets soutenus"
+msgstr "Projets soutenus"
+
+#: apps/fund/admin.py
+msgid "Proposer la sélection"
+msgstr "Proposer la sélection"
+
+#: apps/accounting/models.py
+msgid "Proposé"
+msgstr "Proposé"
+
+#: apps/fund/models.py
+msgid "Prévue"
+msgstr "Prévue"
+
+#: apps/fund/admin.py
+msgid "Publier (consentement écrit obligatoire)"
+msgstr "Publier (consentement écrit obligatoire)"
+
+#: apps/fund/admin.py
+msgid "Publier les appels sélectionnés"
+msgstr "Publier les appels sélectionnés"
+
+#: templates/impact/impact.html
+msgid "Rapport"
+msgstr "Rapport"
+
+#: apps/fund/models.py
+msgid "Rapport d'étape du bénéficiaire"
+msgstr "Rapport d'étape du bénéficiaire"
+
+#: templates/impact/impact.html
+msgid "Rapports de transparence"
+msgstr "Rapports de transparence"
+
+#: apps/fund/admin.py
+msgid "Retirer de la publication"
+msgstr "Retirer de la publication"
+
+#: apps/fund/admin.py
+msgid "Revoir l'éligibilité"
+msgstr "Revoir l'éligibilité"
+
+#: apps/fund/admin.py
+msgid "Revue de l'éligibilité"
+msgstr "Revue de l'éligibilité"
+
+#: templates/admin/accounting/topup_decide.html
+msgid "Reçu sur le mois"
+msgstr "Reçu sur le mois"
+
+#: apps/fund/services.py
+msgid "Réservé à l'équipe du Fonds."
+msgstr "Réservé à l'équipe du Fonds."
+
+#: apps/fund/models.py
+msgid "Résidence dans un département de l'appel"
+msgstr "Résidence dans un département de l'appel"
+
+#: templates/sponsors/login.html
+msgid "Se connecter"
+msgstr "Se connecter"
+
+#: templates/sponsors/portal.html
+msgid "Se déconnecter"
+msgstr "Se déconnecter"
+
+#: apps/fund/models.py
+msgid "Secteur autorisé"
+msgstr "Secteur autorisé"
+
+#: apps/fund/services.py
+msgid "Secteur non couvert par cet appel."
+msgstr "Secteur non couvert par cet appel."
+
+#: apps/fund/models.py
+msgid "Services"
+msgstr "Services"
+
+#: apps/fund/services.py
+msgid "Seul le bénéficiaire peut déposer un rapport."
+msgstr "Seul le bénéficiaire peut déposer un rapport."
+
+#: apps/fund/services.py
+msgid "Seule une candidature notée peut être retenue."
+msgstr "Seule une candidature notée peut être retenue."
+
+#: apps/fund/models.py
+msgid "Soumise"
+msgstr "Soumise"
+
+#: apps/accounting/admin.py
+msgid "Source"
+msgstr "Source"
+
+#: apps/accounting/admin.py apps/accounting/models.py
+msgid "Sponsor"
+msgstr "Sponsor"
+
+#: apps/fund/admin.py
+msgid "Suivi du projet"
+msgstr "Suivi du projet"
+
+#: apps/fund/admin.py
+msgid "Suivi enregistré."
+msgstr "Suivi enregistré."
+
+#: apps/fund/services.py
+msgid "Sélection du projet"
+msgstr "Sélection du projet"
+
+#: apps/fund/models.py
+msgid "Sélection en attente de validation"
+msgstr "Sélection en attente de validation"
+
+#: apps/fund/admin.py
+msgid "Sélection proposée : un second administrateur doit la valider."
+msgstr "Sélection proposée : un second administrateur doit la valider."
+
+#: apps/fund/models.py
+msgid "Sélectionnée"
+msgstr "Sélectionnée"
+
+#: apps/fund/models.py
+msgid "Technologie et numérique"
+msgstr "Technologie et numérique"
+
+#: templates/sponsors/portal.html
+msgid "Total versé"
+msgstr "Total versé"
+
+#: apps/fund/models.py
+msgid "Tourisme et restauration"
+msgstr "Tourisme et restauration"
+
+#: apps/fund/admin.py
+msgid "Toutes les conditions sont remplies."
+msgstr "Toutes les conditions sont remplies."
+
+#: apps/fund/admin.py
+msgid "Tranches (HTG, séparées par des virgules)"
+msgstr "Tranches (HTG, séparées par des virgules)"
+
+#: apps/fund/models.py
+msgid "Transformation agroalimentaire"
+msgstr "Transformation agroalimentaire"
+
+#: apps/fund/admin.py
+msgid "Type"
+msgstr "Type"
+
+#: apps/fund/services.py
+msgid "Une candidature soumise ne peut plus être modifiée."
+msgstr "Une candidature soumise ne peut plus être modifiée."
+
+#: templates/fund/home.html
+msgid ""
+"Une part de chaque billet alimente le Fonds, qui finance des projets "
+"d'entrepreneurs dans chaque département. Tout le monde peut candidater, "
+"joueur ou non."
+msgstr ""
+"Une part de chaque billet alimente le Fonds, qui finance des projets "
+"d'entrepreneurs dans chaque département. Tout le monde peut candidater, "
+"joueur ou non."
+
+#: apps/fund/admin.py
+msgid "Versement de la tranche %(n)s (%(amount)s HTG)"
+msgstr "Versement de la tranche %(n)s (%(amount)s HTG)"
+
+#: apps/fund/admin.py
+msgid "Versement demandé : un second administrateur doit le valider."
+msgstr "Versement demandé : un second administrateur doit le valider."
+
+#: apps/fund/models.py
+msgid "Versée"
+msgstr "Versée"
+
+#: apps/sponsors/models.py
+msgid "Vide = Fonds national."
+msgstr "Vide = Fonds national."
+
+#: apps/fund/admin.py
+msgid "Vide = numéro du compte."
+msgstr "Vide = numéro du compte."
+
+#: apps/fund/models.py
+msgid "Vide = tous les secteurs."
+msgstr "Vide = tous les secteurs."
+
+#: apps/fund/models.py
+msgid "Visite de suivi"
+msgstr "Visite de suivi"
+
+#: templates/fund/home.html
+msgid "Voir l'impact du Fonds"
+msgstr "Voir l'impact du Fonds"
+
+#: templates/sponsors/portal.html
+msgid "Vos contributions"
+msgstr "Vos contributions"
+
+#: apps/fund/services.py
+msgid "Vous avez déjà une candidature pour cet appel."
+msgstr "Vous avez déjà une candidature pour cet appel."
+
+#: apps/accounting/models.py
+msgid "abondement du Fonds"
+msgstr "abondement du Fonds"
+
+#: apps/accounting/models.py
+msgid "abondements du Fonds"
+msgstr "abondements du Fonds"
+
+#: apps/fund/models.py
+msgid "active"
+msgstr "active"
+
+#: apps/fund/models.py
+msgid "appel à projets"
+msgstr "appel à projets"
+
+#: apps/sponsors/models.py
+msgid "appel à projets soutenu"
+msgstr "appel à projets soutenu"
+
+#: apps/fund/models.py
+msgid "appels à projets"
+msgstr "appels à projets"
+
+#: templates/impact/impact.html
+msgid "billets vendus"
+msgstr "billets vendus"
+
+#: apps/fund/models.py
+msgid "budget total (HTG)"
+msgstr "budget total (HTG)"
+
+#: apps/fund/models.py
+msgid "candidature"
+msgstr "candidature"
+
+#: apps/fund/admin.py apps/fund/models.py
+msgid "candidatures"
+msgstr "candidatures"
+
+#: apps/fund/models.py
+msgid "chiffre d'affaires du trimestre (HTG)"
+msgstr "chiffre d'affaires du trimestre (HTG)"
+
+#: apps/impact/models.py
+msgid "chiffres"
+msgstr "chiffres"
+
+#: apps/fund/admin.py
+msgid "classement"
+msgstr "classement"
+
+#: apps/fund/models.py
+msgid "clôture des candidatures"
+msgstr "clôture des candidatures"
+
+#: apps/fund/models.py
+msgid "commentaire"
+msgstr "commentaire"
+
+#: apps/fund/models.py
+msgid "compte rendu"
+msgstr "compte rendu"
+
+#: apps/sponsors/models.py
+msgid "comptes ayant accès au portail"
+msgstr "comptes ayant accès au portail"
+
+#: apps/fund/models.py
+msgid "condition"
+msgstr "condition"
+
+#: apps/fund/models.py
+msgid "condition d'éligibilité"
+msgstr "condition d'éligibilité"
+
+#: apps/fund/models.py
+msgid "conditions d'éligibilité"
+msgstr "conditions d'éligibilité"
+
+#: apps/fund/models.py
+msgid "conflit d'intérêts déclaré"
+msgstr "conflit d'intérêts déclaré"
+
+#: apps/fund/models.py
+msgid "consentement écrit signé"
+msgstr "consentement écrit signé"
+
+#: apps/sponsors/models.py
+msgid "contribution de sponsor"
+msgstr "contribution de sponsor"
+
+#: apps/sponsors/models.py
+msgid "contributions de sponsors"
+msgstr "contributions de sponsors"
+
+#: apps/fund/models.py
+msgid "critère"
+msgstr "critère"
+
+#: apps/fund/models.py
+msgid "critère de notation"
+msgstr "critère de notation"
+
+#: apps/fund/models.py
+msgid "critères de notation"
+msgstr "critères de notation"
+
+#: apps/fund/models.py
+msgid "date du consentement"
+msgstr "date du consentement"
+
+#: templates/impact/impact.html
+msgid "de gains payés"
+msgstr "de gains payés"
+
+#: apps/fund/models.py
+msgid "description du projet"
+msgstr "description du projet"
+
+#: templates/impact/impact.html
+msgid "décaissés"
+msgstr "décaissés"
+
+#: apps/fund/models.py
+msgid "décision manuelle d'éligibilité"
+msgstr "décision manuelle d'éligibilité"
+
+#: apps/fund/models.py
+msgid "déclaration d'évaluateur"
+msgstr "déclaration d'évaluateur"
+
+#: apps/fund/models.py
+msgid "déclarations d'évaluateurs"
+msgstr "déclarations d'évaluateurs"
+
+#: apps/sponsors/models.py
+msgid "département affecté"
+msgstr "département affecté"
+
+#: apps/fund/models.py
+msgid "département du projet"
+msgstr "département du projet"
+
+#: apps/fund/models.py
+msgid "emplois créés (cumul)"
+msgstr "emplois créés (cumul)"
+
+#: templates/impact/impact.html
+msgid "emplois déclarés"
+msgstr "emplois déclarés"
+
+#: apps/fund/models.py
+msgid "emplois prévus"
+msgstr "emplois prévus"
+
+#: apps/fund/models.py
+msgid "enveloppe totale (HTG)"
+msgstr "enveloppe totale (HTG)"
+
+#: apps/fund/models.py
+msgid "grille de notation"
+msgstr "grille de notation"
+
+#: apps/fund/models.py
+msgid "grilles de notation"
+msgstr "grilles de notation"
+
+#: apps/impact/models.py
+msgid "indicateurs"
+msgstr "indicateurs"
+
+#: apps/impact/models.py
+msgid "instantané d'impact"
+msgstr "instantané d'impact"
+
+#: apps/impact/models.py
+msgid "instantanés d'impact"
+msgstr "instantanés d'impact"
+
+#: apps/fund/models.py
+msgid "justification"
+msgstr "justification"
+
+#: apps/fund/models.py
+msgid "lien avec l'opérateur"
+msgstr "lien avec l'opérateur"
+
+#: apps/accounting/models.py
+msgid "minimum garanti"
+msgstr "minimum garanti"
+
+#: apps/accounting/models.py apps/impact/models.py
+msgid "mois"
+msgstr "mois"
+
+#: apps/fund/models.py
+msgid "montant accordé"
+msgstr "montant accordé"
+
+#: apps/fund/models.py
+msgid "montant demandé (HTG)"
+msgstr "montant demandé (HTG)"
+
+#: apps/accounting/models.py
+msgid "montant à compléter"
+msgstr "montant à compléter"
+
+#: apps/sponsors/models.py
+msgid "niveau de partenariat"
+msgstr "niveau de partenariat"
+
+#: apps/fund/models.py
+msgid "nom du projet"
+msgstr "nom du projet"
+
+#: apps/fund/models.py apps/sponsors/models.py
+msgid "note"
+msgstr "note"
+
+#: apps/fund/models.py
+msgid "note globale (/100)"
+msgstr "note globale (/100)"
+
+#: apps/fund/models.py
+msgid "note maximale"
+msgstr "note maximale"
+
+#: apps/fund/models.py
+msgid "notes"
+msgstr "notes"
+
+#: apps/fund/models.py
+msgid "ouverture des candidatures"
+msgstr "ouverture des candidatures"
+
+#: apps/fund/models.py
+msgid "personne exclue du Fonds"
+msgstr "personne exclue du Fonds"
+
+#: apps/fund/models.py
+msgid "personnes exclues du Fonds"
+msgstr "personnes exclues du Fonds"
+
+#: apps/fund/models.py
+msgid "photo"
+msgstr "photo"
+
+#: apps/fund/models.py
+msgid "photo de suivi"
+msgstr "photo de suivi"
+
+#: apps/fund/models.py
+msgid "photos de suivi"
+msgstr "photos de suivi"
+
+#: apps/fund/models.py
+msgid "pièce de candidature"
+msgstr "pièce de candidature"
+
+#: apps/fund/models.py
+msgid "pièces de candidature"
+msgstr "pièces de candidature"
+
+#: apps/fund/models.py
+msgid "pièces demandées"
+msgstr "pièces demandées"
+
+#: apps/fund/models.py
+msgid "plafond par projet (HTG)"
+msgstr "plafond par projet (HTG)"
+
+#: apps/fund/models.py
+msgid "poids"
+msgstr "poids"
+
+#: templates/impact/impact.html
+msgid "projets financés"
+msgstr "projets financés"
+
+#: apps/fund/models.py apps/sponsors/models.py
+msgid "présentation"
+msgstr "présentation"
+
+#: apps/fund/models.py
+msgid "publié"
+msgstr "publié"
+
+#: apps/impact/models.py
+msgid "rapport PDF"
+msgstr "rapport PDF"
+
+#: apps/fund/models.py
+msgid "rapport d'éligibilité"
+msgstr "rapport d'éligibilité"
+
+#: apps/impact/models.py
+msgid "rapport de transparence"
+msgstr "rapport de transparence"
+
+#: apps/impact/models.py
+msgid "rapports de transparence"
+msgstr "rapports de transparence"
+
+#: apps/sponsors/models.py
+msgid "reçu le"
+msgstr "reçu le"
+
+#: apps/accounting/models.py
+msgid "reçu sur le mois"
+msgstr "reçu sur le mois"
+
+#: apps/fund/models.py
+msgid "récit (Markdown)"
+msgstr "récit (Markdown)"
+
+#: apps/sponsors/models.py
+msgid "référence bancaire"
+msgstr "référence bancaire"
+
+#: apps/fund/models.py
+msgid "secteur"
+msgstr "secteur"
+
+#: apps/fund/models.py
+msgid "secteurs autorisés"
+msgstr "secteurs autorisés"
+
+#: apps/sponsors/models.py
+msgid "site web"
+msgstr "site web"
+
+#: apps/accounting/models.py
+msgid "source"
+msgstr "source"
+
+#: apps/sponsors/models.py
+msgid "sponsor"
+msgstr "sponsor"
+
+#: apps/sponsors/models.py
+msgid "sponsors"
+msgstr "sponsors"
+
+#: apps/fund/models.py
+msgid "suivi de projet"
+msgstr "suivi de projet"
+
+#: apps/fund/models.py
+msgid "suivis de projets"
+msgstr "suivis de projets"
+
+#: apps/sponsors/admin.py
+msgid "total versé (HTG)"
+msgstr "total versé (HTG)"
+
+#: templates/fund/call_detail.html
+msgid "tous"
+msgstr "tous"
+
+#: apps/fund/models.py
+msgid "tranche"
+msgstr "tranche"
+
+#: apps/fund/models.py
+msgid "tranche de décaissement"
+msgstr "tranche de décaissement"
+
+#: apps/fund/models.py
+msgid "tranches de décaissement"
+msgstr "tranches de décaissement"
+
+#: apps/fund/models.py
+msgid "utilisation des fonds"
+msgstr "utilisation des fonds"
+
+#: templates/impact/impact.html
+msgid "versés au Fonds"
+msgstr "versés au Fonds"
+
+#: apps/sponsors/models.py
+msgid "visible sur le site"
+msgstr "visible sur le site"
+
+#: templates/admin/accounting/topup_decide.html
+msgid "À compléter"
+msgstr "À compléter"
+
+#: apps/fund/models.py
+msgid "Âge minimum"
+msgstr "Âge minimum"
+
+#: templates/admin/accounting/topup_decide.html
+msgid "Écarter (motif obligatoire)"
+msgstr "Écarter (motif obligatoire)"
+
+#: apps/accounting/models.py
+msgid "Écarté"
+msgstr "Écarté"
+
+#: apps/fund/models.py
+msgid "Éducation et formation"
+msgstr "Éducation et formation"
+
+#: apps/fund/admin.py apps/fund/models.py
+msgid "Éligible"
+msgstr "Éligible"
+
+#: apps/fund/models.py
+msgid "Énergie"
+msgstr "Énergie"
+
+#: apps/ops/admin.py
+msgid "%(n)s alerte(s) résolue(s)."
+msgstr "%(n)s alerte(s) résolue(s)."
+
+#: apps/ops/models.py
+msgid "Avertissement"
+msgstr "Avertissement"
+
+#: apps/ops/models.py
+msgid "Critique"
+msgstr "Critique"
+
+#: apps/notifications/models.py
+msgid "Dans l'application"
+msgstr "Dans l'application"
+
+#: apps/notifications/models.py
+msgid "Email"
+msgstr "Email"
+
+#: apps/notifications/models.py
+msgid "Envoyée"
+msgstr "Envoyée"
+
+#: apps/ops/admin.py
+msgid "Marquer comme résolues"
+msgstr "Marquer comme résolues"
+
+#: apps/notifications/models.py
+msgid "Non envoyée"
+msgstr "Non envoyée"
+
+#: apps/notifications/models.py
+msgid "Notification push"
+msgstr "Notification push"
+
+#: apps/ops/models.py
+msgid "Réussie"
+msgstr "Réussie"
+
+#: apps/notifications/models.py
+msgid "SMS"
+msgstr "SMS"
+
+#: apps/ops/models.py
+msgid "Supprimée (rétention)"
+msgstr "Supprimée (rétention)"
+
+#: apps/ops/models.py
+msgid "administrateurs prévenus"
+msgstr "administrateurs prévenus"
+
+#: apps/ops/models.py
+msgid "alerte d'exploitation"
+msgstr "alerte d'exploitation"
+
+#: apps/ops/models.py
+msgid "alertes d'exploitation"
+msgstr "alertes d'exploitation"
+
+#: apps/notifications/models.py
+msgid "appareil (push)"
+msgstr "appareil (push)"
+
+#: apps/notifications/models.py
+msgid "appareils (push)"
+msgstr "appareils (push)"
+
+#: apps/notifications/models.py
+msgid "canal"
+msgstr "canal"
+
+#: apps/ops/models.py
+msgid "contexte"
+msgstr "contexte"
+
+#: apps/notifications/models.py
+msgid "données"
+msgstr "données"
+
+#: apps/ops/models.py
+msgid "durée (s)"
+msgstr "durée (s)"
+
+#: apps/notifications/models.py
+msgid "emails"
+msgstr "emails"
+
+#: apps/notifications/models.py
+msgid "envoyée le"
+msgstr "envoyée le"
+
+#: apps/notifications/models.py
+msgid "gabarit de notification"
+msgstr "gabarit de notification"
+
+#: apps/notifications/models.py
+msgid "gabarits de notification"
+msgstr "gabarits de notification"
+
+#: apps/notifications/models.py
+msgid "identifiant FCM"
+msgstr "identifiant FCM"
+
+#: apps/notifications/models.py
+msgid "lue le"
+msgstr "lue le"
+
+#: apps/ops/models.py
+msgid "niveau"
+msgstr "niveau"
+
+#: apps/notifications/models.py
+msgid "notification"
+msgstr "notification"
+
+#: apps/notifications/models.py
+msgid "notifications"
+msgstr "notifications"
+
+#: apps/notifications/models.py
+msgid "notifications push"
+msgstr "notifications push"
+
+#: apps/notifications/models.py
+msgid "préférences de notification"
+msgstr "préférences de notification"
+
+#: apps/ops/models.py
+msgid "résolue le"
+msgstr "résolue le"
+
+#: apps/ops/models.py
+msgid "sauvegarde de la base"
+msgstr "sauvegarde de la base"
+
+#: apps/ops/models.py
+msgid "sauvegardes de la base"
+msgstr "sauvegardes de la base"
+
+#: apps/ops/models.py
+msgid "taille (octets)"
+msgstr "taille (octets)"
+
+#: apps/notifications/models.py
+msgid "titre / objet"
+msgstr "titre / objet"
+
+#: apps/fund/services.py
+msgid ""
+"Certaines conditions ne sont pas remplies : consultez le détail dans "
+"l'application."
+msgstr ""
+"Certaines conditions ne sont pas remplies : consultez le détail dans "
+"l'application."
+
+#: apps/draws/admin.py
+msgid ""
+"Demander l'annulation (motif et billets ci-dessus ; validation par un second"
+" administrateur)"
+msgstr ""
+"Demander l'annulation (motif et billets ci-dessus ; validation par un second"
+" administrateur)"
+
+#: apps/fund/services.py
+msgid ""
+"Dossier incomplet : description (%(min)s caractères minimum), budget, "
+"utilisation des fonds et pièces demandées."
+msgstr ""
+"Dossier incomplet : description (%(min)s caractères minimum), budget, "
+"utilisation des fonds et pièces demandées."
+
+#: apps/fund/admin.py
+msgid ""
+"Déclarez tout lien personnel, familial ou professionnel avec le candidat "
+"avant de noter."
+msgstr ""
+"Déclarez tout lien personnel, familial ou professionnel avec le candidat "
+"avant de noter."
+
+#: apps/fund/services.py
+msgid "Elle est éligible et passe à l'évaluation."
+msgstr "Elle est éligible et passe à l'évaluation."
+
+#: apps/prizes/services.py
+msgid "Le gain est déjà dans votre LotoWallet."
+msgstr "Le gain est déjà dans votre LotoWallet."
+
+#: apps/fund/services.py
+msgid ""
+"Le projet doit être dans votre département de résidence, couvert par "
+"l'appel."
+msgstr ""
+"Le projet doit être dans votre département de résidence, couvert par "
+"l'appel."
+
+#: apps/draws/physical.py
+msgid ""
+"Les ventes doivent être clôturées et les décisions de seuil prises avant la "
+"saisie."
+msgstr ""
+"Les ventes doivent être clôturées et les décisions de seuil prises avant la "
+"saisie."
+
+#: apps/draws/physical.py
+msgid ""
+"Pool %(pool)s : %(got)s gagnant(s) valide(s) sur %(want)s. Continuez le "
+"tirage et saisissez les numéros suivants."
+msgstr ""
+"Pool %(pool)s : %(got)s gagnant(s) valide(s) sur %(want)s. Continuez le "
+"tirage et saisissez les numéros suivants."
+
+#: apps/prizes/services.py
+msgid ""
+"Un chèque sera établi à votre nom : à retirer avant le %(date)s avec votre "
+"pièce d'identité."
+msgstr ""
+"Un chèque sera établi à votre nom : à retirer avant le %(date)s avec votre "
+"pièce d'identité."
+
+#: apps/notifications/tasks.py
+msgid "billets regroupés dans le tirage national"
+msgstr "billets regroupés dans le tirage national"
+
+#: apps/notifications/tasks.py
+msgid "billets remboursés dans votre LotoWallet"
+msgstr "billets remboursés dans votre LotoWallet"
+
+#: apps/notifications/tasks.py
+msgid "billets reportés au tirage suivant"
+msgstr "billets reportés au tirage suivant"
+
+#: apps/notifications/tasks.py
+msgid "remboursés dans votre LotoWallet"
+msgstr "remboursés dans votre LotoWallet"
+
+#: apps/notifications/tasks.py
+msgid "reportés au tirage suivant"
+msgstr "reportés au tirage suivant"
+
+#: apps/notifications/tasks.py
+msgid "tirage maintenu"
+msgstr "tirage maintenu"
+
+#: apps/core/uploads.py
+msgid "Le contenu du fichier ne correspond pas à son extension."
+msgstr "Le contenu du fichier ne correspond pas à son extension."
+
+#: apps/core/uploads.py
+msgid "Type de fichier non autorisé. Formats acceptés : %(formats)s."
+msgstr "Type de fichier non autorisé. Formats acceptés : %(formats)s."
+
+#: templates/releases/download.html
+msgid ""
+"Achetez vos billets, suivez les tirages et recevez vos gains depuis votre "
+"téléphone."
+msgstr ""
+"Achetez vos billets, suivez les tirages et recevez vos gains depuis votre "
+"téléphone."
+
+#: apps/releases/admin.py
+msgid ""
+"Android : déposer l'APK signé ou indiquer le lien de la release GitHub. iOS "
+": lien App Store ou TestFlight."
+msgstr ""
+"Android : déposer l'APK signé ou indiquer le lien de la release GitHub. iOS "
+": lien App Store ou TestFlight."
+
+#: apps/releases/models.py
+msgid "Android uniquement. Laisser vide si l'APK est hébergé ailleurs."
+msgstr "Android uniquement. Laisser vide si l'APK est hébergé ailleurs."
+
+#: templates/releases/download.html
+msgid "Bientôt disponible."
+msgstr "Bientôt disponible."
+
+#: templates/releases/download.html
+msgid "Bientôt disponible. En attendant, jouez sur ce site depuis Safari."
+msgstr "Bientôt disponible. En attendant, jouez sur ce site depuis Safari."
+
+#: templates/releases/download.html
+msgid "Dernière version"
+msgstr "Dernière version"
+
+#: apps/releases/models.py
+msgid "Déposer un fichier APK ou indiquer un lien externe (un seul)."
+msgstr "Déposer un fichier APK ou indiquer un lien externe (un seul)."
+
+#: apps/releases/models.py
+msgid "Ex. : Android 7.0, iOS 13"
+msgstr "Ex. : Android 7.0, iOS 13"
+
+#: apps/releases/admin.py
+msgid "Fichier ou lien"
+msgstr "Fichier ou lien"
+
+#: apps/releases/models.py
+msgid "Format attendu : 1.2.3 (majeure.mineure.correctif)."
+msgstr "Format attendu : 1.2.3 (majeure.mineure.correctif)."
+
+#: apps/releases/admin.py
+msgid "Informations affichées"
+msgstr "Informations affichées"
+
+#: templates/releases/download.html
+msgid "Installation"
+msgstr "Installation"
+
+#: templates/partials/app_banner.html
+msgid "Installer sur Android"
+msgstr "Installer sur Android"
+
+#: templates/partials/app_banner.html templates/releases/download.html
+msgid "Installer sur iPhone"
+msgstr "Installer sur iPhone"
+
+#: apps/core/models.py
+msgid ""
+"Invite les visiteurs du site à installer l'app (versions : Application "
+"mobile)."
+msgstr ""
+"Invite les visiteurs du site à installer l'app (versions : Application "
+"mobile)."
+
+#: templates/partials/app_banner.html
+msgid ""
+"Jouez plus vite avec l'application %(name)s : billets, résultats et gains "
+"dans votre poche."
+msgstr ""
+"Jouez plus vite avec l'application %(name)s : billets, résultats et gains "
+"dans votre poche."
+
+#: templates/releases/download.html
+msgid "L'application %(name)s"
+msgstr "L'application %(name)s"
+
+#: apps/releases/models.py
+msgid ""
+"La version publiée la plus récente est celle du lien de téléchargement."
+msgstr ""
+"La version publiée la plus récente est celle du lien de téléchargement."
+
+#: templates/releases/download.html
+msgid "Les mises à jour sont proposées directement dans l'application."
+msgstr "Les mises à jour sont proposées directement dans l'application."
+
+#: templates/partials/app_banner.html
+msgid "Masquer"
+msgstr "Masquer"
+
+#: templates/releases/download.html
+msgid "Nouveautés"
+msgstr "Nouveautés"
+
+#: templates/releases/download.html
+msgid "Nécessite %(os)s"
+msgstr "Nécessite %(os)s"
+
+#: templates/partials/header.html
+msgid "OK"
+msgstr "OK"
+
+#: templates/releases/download.html
+msgid ""
+"Ouvrez le fichier téléchargé. Si Android le demande, autorisez votre "
+"navigateur à installer des applications."
+msgstr ""
+"Ouvrez le fichier téléchargé. Si Android le demande, autorisez votre "
+"navigateur à installer des applications."
+
+#: templates/releases/download.html
+msgid "Partager"
+msgstr "Partager"
+
+#: templates/partials/app_banner.html
+msgid "Plus tard"
+msgstr "Plus tard"
+
+#: templates/releases/download.html
+msgid "QR code du lien de téléchargement"
+msgstr "QR code du lien de téléchargement"
+
+#: apps/releases/models.py
+msgid ""
+"Release GitHub, App Store, TestFlight… Utilisé si aucun fichier n'est "
+"déposé."
+msgstr ""
+"Release GitHub, App Store, TestFlight… Utilisé si aucun fichier n'est "
+"déposé."
+
+#: apps/releases/admin.py
+msgid "Suivi"
+msgstr "Suivi"
+
+#: templates/releases/download.html
+msgid "Taille : %(size)s"
+msgstr "Taille : %(size)s"
+
+#: templates/releases/download.html
+msgid "Touchez « Installer », puis ouvrez l'application et connectez-vous."
+msgstr "Touchez « Installer », puis ouvrez l'application et connectez-vous."
+
+#: templates/releases/download.html
+msgid "Télécharger l'APK"
+msgstr "Télécharger l'APK"
+
+#: templates/partials/app_banner.html templates/releases/download.html
+msgid "Télécharger l'application"
+msgstr "Télécharger l'application"
+
+#: templates/releases/download.html
+msgid "Téléchargez l'APK depuis ce site uniquement (le lien ci-dessus)."
+msgstr "Téléchargez l'APK depuis ce site uniquement (le lien ci-dessus)."
+
+#: apps/releases/models.py
+msgid "Un fichier ne peut être déposé que pour Android ; pour iOS, un lien."
+msgstr "Un fichier ne peut être déposé que pour Android ; pour iOS, un lien."
+
+#: templates/releases/download.html
+msgid "Un seul lien pour tous les téléphones :"
+msgstr "Un seul lien pour tous les téléphones :"
+
+#: templates/releases/download.html
+msgid "Version %(version)s"
+msgstr "Version %(version)s"
+
+#: apps/core/admin.py
+msgid ""
+"Version en dessous de laquelle l'app impose la mise à jour. Les versions "
+"proposées au téléchargement se gèrent dans « Versions de l'application »."
+msgstr ""
+"Version en dessous de laquelle l'app impose la mise à jour. Les versions "
+"proposées au téléchargement se gèrent dans « Versions de l'application »."
+
+#: apps/core/models.py
+msgid "Vide = texte par défaut."
+msgstr "Vide = texte par défaut."
+
+#: apps/core/models.py
+msgid "bannière « installer l'application »"
+msgstr "bannière « installer l'application »"
+
+#: apps/releases/models.py
+msgid "fichier APK"
+msgstr "fichier APK"
+
+#: apps/releases/admin.py
+msgid "fichier déposé"
+msgstr "fichier déposé"
+
+#: apps/releases/models.py
+msgid "lien externe"
+msgstr "lien externe"
+
+#: apps/releases/admin.py
+msgid "lien public unique"
+msgstr "lien public unique"
+
+#: apps/releases/models.py
+msgid "nouveautés"
+msgstr "nouveautés"
+
+#: apps/releases/models.py
+msgid "numéro de build"
+msgstr "numéro de build"
+
+#: apps/releases/models.py
+msgid "système minimum"
+msgstr "système minimum"
+
+#: apps/core/models.py
+msgid "texte de la bannière"
+msgstr "texte de la bannière"
+
+#: apps/releases/models.py
+msgid "téléchargements"
+msgstr "téléchargements"
+
+#: apps/releases/admin.py
+msgid "version courante"
+msgstr "version courante"
+
+#: apps/releases/models.py
+msgid "version de l'application"
+msgstr "version de l'application"
+
+#: apps/releases/models.py
+msgid "versionCode Android / build iOS ; augmente à chaque version publiée."
+msgstr "versionCode Android / build iOS ; augmente à chaque version publiée."
+
+#: apps/releases/models.py
+msgid "versions de l'application"
+msgstr "versions de l'application"

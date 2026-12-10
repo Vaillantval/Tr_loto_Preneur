@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n lotopreneur %}
+{% block title %}{{ call.title }} · {{ site.name }}{% endblock %}
+{% block content %}
+<article>
+  <h1>{{ call.title }}</h1>
+  <p>{% if call.is_open %}<strong>{% translate "Candidatures ouvertes" %}</strong>{% else %}{% translate "Candidatures fermées" %}{% endif %} · {{ call.opens_at|date:"j F Y, H:i" }} → {{ call.closes_at|date:"j F Y, H:i" }}</p>
+  <p>{% translate "Départements" %} : {% for d in call.departments.all %}{{ d.name }}{% if not forloop.last %}, {% endif %}{% empty %}{% translate "tous" %}{% endfor %}
+   · {% translate "Enveloppe" %} : {{ call.envelope }} HTG · {% translate "Plafond par projet" %} : {{ call.max_amount_per_project }} HTG</p>
+  {{ call.description|markdown }}
+  <h2>{% translate "Conditions d'éligibilité" %}</h2>
+  <ul>{% for rule in rules %}<li>{{ rule.get_kind_display }}</li>{% endfor %}</ul>
+  <h2>{% translate "Grille de notation" %}</h2>
+  <table>
+    <thead><tr><th>{% translate "Critère" %}</th><th>{% translate "Poids" %}</th></tr></thead>
+    <tbody>{% for c in criteria %}<tr><td>{{ c.label }}</td><td>{{ c.weight }}</td></tr>{% endfor %}</tbody>
+  </table>
+  <p>{% translate "Les candidatures se déposent depuis l'application LotoPreneur." %}</p>
+</article>
+{% endblock %}

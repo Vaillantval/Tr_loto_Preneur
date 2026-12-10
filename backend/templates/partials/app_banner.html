@@ -1,0 +1,11 @@
+{% load i18n %}<aside class="app-banner" role="complementary" aria-label="{% translate 'Application mobile' %}">
+  <div class="container app-banner-row">
+    <p>
+      {% if site.app_banner_text %}{{ site.app_banner_text }}{% else %}{% blocktranslate with name=site.name %}Jouez plus vite avec l'application {{ name }} : billets, résultats et gains dans votre poche.{% endblocktranslate %}{% endif %}
+    </p>
+    <a class="app-banner-cta" href="{{ app_banner.href }}">
+      {% if app_banner.platform == "android" %}{% translate "Installer sur Android" %}{% elif app_banner.platform == "ios" %}{% translate "Installer sur iPhone" %}{% else %}{% translate "Télécharger l'application" %}{% endif %}
+    </a>
+    <a class="app-banner-close" href="{% url 'releases:hide-banner' %}?next={{ request.get_full_path|urlencode }}" aria-label="{% translate 'Masquer' %}">{% translate "Plus tard" %}</a>
+  </div>
+</aside>

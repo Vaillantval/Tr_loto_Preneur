@@ -1,0 +1,8 @@
+{
+ "status": 400,
+ "body": {
+  "code": "phone_taken",
+  "message": "Un compte existe déjà avec ce numéro.",
+  "details": null
+ }
+}
